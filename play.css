@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Khmer UI", "Leelawadee UI", "Comic Sans MS", "Segoe UI", sans-serif;
+  color: #2b3a4a;
+  background: linear-gradient(#9fe0ff, #e7f8ff 50%, #b8ef9a 50%, #86d96a);
+  user-select: none;
+  touch-action: none;
+}
+
+.picker {
+  height: 100%;
+  padding: 8px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.picker-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.lang-btn {
+  min-width: 120px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  font: inherit;
+  font-size: 20px;
+  box-shadow: 0 8px 0 rgba(43, 58, 74, 0.12);
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(26px, 3.6vw, 40px);
+}
+
+.word-day {
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 0 rgba(43, 58, 74, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  font: inherit;
+  min-height: 52px;
+}
+
+.word-day img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.word-day strong {
+  display: block;
+  font-size: 24px;
+  text-align: left;
+}
+
+.word-day small {
+  display: block;
+  color: #4d6274;
+  font-size: 16px;
+  text-align: left;
+}
+
+.picker .sticker-shelf {
+  min-height: 64px;
+  padding: 6px 10px;
+}
+
+.picker .word-book { min-height: 58px; }
+
+.picker-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.pick-card {
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border-radius: 36px;
+  box-shadow: 0 12px 0 rgba(43, 58, 74, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 0;
+  border-radius: 24px;
+  border-top: 8px solid #ffd54a;
+}
+
+.pick-card.hospital { border-top-color: #ff5a6a; }
+.pick-card.christmas { border-top-color: #2f9e4f; }
+.pick-card.fire { border-top-color: #ff5a4a; }
+.pick-card.rocket { border-top-color: #4aa3ff; }
+.pick-card.dino { border-top-color: #5cbc4a; }
+.pick-card.khmer { border-top-color: #ffb15a; }
+.pick-card.nursery { border-top-color: #c084fc; }
+.pick-card.hero { border-top-color: #ff5a6a; }
+
+.pick-card:active {
+  transform: scale(0.97);
+}
+
+.pick-art {
+  width: min(18vw, 190px);
+  height: min(14vw, 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pick-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pick-title {
+  font-size: clamp(16px, 1.8vw, 22px);
+  text-align: center;
+  padding: 0 8px;
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .picker-grid {
+    grid-template-columns: 1fr;
+  }
+}

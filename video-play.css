@@ -1,0 +1,200 @@
+.scene-video,
+.farm-video {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: #000;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.scene-video .video-caption,
+.farm-video .video-caption {
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+  max-width: 80%;
+  text-align: center;
+}
+
+.cheer {
+  z-index: 12;
+}
+
+.scene-video video,
+.farm-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.scene-video.waiting video,
+.farm-video.waiting video {
+  filter: saturate(1.05) brightness(0.96);
+}
+
+.scene-video.waiting .video-caption,
+.farm-video.waiting .video-caption {
+  display: none;
+}
+
+.video-hotspot {
+  position: absolute;
+  width: min(28vw, 190px);
+  height: min(28vw, 190px);
+  margin: 0;
+  padding: 0;
+  border: 7px solid rgba(255, 226, 122, 0.98);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 12px rgba(255, 213, 74, 0.38), 0 0 34px #ffe27a;
+  transform: translate(-50%, -50%);
+  animation: videoPulse 0.9s ease infinite;
+  z-index: 3;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.video-hotspot.nudge {
+  animation: videoNudge 0.45s ease;
+}
+
+.video-tap.hidden {
+  display: none;
+}
+
+.video-tap {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 8px 20px;
+  border-radius: 18px;
+  font-size: clamp(22px, 3vw, 34px);
+  box-shadow: 0 8px 0 rgba(36, 48, 68, 0.12);
+}
+
+.video-skip {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 5;
+  min-width: 88px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  font: inherit;
+  font-size: 20px;
+}
+
+.video-burst {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+  animation: videoSpark 0.6s ease-out forwards;
+}
+
+@keyframes videoPulse {
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@keyframes videoNudge {
+  25% { transform: translate(-50%, -50%) rotate(-8deg) scale(1.08); }
+  75% { transform: translate(-50%, -50%) rotate(8deg) scale(1.08); }
+}
+
+@keyframes videoSpark {
+  to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+.story-path {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 0;
+  pointer-events: none;
+}
+
+.story-path.hidden {
+  display: none;
+}
+
+.story-bead {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 4px 0 rgba(36, 48, 68, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.45;
+}
+
+.story-bead svg {
+  width: 26px;
+  height: 26px;
+}
+
+.story-bead.done {
+  opacity: 1;
+  background: #fff;
+}
+
+.story-bead.now {
+  opacity: 1;
+  background: #fff;
+  box-shadow: 0 0 0 4px #ffd54a, 0 4px 0 rgba(36, 48, 68, 0.12);
+  transform: scale(1.12);
+}
+
+.start-story {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.start-story span {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 0 rgba(36, 48, 68, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.start-story svg {
+  width: 44px;
+  height: 44px;
+}
+
+.party-bit {
+  position: absolute;
+  width: 14px;
+  height: 18px;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 3;
+  animation: partyFall 1.6s ease-in forwards;
+}
+
+@keyframes partyFall {
+  to { transform: translateY(110vh) rotate(220deg); opacity: 0.2; }
+}

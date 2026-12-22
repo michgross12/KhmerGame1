@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="km" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Play</title>
+  <link rel="stylesheet" href="play.css" />
+  <link rel="stylesheet" href="stickers.css" />
+  <link rel="stylesheet" href="art.css" />
+  <link rel="stylesheet" href="settings.css" />
+  <link rel="stylesheet" href="learn.css" />
+</head>
+<body>
+  <main class="picker">
+    <div class="picker-top">
+      <h1 id="pickTitle">រើសល្បែង</h1>
+      <button id="settingsBtn" class="lang-btn" type="button">Settings</button>
+    </div>
+    <button id="wordDay" class="word-day" type="button">
+      <img src="art/hello.jpg" alt="" draggable="false">
+      <span>
+        <strong id="wordDayKm">សួស្តី</strong>
+        <small id="wordDayRoman">suo-sdey</small>
+      </span>
+    </button>
+    <div id="wordBook" class="word-book"></div>
+    <div id="stickerShelf" class="sticker-shelf"></div>
+    <div class="picker-grid">
+      <a class="pick-card hospital" href="hospital.html">
+        <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-hospital.jpg" alt="" draggable="false"></span>
+        <span class="pick-title" data-km="មន្ទីរពេទ្យ" data-en="Hospital">មន្ទីរពេទ្យ</span>
+      </a>
+      <a class="pick-card christmas" href="christmas.html">
+        <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-christmas.jpg" alt="" draggable="false"></span>
+        <span class="pick-title" data-km="ណូអែល" data-en="Christmas">ណូអែល</span>
+      </a>
+      <a class="pick-card fire" href="fire.html">
+        <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-fire.jpg" alt="" draggable="false"></span>
+        <span class="pick-title" data-km="ឡានទឹក" data-en="Fire engine">ឡានទឹក</span>
+      </a>
+      <a class="pick-card rocket" href="rocket.html">
+        <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-rocket.jpg" alt="" draggable="false"></span>
+        <span class="pick-title" data-km="រ៉ុក្កែត" data-en="Rocket">រ៉ុក្កែត</span>
+      </a>
+      <a class="pick-card dino" href="dinosaur.html">
+        <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-dino.jpg" alt="" draggable="false"></span>
+        <span class="pick-title" data-km="ដាយណូស័រ" data-en="Dinosaurs">ដាយណូស័រ</span>
+      </a>
+      <a class="pick-card nursery" href="nursery.html">
+        <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-nursery.jpg" alt="" draggable="false"></span>
+        <span class="pick-title" data-km="សាលា" data-en="Nursery">សាលា</span>
+      </a>
+      <a class="pick-card hero" href="hero.html">
+        <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-hero.jpg" alt="" draggable="false"></span>
+        <span class="pick-title" data-km="វីរបុរស" data-en="Superhero">វីរបុរស</span>
+      </a>
+      <a class="pick-card khmer" href="index.html">
+        <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-khmer.jpg" alt="" draggable="false"></span>
+        <span class="pick-title" data-km="ខ្មែរ" data-en="Khmer">ខ្មែរ</span>
+      </a>
+    </div>
+  </main>
+  <script src="lang.js"></script>
+  <script src="vocab.js"></script>
+  <script src="art.js"></script>
+  <script src="stickers.js"></script>
+  <script>
+    const settingsBtn = document.getElementById("settingsBtn");
+    const dayIds = ["hello", "how", "fine", "thanks", "please", "bye"];
+    const day = ToddlerVocab.word(dayIds[new Date().getDate() % dayIds.length]);
+
+    function speakDay() {
+      const audio = new Audio(ToddlerLang.voiceUrl(day.clip));
+      audio.play().catch(() => {});
+      ToddlerVocab.show(day.id);
+    }
+
+    function paintPicker() {
+      const en = ToddlerLang.isEn();
+      document.getElementById("pickTitle").textContent = en ? "Pick a game" : "រើសល្បែង";
+      settingsBtn.textContent = ToddlerLang.settingsLabel();
+      document.querySelectorAll("[data-km]").forEach((el) => {
+        el.textContent = en ? el.dataset.en : el.dataset.km;
+      });
+      document.getElementById("wordDayKm").textContent = en ? day.en : day.km;
+      document.getElementById("wordDayRoman").textContent = en ? day.km : day.roman;
+      document.querySelector("#wordDay img").src = "art/" + day.art + ".jpg";
+      ToddlerVocab.paintBook(document.getElementById("wordBook"));
+      ToddlerStickers.paintHome();
+    }
+
+    settingsBtn.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      ToddlerLang.openSettings();
+    });
+    document.getElementById("wordDay").addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      speakDay();
+    });
+    document.getElementById("wordBook").addEventListener("pointerdown", (event) => {
+      const btn = event.target.closest("[data-word]");
+      if (!btn) return;
+      event.preventDefault();
+      const item = ToddlerVocab.word(btn.dataset.word);
+      const audio = new Audio(ToddlerLang.voiceUrl(item.clip));
+      audio.play().catch(() => {});
+      ToddlerVocab.show(item.id);
+    });
+    paintPicker();
+  </script>
+</body>
+</html>

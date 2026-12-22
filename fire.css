@@ -1,0 +1,462 @@
+:root {
+  --ink: #2b2430;
+  --card: #ffffff;
+  --shadow: 0 10px 0 rgba(43, 36, 48, 0.14);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Khmer UI", "Leelawadee UI", "Nirmala UI", "Comic Sans MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(#ffb15a, #ffe0b0 46%, #fff6ea 46%, #ffd7b0);
+  user-select: none;
+  touch-action: none;
+}
+
+.start-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 18% 20%, #fff 0 28px, transparent 29px),
+    radial-gradient(circle at 80% 16%, #ffe27a 0 22px, transparent 23px),
+    linear-gradient(#ff8a4a, #ffd0a0 55%, #fff1dc 55%, #ffd2a8);
+}
+
+.start-gate.gone { display: none; }
+
+.start-btn {
+  width: min(78vw, 440px);
+  height: min(78vw, 440px);
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font: inherit;
+  color: var(--ink);
+}
+
+.start-truck, .truck-icon {
+  background: #ff5a4a;
+  border-radius: 12px 18px 10px 10px;
+  position: relative;
+}
+.start-pic { width: 220px; height: 150px; }
+.start-pic svg { width: 100%; height: 100%; }
+.truck-icon { width: 42px; height: 26px; }
+.start-truck::after, .truck-icon::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -10px;
+  height: 18px;
+  background: radial-gradient(circle at 22% 50%, #2b2430 0 8px, transparent 9px),
+    radial-gradient(circle at 78% 50%, #2b2430 0 8px, transparent 9px);
+}
+
+.start-title { font-size: clamp(26px, 4.2vw, 40px); }
+.start-label { font-size: clamp(20px, 3vw, 30px); }
+
+#app { height: 100%; display: flex; flex-direction: column; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 0;
+}
+
+.title-wrap { display: flex; align-items: center; gap: 10px; }
+h1 { margin: 0; font-size: clamp(22px, 3.2vw, 36px); }
+.top-actions { display: flex; gap: 10px; }
+
+.parent-btn {
+  min-width: 120px;
+  min-height: 64px;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font: inherit;
+  font-size: 22px;
+  box-shadow: var(--shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 0 16px;
+}
+
+.hidden { visibility: hidden; }
+
+#stage { flex: 1; position: relative; padding: 12px 18px 20px; }
+
+.gear-scene, .drive-scene, .hose-scene, .rescue-scene, .party {
+  height: 100%;
+}
+
+.prompt {
+  justify-self: center;
+  font-size: clamp(22px, 3.2vw, 36px);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 8px 22px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.gear-scene, .hose-scene, .rescue-scene {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+}
+
+.gear-main, .hose-main, .rescue-main {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+.hero-stage, .house-stage, .tool-btn, .hear-btn, .go-btn, .honk-btn, .next-btn, .flame-btn, .window-btn {
+  border: 0;
+  font: inherit;
+  touch-action: none;
+}
+
+.hero-stage, .house-stage {
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: linear-gradient(#8ec8ff, #eaf6ff 58%, #fff6ea);
+}
+
+.hero-art, .house-art {
+  position: absolute;
+  inset: 6% 10% 6%;
+}
+
+.hero-art svg, .house-art svg, .tool-btn svg, .wear svg, .party svg, .drive-truck svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wear-layer { position: absolute; inset: 0; pointer-events: none; }
+.wear {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  transform: translate(-50%, -50%);
+  animation: landsettle 0.4s ease;
+}
+
+.tool-tray {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tool-btn {
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 110px;
+}
+
+.tool-btn svg { width: min(12vw, 78px); height: min(12vw, 78px); }
+.tool-btn .tool-name { font-size: clamp(18px, 2.2vw, 26px); }
+.tool-btn.next { outline: 8px solid #ffd54a; animation: pulse 0.9s ease infinite; }
+
+.fly-piece {
+  position: fixed;
+  z-index: 40;
+  width: 88px;
+  height: 88px;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 0 rgba(43, 36, 48, 0.16));
+}
+.fly-piece svg { width: 100%; height: 100%; }
+
+.drive-scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(#8fd4ff 0 48%, #7ed957 48% 62%, #4a4a4a 62% 100%);
+}
+
+.drive-prompt {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.drive-truck {
+  position: absolute;
+  left: 18%;
+  bottom: 28%;
+  width: min(34vw, 240px);
+  height: min(24vw, 170px);
+  border: 0;
+  background: transparent;
+  transition: left 0.4s ease;
+}
+.drive-truck.siren { filter: drop-shadow(0 0 16px #ff5a4a); animation: sirenflash 0.35s ease 3; }
+
+.light-btn {
+  position: absolute;
+  right: 8%;
+  top: 16%;
+  width: 54px;
+  height: 110px;
+  border: 0;
+  border-radius: 18px;
+  background: #2b2430;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 2;
+}
+.light-dot { width: 28px; height: 28px; border-radius: 50%; background: #5a5360; }
+.light-btn.red .light-dot.red { background: #ff5a5a; box-shadow: 0 0 16px #ff5a5a; }
+.light-btn.green .light-dot.green { background: #5ad36a; box-shadow: 0 0 16px #5ad36a; }
+
+.star-pick {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  background: transparent;
+  z-index: 3;
+  animation: pulse 0.9s ease infinite;
+}
+.star-pick svg { width: 100%; height: 100%; }
+
+.water-stream {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #7ad0ff;
+  animation: stream 0.7s ease forwards;
+  pointer-events: none;
+}
+.steam-puff {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 30%, transparent 70%);
+  transform: translate(-50%, -50%);
+  animation: steam 0.8s ease forwards;
+  pointer-events: none;
+}
+.ladder-up {
+  position: absolute;
+  left: 38%;
+  top: 38%;
+  width: 70px;
+  height: 120px;
+  pointer-events: none;
+}
+.ladder-up svg { width: 100%; height: 100%; }
+.house-stage.saved-1, .house-stage.saved-2, .house-stage.saved-3 {
+  filter: drop-shadow(0 0 18px #ffe27a);
+}
+
+.drive-house {
+  position: absolute;
+  right: 8%;
+  bottom: 38%;
+  width: min(22vw, 160px);
+  transform-origin: bottom center;
+  transition: transform 0.4s ease;
+}
+
+.drive-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22%;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, #ffe27a 0 40px, transparent 40px 80px);
+}
+
+.drive-road.rolling { animation: roadmove 0.5s linear; }
+
+.drive-meter {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.92);
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 22px;
+}
+
+.flame-btn.out { animation: shrinkfire 0.4s ease forwards; }
+
+.water-splash {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d9f4ff 0 30%, #7ad0ff 55%, transparent 70%);
+  transform: translate(-50%, -50%);
+  animation: splash 0.7s ease forwards;
+  pointer-events: none;
+}
+
+.drive-controls {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.honk-btn, .go-btn {
+  width: min(20vw, 130px);
+  height: min(20vw, 130px);
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: var(--shadow);
+  font-size: clamp(24px, 3vw, 34px);
+}
+.honk-btn { background: #ffd54a; color: var(--ink); }
+.go-btn { background: #ff5a4a; }
+.go-btn.wait { background: #8b9bb0; }
+
+.flame-btn {
+  position: absolute;
+  width: 92px;
+  height: 110px;
+  background: transparent;
+  animation: flicker 0.5s ease infinite;
+}
+.flame-btn.next { filter: drop-shadow(0 0 12px #ffd54a); }
+
+.window-btn {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  background: transparent;
+}
+.window-btn.next { outline: 8px solid #ffd54a; border-radius: 24px; animation: pulse 0.9s ease infinite; }
+
+.party {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.party svg { width: min(42vw, 280px); height: min(32vw, 210px); }
+.friend-book { display: flex; gap: 10px; justify-content: center; }
+.friend-book span { width: 72px; height: 72px; }
+.friend-book svg { width: 100%; height: 100%; }
+
+.next-btn {
+  min-width: min(70vw, 360px);
+  min-height: 80px;
+  border-radius: 28px;
+  background: #ffd54a;
+  box-shadow: var(--shadow);
+  font-size: clamp(24px, 3.2vw, 34px);
+}
+
+.scene-video {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  border: 0;
+  padding: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+.scene-video video { width: 100%; height: 100%; object-fit: cover; }
+.scene-video .video-caption, .scene-video .roman {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 8px 16px;
+  border-radius: 16px;
+}
+.scene-video .video-caption { top: 16px; font-size: clamp(22px, 3vw, 34px); }
+.scene-video .roman { bottom: 18px; }
+
+.wiggle { animation: wiggle 0.4s ease; }
+.bounce { animation: bounce 0.45s ease; }
+.cheer {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%);
+  font-size: clamp(40px, 6vw, 72px);
+  pointer-events: none;
+  animation: rise 0.9s ease forwards;
+  color: #fff;
+}
+
+.burst { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.spark {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  animation: spark 0.7s ease-out forwards;
+}
+
+@keyframes pulse { 50% { transform: scale(1.04); } }
+@keyframes wiggle { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes bounce { 35% { transform: scale(1.1); } }
+@keyframes flicker { 50% { transform: scale(1.08) translateY(-4px); } }
+@keyframes landsettle {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  70% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 1; transform: translate(-50%, 10px); }
+  to { opacity: 0; transform: translate(-50%, -40px); }
+}
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+@keyframes roadmove { from { background-position: 0 0; } to { background-position: -80px 0; } }
+@keyframes shrinkfire { to { transform: scale(0.1); opacity: 0; } }
+@keyframes splash { to { transform: translate(-50%, -50%) scale(2.2); opacity: 0; } }
+@keyframes sirenflash { 50% { filter: drop-shadow(0 0 22px #4aa3ff); } }
+@keyframes stream { to { left: calc(8% + var(--tx)); top: calc(78% + var(--ty)); opacity: 0.2; } }
+@keyframes steam { to { transform: translate(-50%, -90%) scale(1.8); opacity: 0; } }
+
+@media (max-aspect-ratio: 3/4) {
+  .gear-main, .hose-main, .rescue-main, .tool-tray { grid-template-columns: 1fr; }
+}

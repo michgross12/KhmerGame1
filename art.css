@@ -1,0 +1,228 @@
+img.game-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  border-radius: 18px;
+  background: #fff6ea;
+}
+
+.pick-art,
+.start-pic {
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.pick-art img.game-pic,
+.start-pic img.game-pic {
+  object-fit: cover;
+  border-radius: 28px;
+}
+
+.start-pic img.game-pic,
+.pick-art img.game-pic,
+.hero-art img.game-pic,
+.house-art img.game-pic,
+.tree-art img.game-pic,
+.gift-art img.game-pic,
+.hang img.game-pic,
+.wear img.game-pic,
+.sleigh-craft img.game-pic,
+.drive-car img.game-pic,
+.drive-truck img.game-pic,
+.drive-jeep img.game-pic,
+.drive-sky-hospital img.game-pic,
+.drive-hill img.game-pic,
+.space-moon img.game-pic,
+.space-rocket img.game-pic,
+.egg-btn img.game-pic,
+.dino-btn img.game-pic,
+.nest-book img.game-pic,
+.star-pick img.game-pic,
+.ladder-up img.game-pic,
+.fly-piece img.game-pic,
+.fly-tool img.game-pic,
+.care-mark img.game-pic,
+.farm-animal.home img.game-pic,
+.ornament-book img.game-pic,
+.friend-book img.game-pic,
+.rock-book img.game-pic,
+.bed .patient-art,
+.patient-wrap .patient-art,
+.bed img.patient-art,
+.patient-wrap img.patient-art {
+  width: 100%;
+  height: 100%;
+}
+
+.patient-art img.game-pic,
+.patient-card .patient-pic img.game-pic {
+  width: 100%;
+  height: 100%;
+}
+
+.patient-card img.game-pic {
+  width: min(26vw, 210px);
+  height: min(32vw, 250px);
+}
+
+.big-card img.game-pic {
+  width: min(28vw, 170px);
+  height: min(28vw, 170px);
+}
+
+.animal-card img.game-pic {
+  width: min(16vw, 110px);
+  height: min(16vw, 110px);
+}
+
+.ingredient img.game-pic {
+  width: min(16vw, 120px);
+  height: min(16vw, 120px);
+}
+
+.bowl-bit img.game-pic,
+.basket-bit img.game-pic {
+  width: 68px;
+  height: 68px;
+}
+
+.bowl-contents img.game-pic {
+  width: min(22vw, 120px);
+  height: min(22vw, 120px);
+}
+
+.shape-target img.game-pic {
+  width: min(36vw, 220px);
+  height: min(36vw, 220px);
+}
+
+.shape-btn img.game-pic {
+  width: min(22vw, 140px);
+  height: min(22vw, 140px);
+}
+
+.apple-btn img.game-pic {
+  width: min(28vw, 180px);
+  height: min(28vw, 180px);
+}
+
+.barn img.game-pic,
+.farm-animal img.game-pic {
+  width: min(18vw, 120px);
+  height: min(18vw, 120px);
+}
+
+.tool-btn img.game-pic {
+  width: min(12vw, 78px);
+  height: min(12vw, 78px);
+}
+
+.hospital .tool-btn img.game-pic,
+body.hospital .tool-btn img.game-pic {
+  width: min(14vw, 92px);
+  height: min(14vw, 92px);
+}
+
+.chart-stickers img.game-pic,
+.badge img.game-pic {
+  width: 42px;
+  height: 42px;
+}
+
+.party .chart-stickers img.game-pic {
+  width: 64px;
+  height: 64px;
+}
+
+.wash-sink img.game-pic,
+.coat .doctor-hero img.game-pic {
+  width: 80%;
+  height: 80%;
+}
+
+.party img.game-pic,
+.checkup .doctor-hero img.game-pic {
+  width: min(28vw, 170px);
+  height: min(28vw, 170px);
+}
+
+.sticker-btn img.game-pic {
+  width: min(18vw, 120px);
+  height: min(18vw, 120px);
+}
+
+.lobby-btn img.game-pic,
+.doctor-hero img.game-pic {
+  width: min(18vw, 130px);
+  height: min(18vw, 130px);
+}
+
+.checkup .doctor-hero img.game-pic {
+  width: min(40vw, 240px);
+  height: min(40vw, 240px);
+}
+
+.house-card img.game-pic {
+  width: min(22vw, 168px);
+  height: min(22vw, 168px);
+}
+
+.party-friend img.game-pic,
+.party-tree img.game-pic {
+  width: 100%;
+  height: auto;
+}
+
+.party > img.game-pic {
+  width: min(42vw, 280px);
+  height: min(32vw, 210px);
+}
+
+.video-cue img.game-pic {
+  width: 72%;
+  height: 72%;
+  margin: 14%;
+  border-radius: 16px;
+}
+
+.album-sticker img.game-pic {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.home-surprise img.game-pic {
+  width: 64px;
+  height: 64px;
+  background: #fff6d8;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ffd54a;
+}
+
+.sticker-award-pic img.game-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+}
+
+.story-bead img.game-pic {
+  width: 26px;
+  height: 26px;
+}
+
+.start-story img.game-pic {
+  width: 44px;
+  height: 44px;
+}
+
+.patient-pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.patient-pic.sore img.game-pic {
+  filter: saturate(0.85);
+}

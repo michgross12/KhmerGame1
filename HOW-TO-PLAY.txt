@@ -1,0 +1,241 @@
+Toddler games
+=============
+
+Eight touch-screen games for a 3-year-old. There is no losing, no timer, and no reading needed.
+The games open in Khmer. Every subgame starts with the same greeting words: hello, how are you, I am fine, thank you, and please. He taps the picture to hear the word again, then taps Next. After the greetings, one short word names that game.
+The Khmer voice is the friendly female voice, spoken a little slower and a little warmer so the words are easier for him to hear.
+Each play shuffles the order, the friends, or the jobs, so a second round is not the same as the first.
+He plays by tapping. A mouse is needed only to open Settings, which takes a right-click.
+
+Stickers
+--------
+Finishing a game gives a sticker. A big sticker pops up. Tap it to keep it.
+The sticker book is on the home page, above the games. The newest sticker bounces.
+Five dots show how close the next surprise is. Every 5 stickers, something new appears on the home page:
+5 glowing book, 10 a bunny friend, 15 balloons, 20 a rainbow sky, 25 a crown, 30 a party of friends.
+After that, every 5 stickers brings another shiny surprise. Later stickers from the same game can be shiny.
+Tap the sticker book to see every sticker.
+To start the sticker book again, right-click Settings, enter PIN 2182, and tap Clear stickers.
+
+Khmer is the language every time the games open. The old English button is gone, so he cannot switch language by tapping it.
+Settings stays in English. Right-click Settings to open it. A normal tap does nothing. Inside Settings, tap Sound on or Sound off. Games and the restart button use a normal tap. To change language, right-click Settings and enter PIN 2182. Then choose Khmer or English. English lasts only until the games are closed. The next time they open, the language is Khmer again.
+After the same PIN, Clear stickers empties the sticker book and the saved collections. It asks once more before it clears them.
+A wrong PIN does not change the language or clear the stickers.
+
+The home page shows a word of the day. Tap it to hear the Khmer. Words he has heard appear in the word book under it. Tap a word in the book to hear it again.
+In Little Khmer, the Learn card teaches greetings, family, body, home, school, and hero words. Each tap shows the Khmer word and speaks it.
+
+Play on this PC
+---------------
+1. Double-click Play.bat
+2. The picker opens fullscreen in Edge or Chrome. The browser translate prompt is turned off, so the Khmer stays as it is.
+3. Tap Little Hospital, Little Christmas, Little Fire Engine, Little Rocket, Little Dinosaurs, Little Nursery, Little Superhero, or Little Khmer
+4. To leave fullscreen, press Alt+F4 or swipe from the top and close the window
+
+You can also double-click Play-Hospital.bat, Play-Christmas.bat, Play-Fire.bat, Play-Rocket.bat, Play-Dino.bat, Play-Nursery.bat, or Play-Hero.bat to open one game straight away.
+
+Little Hospital / មន្ទីរពេទ្យតូច
+---------------
+A hospital visit. Your child drives there, sees the doctor, then helps as the doctor.
+
+1. Tap the red cross to start
+2. A short cartoon of the drive plays. Partway through, the cartoon pauses and the car glows. Tap the car and the cartoon continues, so the ambulance keeps going. A tap on the empty picture just sparkles. A grown-up can tap Skip to let the cartoon continue, and tap Skip again to move on
+3. Drive the ambulance: tap Go, or tap the ambulance. The road is a little longer or shorter each visit, and the red lights come at different times. At a red light, tap the traffic light, then Go again. Tap Beep to flash the lights. Tap the stars on the road and they fly into the star bag
+4. An arrival cartoon plays, then the hospital lobby. Tap the doors, then tap the bell
+5. A cartoon of the doctor plays. Then the doctor says hello. Tap the doctor, then tap Listen to hear a heartbeat, then take the sticker
+6. A hand-washing cartoon plays. Tap soap, then water, then the towel. The sink pops with each step
+7. A doctor-coat cartoon plays. Tap the coat and it flies onto the doctor, then tap the stethoscope
+8. An exam-room cartoon plays, then three animal friends wait. Each visit picks different friends and different hurts. More patients brings friends who were not in the last waiting room
+9. Tap a friend, then tap the glowing tool. The tool flies onto the sore spot. A bandage goes on the arm, the knee, or a bump
+10. The first bandage of the visit plays a short cartoon of the bandage going on an arm
+11. Each friend needs three caring steps
+12. If he taps a different tool, it just wiggles and the game names the glowing one
+13. After a friend is all better, pick one of three stickers. That sticker goes on the chart, then a short happy cartoon plays
+14. When all three friends are better, an all-better cartoon plays. A sticker pops up. Tap it to keep it. Then he can see more patients, drive again, or tap Goodbye
+
+There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, such as the car or the fire engine, and the cartoon continues. A grown-up can tap Skip.
+
+The Hospital, Games, and Settings buttons at the top are for a grown-up. Sound is inside Settings.
+
+Little Christmas / បុណ្យណូអែលតូច
+---------------
+A Christmas story. Your child decorates the tree, wraps presents, then flies the sleigh and delivers gifts.
+
+1. Tap the star to start
+2. A snowy morning cartoon plays. Partway through, it pauses. Tap the window and the cartoon continues. A grown-up can tap Skip
+3. Decorate the tree: tap the glowing ornament. Each visit picks five ornaments from a bigger set, in a new order. The ornament flies onto the tree and stays there. The tree glows more with each piece
+4. When the tree is full, tap the star so it flies onto the top of the tree. Then a cartoon of the lights coming on plays
+5. Wrap three presents: tap paper, then ribbon, then the bow. Each piece flies onto the box and the gift bounces. The wrapping paper colors change each visit, and the paper, ribbon, and bow sit in a new place each time
+6. A wrapping cartoon plays, then Santa's sleigh flies over the village
+7. Tap Go to fly the sleigh toward the next house, then tap the glowing house. Each visit picks three houses from bunny, puppy, kitten, bear, and duck, in a new order. The present flies to the door and the house lights up
+8. After three houses, a delivery cartoon plays, then a Christmas party cartoon
+9. The ornament book keeps every ornament he has hung. A sticker pops up. Tap it to keep it. Tap Play again
+
+There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, such as the car or the fire engine, and the cartoon continues. A grown-up can tap Skip.
+
+Little Fire Engine / ឡានពន្លត់អគ្គិភ័យតូច
+---------------
+A fire-station story. Your child puts on gear, drives the truck, sprays the fire, and rescues a friend.
+
+1. Tap the fire engine to start
+2. A fire-station cartoon plays. Partway through, it pauses. Tap the glowing fire engine and the cartoon continues. A grown-up can tap Skip
+3. Tap the glowing hat, coat, and boots. Each visit asks for them in a new order. Each piece flies onto the bear and stays there
+4. A driving cartoon plays
+5. Drive the truck: tap Go, or tap the truck. The road is a little longer or shorter each visit, and the red lights come at different times. At a red light, tap the traffic light. Tap Siren to flash the lights. Tap the stars on the road
+6. A hose cartoon plays. Tap the glowing flame, or tap the hose. The flames sit in different places each visit. Water flies to the fire, the flame shrinks, and steam puffs up
+7. A rescue cartoon plays. The friend in the window is a bunny, a puppy, or a kitten, and the next visit picks a different friend. Tap the ladder so it flies to the window, then tap the friend so the friend comes down
+8. Tap the blanket so it flies onto the friend. Then a safe cartoon plays, then a party cartoon. The friend book keeps every friend he has rescued
+9. A sticker pops up. Tap it to keep it. Tap Play again
+
+There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, such as the car or the fire engine, and the cartoon continues. A grown-up can tap Skip.
+
+Little Rocket / រ៉ុក្កែតតូច
+---------------
+A space story. Your child puts on a suit, fuels the rocket, flies through the stars, and hops on the moon.
+
+1. Tap the rocket to start
+2. A ready-to-fly cartoon plays. Partway through, it pauses. Tap the rocket and the cartoon continues. A grown-up can tap Skip
+3. Tap the glowing helmet, suit, and boots. Each visit asks for them in a new order. Each piece flies onto the bunny
+4. Tap the fuel can three times. Each can flies into the rocket, the rocket rumbles, and the gauge fills
+5. Tap 3, then 2, then 1. The rocket shakes and puffs smoke
+6. A launch cartoon plays, then a space cartoon
+7. Tap the glowing star. The stars sit in new places each visit. The star flies to the rocket, the rocket flies toward it, and the moon grows bigger
+8. A moon cartoon plays. Tap the flag so it flies onto the moon, then tap three moon rocks, then tap the bunny three times to hop. The rocks are a new color each visit, and footprints stay on the moon
+9. Tap the bunny to wave to Earth. Then a flying-home cartoon plays. The rock book keeps the moon rocks he has found
+10. A sticker pops up. Tap it to keep it. Tap Play again
+
+There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, such as the car or the fire engine, and the cartoon continues. A grown-up can tap Skip.
+
+Little Dinosaurs / ដាយណូស័រតូច
+---------------
+A dinosaur valley story. Your child puts on explorer gear, drives a jeep, hatches eggs, feeds the babies, and plays with them.
+
+1. Tap the dinosaur to start
+2. A valley cartoon plays. Partway through, it pauses. Tap the glowing dinosaur and the cartoon continues. A grown-up can tap Skip
+3. Tap the glowing hat, backpack, and boots. Each visit asks for them in a new order. Each piece flies onto the bunny
+4. A jeep cartoon plays
+5. Drive the jeep: tap Go, or tap the jeep. The path is a little longer or shorter each visit, and the jeep is a new color. Tap Roar for a dinosaur sound. Tap the stars on the path
+6. A dig cartoon plays. Tap the brush three times. Dirt puffs up and the eggs appear
+7. Tap each egg. A baby dinosaur pops out. Each visit hatches three babies from a bigger nest
+8. A hatching cartoon plays
+9. Feed each baby: tap the glowing food. The babies come in a new order, and the food flies to the dinosaur
+10. A feeding cartoon plays
+11. Tap each baby dinosaur so it stomps, then tap each baby again to give a hug
+12. A dinosaur party cartoon plays. The nest book keeps every kind of baby he has hatched
+13. A sticker pops up. Tap it to keep it. Tap Play again for a new nest
+
+There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, such as the car or the fire engine, and the cartoon continues. A grown-up can tap Skip.
+
+Little Nursery / សាលាតូច
+---------------
+A nursery day. Your child says hello, packs a bag, goes to nursery, plays, eats a snack, and says goodbye.
+
+1. Tap the nursery picture to start
+2. The greeting words play, then the nursery intro
+3. Tap the teacher and say hello
+4. Pack the bag: tap the bag, then the apple, then the water. Each thing shows its Khmer word
+5. Tap the nursery door
+6. Tap the coat to hang it up
+7. Play: tap the ball, then the book, then the blocks
+8. Tap the apple for a snack
+9. Tap the teacher and say bye
+10. A sticker pops up. Tap it to keep it. Tap Play again
+
+Little Superhero / វីរបុរសតូច
+---------------
+A gentle superhero story. Your child puts on a cape and mask, flies, and helps a puppy and a kitten. There is no fighting.
+
+1. Tap the superhero picture to start
+2. The greeting words play, then the superhero intro
+3. Tap the cape, then the mask. The bunny becomes the superhero
+4. Tap the hero to fly
+5. Tap the puppy to help, then tap the kitten to help
+6. Tap the hero to wave
+7. A sticker pops up. Tap it to keep it. Tap Play again
+
+Little Khmer
+------------
+A touch-screen game that teaches basic words. In Khmer it speaks Khmer. In English it speaks English.
+
+The first menu
+--------------
+- Food: choose burger, juice, banana milk, or toast. After a snack is ready, tap Another snack for a different recipe
+- Animals: a farm. Tap an animal to hear its name and send it to the barn. The animals start in new places each visit. The barn door pops as each animal arrives. When every animal is home, a short farm video plays. Partway through, it pauses. Tap the cow and the video continues. After that, tap each animal to wave goodbye.
+- Count: hear a number, then put that many apples, bananas, or oranges in the basket. Each fruit flies into the basket. After three baskets, tap Play again
+- Words: hear a word, then tap the matching picture. The right picture flies up. The next word is different from the last one. After four words, tap Play again
+- Colors: hear a color, then tap red, yellow, blue, green, or purple. The matching color splashes. The colors sit in a new order each time. After four colors, tap Play again
+- Learn: tap a group, then tap a picture to see and hear the Khmer word. Groups are hello words, family, body, home, school, and hero
+Stars stay on the first menu after a finished round.
+A finished snack, farm visit, count, words, or colors round also gives a sticker for the home-page book.
+
+Food game
+---------
+- Burger: tap bread, meat, salad, and tomato. Each piece flies into the bowl. Then tap the bowl twice to build the burger.
+- Juice: tap orange and water, then tap the bowl twice to mix.
+- Banana milk: tap banana and milk, then tap the bowl twice to mix.
+- Toast: tap bread, cheese, and tomato. Each piece flies into the bowl. Then tap the bowl twice to build the toast.
+
+Any order is fine. If he taps the bowl too soon, it just wiggles and says bowl.
+
+Yes is taught as បាទ in Khmer, which is what a boy says. A girl says ចាស.
+
+The Home, Games, and Settings buttons at the top are for a grown-up. Sound is inside Settings.
+From a recipe, Home goes back to the food menu.
+
+Share with someone else
+-----------------------
+1. Right-click this folder and choose Send to > Compressed (zipped) folder
+2. Send the zip file by email, USB stick, or a shared drive
+3. The other person unzips it and double-clicks Play.bat
+
+Keep these together:
+- Play.bat
+- Play-Hospital.bat
+- Play-Christmas.bat
+- Play-Fire.bat
+- Play-Rocket.bat
+- Play-Dino.bat
+- Play-Nursery.bat
+- Play-Hero.bat
+- play.html
+- play.css
+- stickers.js
+- stickers.css
+- lang.js
+- vocab.js
+- intro.js
+- settings.css
+- learn.css
+- art.js
+- art.css
+- index.html
+- hospital.html
+- hospital.css
+- hospital.js
+- christmas.html
+- christmas.css
+- christmas.js
+- fire.html
+- fire.css
+- fire.js
+- rocket.html
+- rocket.css
+- rocket.js
+- dinosaur.html
+- dinosaur.css
+- dinosaur.js
+- nursery.html
+- nursery.css
+- nursery.js
+- hero.html
+- hero.css
+- hero.js
+- styles.css
+- game.js
+- video-play.js
+- video-play.css
+- HOW-TO-PLAY.txt
+- the audio folder, including audio/en
+- the voice folder, including voice/en
+- the video folder
+- the art folder

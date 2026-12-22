@@ -1,0 +1,627 @@
+// Little Christmas: decorate the tree, wrap presents, then fly the sleigh and deliver gifts.
+
+const stage = document.getElementById("stage");
+const homeBtn = document.getElementById("homeBtn");
+const startGate = document.getElementById("startGate");
+const startBtn = document.getElementById("startBtn");
+const burst = document.getElementById("burst");
+const snow = document.getElementById("snow");
+const settingsBtn = document.getElementById("settingsBtn");
+const L = ToddlerLang.t;
+
+const ORNAMENT_POOL = [
+  { id: "star", name: "ផ្កាយ", nameEn: "Star", clip: "xmas-star", spot: { x: 50, y: 24 }, draw: drawStar },
+  { id: "ball", name: "បាល់", nameEn: "Ball", clip: "xmas-ball", spot: { x: 42, y: 48 }, draw: () => drawBall("#ff5a6a") },
+  { id: "candy", name: "ស្ករគ្រាប់", nameEn: "Candy", clip: "xmas-candy", spot: { x: 64, y: 54 }, draw: drawCandy },
+  { id: "light", name: "ភ្លើង", nameEn: "Light", clip: "xmas-light", spot: { x: 42, y: 70 }, draw: drawLight },
+  { id: "bell", name: "កណ្ដឹង", nameEn: "Bell", clip: "xmas-bell", spot: { x: 58, y: 78 }, draw: drawBell },
+  { id: "snow", name: "ព្រិល", nameEn: "Snowflake", clip: "xmas-snow", spot: { x: 36, y: 40 }, draw: drawSnow },
+  { id: "cane", name: "ស្ករដំបង", nameEn: "Candy cane", clip: "xmas-cane", spot: { x: 68, y: 42 }, draw: drawCandy },
+  { id: "sock", name: "ស្រោមជើង", nameEn: "Stocking", clip: "xmas-sock", spot: { x: 50, y: 62 }, draw: drawSock },
+];
+
+const WRAP_STEPS = [
+  { id: "paper", name: "ក្រដាស", nameEn: "Paper", clip: "xmas-paper", draw: drawPaper },
+  { id: "ribbon", name: "ខ្សែបូ", nameEn: "Ribbon", clip: "xmas-ribbon", draw: drawRibbon },
+  { id: "bow", name: "បូ", nameEn: "Bow", clip: "xmas-bow", draw: drawBow },
+];
+
+const HOUSE_POOL = [
+  { id: "bunny", name: "ទន្សាយ", nameEn: "Bunny", clip: "xmas-bunny" },
+  { id: "puppy", name: "កូនឆ្កែ", nameEn: "Puppy", clip: "xmas-puppy" },
+  { id: "kitten", name: "កូនឆ្មា", nameEn: "Kitten", clip: "xmas-kitten" },
+  { id: "bear", name: "ខ្លាឃ្មុំ", nameEn: "Bear", clip: "xmas-bear" },
+  { id: "duck", name: "ទា", nameEn: "Duck", clip: "xmas-duck" },
+];
+
+const GIFT_COLOR_POOL = ["#ff5a6a", "#4aa3ff", "#5ad36a", "#ffd54a", "#c9a0ff", "#ff8ab5"];
+
+let soundOn = true;
+let audioCtx = null;
+let currentAudio = null;
+let speakToken = 0;
+let musicTimer = 0;
+let screen = "tree";
+let sceneVideo = null;
+let partySticker = false;
+let busy = false;
+let hung = [];
+let ornamentIndex = 0;
+let wrapIndex = 0;
+let wrapStep = 0;
+let wrapped = [];
+let houseIndex = 0;
+let delivered = [];
+let ornaments = [];
+let houses = [];
+let giftColors = [];
+let ornamentBook = [];
+
+try {
+  ornamentBook = JSON.parse(localStorage.getItem("xmasOrnaments") || "[]");
+  if (!Array.isArray(ornamentBook)) ornamentBook = [];
+} catch (err) {
+  ornamentBook = [];
+}
+
+function shuffle(list) {
+  return list
+    .map((item) => ({ item, sort: Math.random() }))
+    .sort((a, b) => a.sort - b.sort)
+    .map((entry) => entry.item);
+}
+
+function unlockAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function beep(freq, duration, type, volume) {
+  if (!soundOn) return;
+  unlockAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.value = freq;
+  gain.gain.value = volume || 0.1;
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function playHappy() {
+  beep(523, 0.12, "sine", 0.1);
+  setTimeout(() => beep(659, 0.12, "sine", 0.1), 90);
+  setTimeout(() => beep(784, 0.18, "sine", 0.1), 180);
+}
+
+function playBoing() {
+  beep(220, 0.16, "square", 0.05);
+  setTimeout(() => beep(330, 0.16, "square", 0.04), 70);
+}
+
+function hush() {
+  speakToken += 1;
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentAudio = null;
+  }
+}
+
+function startMusic() {
+  if (!soundOn || musicTimer) return;
+  const notes = [659, 659, 659, 659, 659, 659, 659, 784, 523, 587, 659];
+  let index = 0;
+  musicTimer = setInterval(() => {
+    if (!soundOn) return;
+    beep(notes[index % notes.length], 0.18, "sine", 0.016);
+    index += 1;
+  }, 420);
+}
+
+function stopMusic() {
+  if (!musicTimer) return;
+  clearInterval(musicTimer);
+  musicTimer = 0;
+}
+
+function speak(clip) {
+  if (!soundOn) return;
+  hush();
+  const token = speakToken;
+  currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
+  currentAudio.play().catch(() => {});
+  currentAudio.onended = () => {
+    if (token === speakToken) currentAudio = null;
+  };
+}
+
+function onTap(el, handler) {
+  el.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    event.preventDefault();
+    handler(event);
+  });
+}
+
+function sparkle(x, y, color) {
+  for (let i = 0; i < 8; i += 1) {
+    const spark = document.createElement("div");
+    spark.className = "spark";
+    spark.style.left = x + "px";
+    spark.style.top = y + "px";
+    spark.style.background = color || "#fff";
+    spark.style.setProperty("--dx", Math.round(Math.random() * 160 - 80) + "px");
+    spark.style.setProperty("--dy", Math.round(Math.random() * 160 - 80) + "px");
+    burst.appendChild(spark);
+    setTimeout(() => spark.remove(), 700);
+  }
+}
+
+function cheer(text) {
+  const el = document.createElement("div");
+  el.className = "cheer";
+  el.textContent = text;
+  stage.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+}
+
+function wiggle(el) {
+  el.classList.remove("wiggle");
+  void el.offsetWidth;
+  el.classList.add("wiggle");
+}
+
+function bounce(el) {
+  el.classList.remove("bounce");
+  void el.offsetWidth;
+  el.classList.add("bounce");
+}
+
+function stopSceneVideo() {
+  if (!sceneVideo) return;
+  ToddlerVideo.stop(sceneVideo);
+  sceneVideo = null;
+}
+
+function playSceneVideo(src, caption, clip, next) {
+  stopSceneVideo();
+  sceneVideo = ToddlerVideo.play({
+    host: stage,
+    src,
+    caption,
+    skipText: L("បន្ត", "Skip"),
+    yesText: L("ល្អ!", "Yes!"),
+    speak: () => speak(clip),
+    speakTap: (clip) => speak(clip),
+    playHappy,
+    cheer,
+    next,
+  });
+}
+
+function setScreen(next) {
+  screen = next;
+  homeBtn.classList.toggle("hidden", next === "video");
+  hush();
+  stopSceneVideo();
+  busy = false;
+  if (next === "video") stage.innerHTML = "";
+  if (next === "tree") renderTree();
+  if (next === "star") renderStarTop();
+  if (next === "wrap") renderWrap();
+  if (next === "sleigh") renderSleigh();
+  if (next === "party") renderParty();
+}
+
+function startChristmas() {
+  partySticker = false;
+  hung = [];
+  ornamentIndex = 0;
+  wrapIndex = 0;
+  wrapStep = 0;
+  wrapped = [];
+  houseIndex = 0;
+  delivered = [];
+  ornaments = shuffle(ORNAMENT_POOL).slice(0, 5);
+  houses = shuffle(HOUSE_POOL).slice(0, 3);
+  giftColors = shuffle(GIFT_COLOR_POOL).slice(0, 3);
+  setScreen("video");
+  playSceneVideo("video/christmas-morning.mp4", L("ព្រឹកណូអែល!", "Christmas morning!"), "xmas-morning", () => setScreen("tree"));
+}
+
+function renderTree() {
+  busy = false;
+  const ornament = ornaments[ornamentIndex];
+  stage.innerHTML = `
+    <div class="tree-scene">
+      <button class="prompt hear-btn" id="hearTree" type="button">${L("ចុច " + ornament.name + "!", "Tap the " + ornament.nameEn.toLowerCase() + "!")}</button>
+      <div class="tree-main">
+        <div class="tree-stage glow-${hung.length}" id="treeStage">
+          <div class="tree-art">${drawTree()}</div>
+          <div class="hang-layer" id="hangLayer"></div>
+        </div>
+        <div class="tool-tray" id="toolTray"></div>
+      </div>
+    </div>
+  `;
+  onTap(document.getElementById("hearTree"), () => speak(ornament.clip));
+  paintHangs();
+  paintOrnaments();
+  speak(ornament.clip);
+}
+
+function paintHangs() {
+  const art = document.querySelector("#treeStage .tree-art");
+  if (art) art.innerHTML = drawTree();
+  const layer = document.getElementById("hangLayer");
+  if (layer) layer.innerHTML = "";
+}
+
+function paintOrnaments() {
+  const tray = document.getElementById("toolTray");
+  tray.innerHTML = "";
+  const needed = ornaments[ornamentIndex];
+  const choices = shuffle([needed, ...shuffle(ORNAMENT_POOL.filter((item) => item.id !== needed.id && !hung.includes(item.id))).slice(0, 3)]);
+  choices.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.className = "tool-btn" + (item.id === needed.id ? " next" : "");
+    btn.type = "button";
+    btn.innerHTML = `${item.draw()}<span class="tool-name">${L(item.name, item.nameEn)}</span>`;
+    onTap(btn, (event) => useOrnament(item, btn, event));
+    tray.appendChild(btn);
+  });
+}
+
+function useOrnament(item, btn, event) {
+  if (busy) return;
+  sparkle(event.clientX, event.clientY, "#ffe27a");
+  const needed = ornaments[ornamentIndex];
+  if (item.id !== needed.id) {
+    playBoing();
+    wiggle(btn);
+    speak(needed.clip);
+    return;
+  }
+  busy = true;
+  playHappy();
+  speak("xmas-hang");
+  flyTo(btn, document.getElementById("treeStage"), needed.spot, item.draw(), () => {
+    hung.push(item.id);
+    if (!ornamentBook.includes(item.id)) {
+      ornamentBook.push(item.id);
+      localStorage.setItem("xmasOrnaments", JSON.stringify(ornamentBook));
+    }
+    paintHangs();
+    ornamentIndex += 1;
+    if (ornamentIndex >= ornaments.length) {
+      cheer(L("ល្អ!", "Yes!"));
+      setTimeout(() => setScreen("star"), 700);
+      return;
+    }
+    renderTree();
+  });
+}
+
+function renderStarTop() {
+  busy = false;
+  stage.innerHTML = `
+    <div class="tree-scene">
+      <button class="prompt hear-btn" id="hearStar" type="button">${L("ដាក់ផ្កាយលើដើមឈើ!", "Put the star on the tree!")}</button>
+      <div class="tree-main">
+        <div class="tree-stage glow-5" id="treeStage">
+          <div class="tree-art">${drawTree()}</div>
+          <div class="hang-layer" id="hangLayer"></div>
+        </div>
+        <div class="tool-tray">
+          <button class="tool-btn next" id="starBtn" type="button">${drawStar()}<span class="tool-name">${L("ផ្កាយ", "Star")}</span></button>
+        </div>
+      </div>
+    </div>
+  `;
+  paintHangs();
+  onTap(document.getElementById("hearStar"), () => speak("xmas-star-top"));
+  onTap(document.getElementById("starBtn"), (event) => {
+    if (busy) return;
+    busy = true;
+    sparkle(event.clientX, event.clientY, "#ffe27a");
+    playHappy();
+    speak("xmas-star");
+    flyTo(document.getElementById("starBtn"), document.getElementById("treeStage"), { x: 50, y: 16 }, drawStar(), () => {
+      const art = document.querySelector("#treeStage .tree-art");
+      if (art) art.innerHTML = pic("tree-star");
+      setTimeout(() => {
+        setScreen("video");
+        playSceneVideo("video/tree-lights.mp4", L("ដើមឈើភ្លឺហើយ!", "The tree is glowing!"), "xmas-tree-done", () => setScreen("wrap"));
+      }, 800);
+    });
+  });
+  speak("xmas-star-top");
+}
+
+function renderWrap() {
+  busy = false;
+  const step = WRAP_STEPS[wrapStep];
+  stage.innerHTML = `
+    <div class="wrap-scene">
+      <button class="prompt hear-btn" id="hearWrap" type="button">${L("អំណោយ " + (wrapIndex + 1) + ": ចុច " + step.name + "!", "Present " + (wrapIndex + 1) + ": tap the " + step.nameEn.toLowerCase() + "!")}</button>
+      <div class="wrap-main">
+        <div class="gift-stage" id="giftStage">
+          <div class="gift-art">${drawGift()}</div>
+        </div>
+        <div class="tool-tray" id="toolTray"></div>
+      </div>
+    </div>
+  `;
+  onTap(document.getElementById("hearWrap"), () => speak(step.clip));
+  const tray = document.getElementById("toolTray");
+  shuffle(WRAP_STEPS).forEach((item) => {
+    const btn = document.createElement("button");
+    btn.className = "tool-btn" + (item.id === step.id ? " next" : "");
+    btn.type = "button";
+    btn.innerHTML = `${item.draw()}<span class="tool-name">${L(item.name, item.nameEn)}</span>`;
+    onTap(btn, (event) => useWrap(item, btn, event));
+    tray.appendChild(btn);
+  });
+  speak(step.clip);
+}
+
+function useWrap(item, btn, event) {
+  if (busy) return;
+  sparkle(event.clientX, event.clientY, "#ffd0d6");
+  const needed = WRAP_STEPS[wrapStep];
+  if (item.id !== needed.id) {
+    playBoing();
+    wiggle(btn);
+    speak(needed.clip);
+    return;
+  }
+  busy = true;
+  playHappy();
+  speak("xmas-wrap-ok");
+  flyTo(btn, document.getElementById("giftStage"), { x: 50, y: 52 }, item.draw(), () => {
+    wrapped.push(item.id);
+    const giftArt = document.querySelector("#giftStage .gift-art");
+    if (giftArt) giftArt.innerHTML = drawGift();
+    wrapStep += 1;
+    if (wrapStep < WRAP_STEPS.length) {
+      renderWrap();
+      const gift = document.getElementById("giftStage");
+      if (gift) gift.classList.add("bounce");
+      return;
+    }
+    wrapIndex += 1;
+    wrapStep = 0;
+    wrapped = [];
+    if (wrapIndex >= 3) {
+      setTimeout(() => {
+        setScreen("video");
+        playSceneVideo("video/wrap-presents.mp4", L("អំណោយរួចហើយ!", "The presents are wrapped!"), "xmas-wrap-done", () => {
+          setScreen("video");
+          playSceneVideo("video/santa-sleigh.mp4", L("តាណូអែលមកហើយ!", "Santa is here!"), "xmas-santa", () => setScreen("sleigh"));
+        });
+      }, 800);
+      return;
+    }
+    setTimeout(renderWrap, 700);
+  });
+}
+
+function renderSleigh() {
+  busy = false;
+  const house = houses[houseIndex];
+  stage.innerHTML = `
+    <div class="sleigh-scene">
+      <div class="prompt sleigh-prompt">${house ? L("ចុចផ្ទះ " + house.name + "!", "Tap the " + house.nameEn.toLowerCase() + "'s house!") : L("ដឹកអំណោយរួចហើយ!", "All the presents are delivered!")}</div>
+      <div class="sleigh-craft" id="sleighCraft" style="left:${8 + houseIndex * 22}%">${drawSleigh()}</div>
+      <div class="house-row" id="houseRow"></div>
+      <button class="go-btn" id="goBtn" type="button">${L("ទៅ", "Go")}</button>
+    </div>
+  `;
+  const row = document.getElementById("houseRow");
+  houses.forEach((item, index) => {
+    const btn = document.createElement("button");
+    btn.className = "house-card" + (delivered.includes(item.id) ? " done" : "") + (index === houseIndex ? " next" : "");
+    btn.type = "button";
+    btn.innerHTML = `${drawHouse(item.id, delivered.includes(item.id))}<span>${L(item.name, item.nameEn)}</span>`;
+    onTap(btn, (event) => tapHouse(item, index, btn, event));
+    row.appendChild(btn);
+  });
+  onTap(document.getElementById("goBtn"), () => {
+    playHappy();
+    speak("xmas-go");
+    const craft = document.getElementById("sleighCraft");
+    craft.style.left = 8 + Math.min(houseIndex, 2) * 28 + "%";
+    craft.classList.remove("fly");
+    void craft.offsetWidth;
+    craft.classList.add("fly");
+    bounce(craft);
+  });
+  if (house) speak(house.clip);
+}
+
+function tapHouse(item, index, btn, event) {
+  sparkle(event.clientX, event.clientY, "#ffe27a");
+  if (index !== houseIndex) {
+    playBoing();
+    wiggle(btn);
+    speak(houses[houseIndex].clip);
+    return;
+  }
+  if (busy) return;
+  busy = true;
+  playHappy();
+  speak("xmas-deliver");
+  const craft = document.getElementById("sleighCraft");
+  craft.style.left = 8 + index * 28 + "%";
+  craft.classList.add("fly");
+  flyTo(craft, btn, { x: 50, y: 40 }, drawPaper(), () => {
+    delivered.push(item.id);
+    btn.classList.add("lit");
+    houseIndex += 1;
+    if (houseIndex >= houses.length) {
+      setScreen("video");
+      playSceneVideo("video/deliver-gifts.mp4", L("អំណោយដល់ផ្ទះហើយ!", "The present is at the door!"), "xmas-delivered", () => {
+        setScreen("video");
+        playSceneVideo("video/christmas-party.mp4", L("រីករាយបុណ្យណូអែល!", "Merry Christmas!"), "xmas-party", () => setScreen("party"));
+      });
+      return;
+    }
+    renderSleigh();
+  });
+}
+
+function renderParty() {
+  stage.innerHTML = `
+    <div class="party">
+      <div class="party-friends">
+        <div class="party-friend">${drawBear()}</div>
+        <div class="party-tree">${pic("tree-star")}</div>
+        <div class="party-friend">${drawBunny()}</div>
+        <div class="party-friend">${drawPuppy()}</div>
+        <div class="party-friend">${drawKitten()}</div>
+      </div>
+      <div class="prompt">${L("រីករាយបុណ្យណូអែល!", "Merry Christmas!")}</div>
+      <div class="ornament-book">${ornamentBook.map((id) => {
+        const ornament = ORNAMENT_POOL.find((item) => item.id === id);
+        return ornament ? `<span>${ornament.draw()}</span>` : "";
+      }).join("")}</div>
+      <button class="next-btn" id="againBtn" type="button">${L("លេងទៀត!", "Play again!")}</button>
+    </div>
+  `;
+  playHappy();
+  speak("xmas-hooray");
+  if (!partySticker) {
+    partySticker = true;
+    ToddlerStickers.award("christmas", { pack: "voice" });
+  }
+  onTap(document.getElementById("againBtn"), () => startChristmas());
+}
+
+function flyTo(fromEl, toEl, spot, art, done) {
+  const from = fromEl.getBoundingClientRect();
+  const to = toEl.getBoundingClientRect();
+  const startX = from.left + from.width / 2;
+  const startY = from.top + from.height / 2;
+  const endX = to.left + to.width * (spot.x / 100);
+  const endY = to.top + to.height * (spot.y / 100);
+  const flyer = document.createElement("div");
+  flyer.className = "fly-piece";
+  flyer.innerHTML = art;
+  document.body.appendChild(flyer);
+  const started = performance.now();
+  const tick = (now) => {
+    const t = Math.min(1, (now - started) / 760);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const x = startX + (endX - startX) * ease;
+    const y = startY + (endY - startY) * ease - Math.sin(Math.PI * ease) * 100;
+    flyer.style.left = x - 44 + "px";
+    flyer.style.top = y - 44 + "px";
+    flyer.style.transform = "scale(" + (1.15 - 0.25 * ease) + ") rotate(" + (-16 + 22 * ease) + "deg)";
+    if (t < 1) {
+      requestAnimationFrame(tick);
+      return;
+    }
+    flyer.remove();
+    done();
+  };
+  requestAnimationFrame(tick);
+}
+
+function icon(inner) {
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${inner}</svg>`;
+}
+
+function sceneSvg(inner) {
+  return `<svg viewBox="0 0 220 240" aria-hidden="true">${inner}</svg>`;
+}
+
+function drawTree() {
+  if (hung.length >= 4) return pic("tree-full");
+  if (hung.length > 0) return pic("tree-few");
+  return pic("tree-dark");
+}
+function drawStar() { return pic("star"); }
+function drawBall() { return pic("ball"); }
+function drawCandy() { return pic("candy"); }
+function drawLight() { return pic("xmas-light"); }
+function drawSnow() { return pic("snow"); }
+function drawSock() { return pic("sock"); }
+function drawBell() { return pic("bell"); }
+function drawPaper() { return pic("paper"); }
+function drawRibbon() { return pic("ribbon"); }
+function drawBow() { return pic("bow"); }
+function drawGift() {
+  if (wrapped.includes("bow")) return pic("gift");
+  if (wrapped.includes("ribbon")) return pic("gift-ribbon");
+  if (wrapped.includes("paper")) return pic("gift-paper");
+  return pic("gift-box");
+}
+function drawSleigh() { return pic("sleigh"); }
+function drawHouse(friend) {
+  if (friend === "bunny") return pic("bunny-plain");
+  if (friend === "puppy") return pic("puppy");
+  if (friend === "bear") return pic("bear");
+  if (friend === "duck") return pic("duck");
+  if (friend === "kitten") return pic("kitten");
+  return pic("house");
+}
+function drawBear() { return pic("bear"); }
+function drawBunny() { return pic("bunny-plain"); }
+function drawPuppy() { return pic("puppy"); }
+function drawKitten() { return pic("kitten"); }
+
+function makeSnow() {
+  for (let i = 0; i < 28; i += 1) {
+    const flake = document.createElement("div");
+    flake.className = "flake";
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.animationDuration = 6 + Math.random() * 8 + "s";
+    flake.style.animationDelay = -Math.random() * 8 + "s";
+    snow.appendChild(flake);
+  }
+}
+
+onTap(startBtn, () => {
+  unlockAudio();
+  playHappy();
+  startMusic();
+  startGate.classList.add("gone");
+  ToddlerIntro.start({ game: "christmas", play: speak, done: startChristmas });
+});
+
+onTap(homeBtn, () => {
+  playBoing();
+  startChristmas();
+});
+
+onTap(settingsBtn, () => ToddlerLang.openSettings());
+
+ToddlerLang.setSoundControl({
+  isOn: () => soundOn,
+  toggle: () => {
+    soundOn = !soundOn;
+    if (!soundOn) {
+      hush();
+      stopMusic();
+    } else {
+      startMusic();
+    }
+  },
+});
+
+function paintChristmasChrome() {
+  settingsBtn.textContent = ToddlerLang.settingsLabel();
+  document.querySelector(".start-title").textContent = L("បុណ្យណូអែលតូច", "Little Christmas");
+  document.querySelector(".start-label").textContent = L("ចុចដើម្បីលេងណូអែល", "Tap to play Christmas");
+  document.querySelector("h1").textContent = L("បុណ្យណូអែលតូច", "Little Christmas");
+  homeBtn.textContent = L("ណូអែល", "Christmas");
+  document.querySelector(".games-link").textContent = "Games";
+}
+paintChristmasChrome();
+
+document.addEventListener("contextmenu", (event) => event.preventDefault());
+makeSnow();

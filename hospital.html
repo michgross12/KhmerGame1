@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="km" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>មន្ទីរពេទ្យតូច</title>
+  <link rel="stylesheet" href="hospital.css" />
+  <link rel="stylesheet" href="video-play.css" />
+  <link rel="stylesheet" href="stickers.css" />
+  <link rel="stylesheet" href="art.css" />
+  <link rel="stylesheet" href="settings.css" />
+  <link rel="stylesheet" href="learn.css" />
+</head>
+<body>
+  <div id="startGate" class="start-gate">
+    <button id="startBtn" class="start-btn" type="button">
+      <span class="start-pic" aria-hidden="true"><img class="game-pic" src="art/pick-hospital.jpg" alt="" draggable="false"></span>
+      <span class="start-title">មន្ទីរពេទ្យតូច</span>
+      <span class="start-label">ចុចដើម្បីទៅមន្ទីរពេទ្យ</span>
+    </button>
+  </div>
+
+  <div id="app">
+    <header class="topbar">
+      <button id="homeBtn" class="parent-btn hidden" type="button" aria-label="មន្ទីរពេទ្យ">
+        មន្ទីរពេទ្យ
+      </button>
+      <div class="title-wrap">
+        <div class="cross" aria-hidden="true"></div>
+        <h1>មន្ទីរពេទ្យតូច</h1>
+      </div>
+      <div class="top-actions">
+        <button id="settingsBtn" class="parent-btn" type="button">Settings</button>
+        <a class="parent-btn games-link" href="play.html">Games</a>
+      </div>
+    </header>
+
+    <main id="stage"></main>
+  </div>
+
+  <div id="burst" class="burst" aria-hidden="true"></div>
+  <script src="lang.js"></script>
+  <script src="vocab.js"></script>
+  <script src="intro.js"></script>
+  <script src="art.js"></script>
+  <script src="video-play.js"></script>
+  <script src="stickers.js"></script>
+  <script src="hospital.js"></script>
+</body>
+</html>
