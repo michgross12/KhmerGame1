@@ -263,6 +263,12 @@
     return Promise.resolve();
   }
 
+  function speakTap(clip) {
+    if (!clip || !soundOn()) return Promise.resolve();
+    if (playing && current && !current.ended) return Promise.resolve();
+    return speakClip(clip);
+  }
+
   function clipsFor(text, el) {
     const raw = String(text || "").replace(/\s+/g, " ").trim();
     if (!raw) return [];
@@ -311,7 +317,10 @@
       return;
     }
     const audio = current;
+    let done = false;
     const go = () => {
+      if (done) return;
+      done = true;
       if (busy() && current !== audio) {
         after(fn);
         return;
@@ -367,6 +376,7 @@
 
   document.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (window.ToddlerFlow && ToddlerFlow.locked()) return;
     if (event.target.closest("#settingsLayer, #settingsBtn, .settings-layer")) return;
     const card = event.target.closest("a.pick-card");
     if (card) {
@@ -381,7 +391,8 @@
     const host = event.target.closest(".prompt, .video-caption, .khmer, .card-label, .lobby-label, .tool-name, .need, .chart-label, .cheer, .sticker-award-text, .vocab-chip, h1, .start-title, .start-label, .start-khmer, .intro-km, .intro-next, .pick-title, .drive-meter, .star-bag, .prize-name, #startBtn");
     if (!host) return;
     const text = host.id === "startBtn" ? visibleText(host.querySelector(".start-label") || host) : visibleText(host);
-    if (clipsFor(text, host).length) speakText(text, host);
+    const clips = clipsFor(text, host);
+    if (clips.length) speakTap(oneClip(clips));
   }, true);
 
   const observer = new MutationObserver((records) => {
@@ -401,5 +412,5 @@
   if (document.body) startWatch();
   else document.addEventListener("DOMContentLoaded", startWatch);
 
-  window.ToddlerSay = { clipsFor, speakText, speakClip, speakSeq, oneClip, lead, stop, after, later, busy };
+  window.ToddlerSay = { clipsFor, speakText, speakClip, speakTap, speakSeq, oneClip, lead, stop, after, later, busy };
 })();

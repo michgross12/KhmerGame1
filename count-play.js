@@ -50,6 +50,7 @@
       btn.innerHTML = pic(opts.art || "star");
       btn.addEventListener("pointerdown", (event) => {
         if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (window.ToddlerFlow && ToddlerFlow.locked()) return;
         event.preventDefault();
         if (btn.classList.contains("counted")) return;
         btn.classList.add("counted");
@@ -59,7 +60,8 @@
         if (opts.playHappy && counted === target) opts.playHappy();
         if (window.ToddlerFun) ToddlerFun.star();
         if (counted === target) {
-          if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(() => opts.done && opts.done(), 900);
+          if (window.ToddlerFlow) ToddlerFlow.wait(() => opts.done && opts.done(), 900);
+          else if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(() => opts.done && opts.done(), 900);
           else setTimeout(() => opts.done && opts.done(), 900);
         }
       });
@@ -67,6 +69,7 @@
     }
     host.querySelector("#countHear").addEventListener("pointerdown", (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
+      if (window.ToddlerFlow && ToddlerFlow.locked()) return;
       event.preventDefault();
       if (opts.speak) opts.speak(number.id);
     });

@@ -72,6 +72,7 @@
 
   function stop(wrap) {
     if (!wrap) return;
+    wrap.stopped = true;
     const video = wrap.querySelector("video");
     if (video) {
       video.pause();
@@ -102,12 +103,20 @@
     let finished = false;
     let waiting = false;
     let resumed = false;
+    let tapped = false;
 
     const finish = () => {
-      if (finished) return;
+      if (finished || wrap.stopped) return;
       finished = true;
       stop(wrap);
       opts.next();
+    };
+
+    const startPlay = () => {
+      video.play().catch(() => {
+        if (wrap.stopped || finished) return;
+        finish();
+      });
     };
 
     const resumeStory = () => {
@@ -118,7 +127,7 @@
       tapPrompt.classList.add("hidden");
       const hot = wrap.querySelector(".video-hotspot");
       if (hot) hot.remove();
-      video.play().catch(finish);
+      startPlay();
     };
 
     const showBeat = () => {
@@ -137,6 +146,8 @@
         if (event.pointerType === "mouse" && event.button !== 0) return;
         event.preventDefault();
         event.stopPropagation();
+        if (tapped) return;
+        tapped = true;
         burst(wrap, event.clientX, event.clientY, "#ffe27a");
         if (opts.playHappy) opts.playHappy();
         if (opts.cheer) opts.cheer(opts.yesText || "Yes");
@@ -177,9 +188,12 @@
       if (waiting) return;
       finish();
     });
-    video.addEventListener("error", finish);
+    video.addEventListener("error", () => {
+      if (wrap.stopped || finished) return;
+      finish();
+    });
     if (opts.speak) opts.speak();
-    video.play().catch(finish);
+    startPlay();
     return wrap;
   }
 

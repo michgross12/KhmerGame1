@@ -169,6 +169,11 @@ function speak(clip) {
   speakSeq([clip]);
 }
 
+function speakTap(clip) {
+  if (window.ToddlerSay && ToddlerSay.speakTap) ToddlerSay.speakTap(clip);
+  else speak(clip);
+}
+
 function speakSeq(clips) {
   if (!soundOn) return;
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(clips) : (clips || []).filter(Boolean)[0];
@@ -182,6 +187,7 @@ function speakSeq(clips) {
 }
 
 function waitThen(fn, ms) {
+  if (window.ToddlerFlow) return ToddlerFlow.wait(fn, ms || 0);
   if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(fn, ms || 0);
   else setTimeout(fn, ms || 0);
 }
@@ -208,6 +214,7 @@ function hush() {
 function onTap(el, handler) {
   el.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (window.ToddlerFlow && ToddlerFlow.locked() && el.id !== "homeBtn" && el.id !== "settingsBtn") return;
     event.preventDefault();
     handler(event);
   });
@@ -269,7 +276,7 @@ function playSceneVideo(src, caption, clip, next) {
     skipText: L("បន្ត", "Skip"),
     yesText: L("ល្អ", "Yes"),
     speak: () => speak(clip),
-    speakTap: (clip) => speak(clip),
+    speakTap: (clip) => speakTap(clip),
     playHappy,
     cheer,
     next,
@@ -277,6 +284,7 @@ function playSceneVideo(src, caption, clip, next) {
 }
 
 function setScreen(next) {
+  if (window.ToddlerFlow) ToddlerFlow.cancel();
   screen = next;
   homeBtn.classList.toggle("hidden", next === "drive" || next === "video");
   stopSceneVideo();
@@ -297,6 +305,7 @@ function setScreen(next) {
 }
 
 function startVisit() {
+  if (window.ToddlerFlow) ToddlerFlow.cancel();
   partySticker = false;
   arrived = false;
   driveProgress = 0;
@@ -384,6 +393,7 @@ function tapLight() {
 }
 
 function tapGo(event) {
+  if (driveProgress >= driveGoal) return;
   unlockAudio();
   sparkle(event.clientX, event.clientY, "#8be07a");
   if (lightState === "red") {
@@ -1187,6 +1197,7 @@ function drawCoat() { return pic("coat"); }
 function drawSink() { return pic("sink"); }
 
 onTap(startBtn, () => {
+  if (startGate.classList.contains("gone")) return;
   unlockAudio();
   playHappy();
   startMusic();

@@ -180,7 +180,10 @@
     `;
     document.body.appendChild(layer);
     if (!opts || opts.sound !== false) playClip(opts && opts.pack, "sticker-new");
+    let closed = false;
     const close = () => {
+      if (closed) return;
+      closed = true;
       layer.remove();
       if (milestone) showMilestone(milestone, opts);
       else if (opts && opts.done) opts.done();
@@ -207,9 +210,12 @@
     `;
     document.body.appendChild(layer);
     if (!opts || opts.sound !== false) playClip(opts && opts.pack, prizeClip(milestone));
+    let closed = false;
     layer.querySelector(".sticker-award-card").addEventListener("pointerdown", (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       event.preventDefault();
+      if (closed) return;
+      closed = true;
       layer.remove();
       if (opts && opts.done) opts.done();
     });
@@ -288,7 +294,8 @@
       btn.addEventListener("pointerdown", (event) => {
         if (event.pointerType === "mouse" && event.button !== 0) return;
         event.preventDefault();
-        playClip("voice", btn.dataset.clip);
+        if (window.ToddlerSay && ToddlerSay.speakTap) ToddlerSay.speakTap(btn.dataset.clip);
+        else playClip("voice", btn.dataset.clip);
       });
     });
     if (fresh) localStorage.removeItem(FRESH);

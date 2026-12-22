@@ -68,6 +68,11 @@ function speak(clip) {
   speakSeq([clip]);
 }
 
+function speakTap(clip) {
+  if (window.ToddlerSay && ToddlerSay.speakTap) ToddlerSay.speakTap(clip);
+  else speak(clip);
+}
+
 function speakSeq(clips) {
   if (!soundOn) return;
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(clips) : (clips || []).filter(Boolean)[0];
@@ -81,6 +86,7 @@ function speakSeq(clips) {
 }
 
 function waitThen(fn, ms) {
+  if (window.ToddlerFlow) return ToddlerFlow.wait(fn, ms || 0);
   if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(fn, ms || 0);
   else setTimeout(fn, ms || 0);
 }
@@ -88,6 +94,7 @@ function waitThen(fn, ms) {
 function onTap(el, handler) {
   el.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (window.ToddlerFlow && ToddlerFlow.locked() && el.id !== "homeBtn" && el.id !== "settingsBtn") return;
     event.preventDefault();
     handler(event);
   });
@@ -129,7 +136,7 @@ function playSceneVideo(src, caption, clip, next) {
     skipText: L("បន្ត", "Skip"),
     yesText: L("ល្អ", "Yes"),
     speak: () => speak(clip),
-    speakTap: (tapClip) => speak(tapClip),
+    speakTap: (tapClip) => speakTap(tapClip),
     playHappy,
     next: () => {
       sceneVideo = null;
@@ -140,6 +147,7 @@ function playSceneVideo(src, caption, clip, next) {
 }
 
 function startNursery() {
+  if (window.ToddlerFlow) ToddlerFlow.cancel();
   packed = [];
   played = [];
   partySticker = false;
@@ -168,6 +176,7 @@ function renderHello() {
 
 function renderPack() {
   const next = PACK.find((item) => !packed.includes(item.id));
+  if (!next) return;
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("កាបូប", "Bag")}</div>
@@ -239,6 +248,7 @@ function renderCoat() {
 
 function renderPlay() {
   const next = PLAY.find((item) => !played.includes(item.id));
+  if (!next) return;
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("លេង", "Play")}</div>
@@ -332,6 +342,7 @@ function paintChrome() {
 paintChrome();
 
 onTap(startBtn, () => {
+  if (startGate.classList.contains("gone")) return;
   playHappy();
   startGate.classList.add("gone");
   ToddlerIntro.start({ game: "nursery", play: speak, done: startNursery });

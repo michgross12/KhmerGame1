@@ -42,6 +42,7 @@
         btn.setAttribute("aria-label", en ? color.en : color.km);
         btn.addEventListener("pointerdown", (event) => {
           if (event.pointerType === "mouse" && event.button !== 0) return;
+          if (window.ToddlerFlow && ToddlerFlow.locked()) return;
           event.preventDefault();
           if (opts.speak) opts.speak(color.id);
           if (color.id !== target.id) {
@@ -54,17 +55,20 @@
           if (opts.playHappy) opts.playHappy();
           if (window.ToddlerFun) ToddlerFun.star();
           if (wins >= rounds) {
-            if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(() => opts.done && opts.done(), 700);
+            if (window.ToddlerFlow) ToddlerFlow.wait(() => opts.done && opts.done(), 700);
+            else if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(() => opts.done && opts.done(), 700);
             else setTimeout(() => opts.done && opts.done(), 700);
             return;
           }
-          if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(paint, 700);
+          if (window.ToddlerFlow) ToddlerFlow.wait(paint, 700);
+          else if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(paint, 700);
           else setTimeout(paint, 700);
         });
         row.appendChild(btn);
       });
       host.querySelector("#colorHear").addEventListener("pointerdown", (event) => {
         if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (window.ToddlerFlow && ToddlerFlow.locked()) return;
         event.preventDefault();
         if (opts.speak) opts.speak(target.id);
       });

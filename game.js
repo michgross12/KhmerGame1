@@ -186,6 +186,11 @@ function playClip(id) {
   playSeq([id]);
 }
 
+function playTap(id) {
+  if (window.ToddlerSay && ToddlerSay.speakTap) ToddlerSay.speakTap(id);
+  else playClip(id);
+}
+
 function playSeq(ids) {
   if (!soundOn) return;
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(ids) : (ids || []).filter(Boolean)[0];
@@ -199,6 +204,7 @@ function playSeq(ids) {
 }
 
 function waitThen(fn, ms) {
+  if (window.ToddlerFlow) return ToddlerFlow.wait(fn, ms || 0);
   if (window.ToddlerSay && ToddlerSay.later) return ToddlerSay.later(fn, ms || 0);
   return setTimeout(fn, ms || 0);
 }
@@ -222,6 +228,7 @@ function hush() {
 function onTap(el, handler) {
   el.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (window.ToddlerFlow && ToddlerFlow.locked() && el.id !== "homeBtn" && el.id !== "settingsBtn") return;
     event.preventDefault();
     handler(event);
   });
@@ -250,6 +257,7 @@ function cheer(text) {
 }
 
 function setScreen(next) {
+  if (window.ToddlerFlow) ToddlerFlow.cancel();
   screen = next;
   homeBtn.classList.toggle("hidden", next === "home");
   if (countTimer) {
@@ -658,7 +666,7 @@ function playFarmVideo() {
     skipText: L("បន្ត", "Skip"),
     yesText: L("ល្អ", "Yes"),
     speak: () => playClip("video-tap-cow"),
-    speakTap: (clip) => playClip(clip),
+    speakTap: (clip) => playTap(clip),
     playHappy,
     cheer,
     next: () => {
@@ -918,6 +926,7 @@ function drawBananaMilk() { return pic("banana-milk"); }
 function drawBarn() { return pic("barn"); }
 
 onTap(startBtn, () => {
+  if (startGate.classList.contains("gone")) return;
   unlockAudio();
   playHappy();
   startGate.classList.add("gone");

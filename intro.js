@@ -23,14 +23,21 @@
     const layer = card("hello", "សួស្តី", "Hello", english ? "Play" : "លេង");
     ToddlerVocab.show("hello");
     opts.play("intro-hello");
+    let started = false;
     layer.querySelector("#introPic").addEventListener("pointerdown", (event) => {
       event.preventDefault();
-      opts.play("intro-hello");
+      if (started) return;
+      if (window.ToddlerSay && ToddlerSay.speakTap) ToddlerSay.speakTap("intro-hello");
+      else opts.play("intro-hello");
     });
     layer.querySelector("#introNext").addEventListener("pointerdown", (event) => {
       event.preventDefault();
+      if (started) return;
+      started = true;
+      if (window.ToddlerFlow) ToddlerFlow.hold();
       const go = () => {
         layer.remove();
+        if (window.ToddlerFlow) ToddlerFlow.free();
         opts.done();
       };
       if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(go, 550);
@@ -46,7 +53,9 @@
     const leave = () => {
       if (left) return;
       left = true;
-      location.href = "play.html";
+      const goHome = () => { location.href = "play.html"; };
+      if (window.ToddlerSay && ToddlerSay.after) ToddlerSay.after(goHome);
+      else goHome();
     };
     layer.querySelector("#introPic").addEventListener("pointerdown", (event) => {
       event.preventDefault();
