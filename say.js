@@ -210,6 +210,7 @@
   let lastStart = 0;
   let pendingClip = "";
   let playing = false;
+  let leavingPicker = false;
 
   function pageName() {
     return (location.pathname.split("/").pop() || "play.html").toLowerCase();
@@ -231,8 +232,12 @@
     pendingClip = "";
     playing = false;
     if (!current) return;
+    const audio = current;
     current.pause();
     current = null;
+    const done = audio._toddlerDone;
+    audio._toddlerDone = null;
+    if (done) done();
   }
 
   function playNow(clip) {
@@ -246,9 +251,13 @@
       playing = false;
       const next = pendingClip;
       pendingClip = "";
+      const done = audio._toddlerDone;
+      audio._toddlerDone = null;
       if (next) playNow(next);
+      if (done) done();
     };
     audio.onended = finish;
+    audio.onerror = finish;
     audio.play().catch(finish);
   }
 
@@ -321,14 +330,19 @@
     const go = () => {
       if (done) return;
       done = true;
+      audio.removeEventListener("ended", go);
+      audio.removeEventListener("error", go);
+      if (audio._toddlerDone === go) audio._toddlerDone = null;
       if (busy() && current !== audio) {
         after(fn);
         return;
       }
       fn();
     };
+    audio._toddlerDone = go;
     audio.addEventListener("ended", go, { once: true });
     audio.addEventListener("error", go, { once: true });
+    if (audio.ended || audio.error) go();
   }
 
   function later(fn, ms) {
@@ -381,13 +395,16 @@
     const card = event.target.closest("a.pick-card");
     if (card) {
       event.preventDefault();
+      if (leavingPicker) return;
+      leavingPicker = true;
+      if (window.ToddlerFlow) ToddlerFlow.hold();
       const title = card.querySelector(".pick-title");
       speakText(title ? title.textContent : card.textContent, title || card);
       const href = card.getAttribute("href");
       later(() => { location.href = href; }, 800);
       return;
     }
-    if (event.target.closest("button") && !event.target.closest(".prompt, .hear-btn, .intro-next, #startBtn, .sticker-book-btn")) return;
+    if (event.target.closest("button") && !event.target.closest(".intro-next, #startBtn, .sticker-book-btn")) return;
     const host = event.target.closest(".prompt, .video-caption, .khmer, .card-label, .lobby-label, .tool-name, .need, .chart-label, .cheer, .sticker-award-text, .vocab-chip, h1, .start-title, .start-label, .start-khmer, .intro-km, .intro-next, .pick-title, .drive-meter, .star-bag, .prize-name, #startBtn");
     if (!host) return;
     const text = host.id === "startBtn" ? visibleText(host.querySelector(".start-label") || host) : visibleText(host);

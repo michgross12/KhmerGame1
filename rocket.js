@@ -264,7 +264,7 @@ function renderGear() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearGear"), () => speak(item.clip));
+  onTap(document.getElementById("hearGear"), () => speakTap(item.clip));
   paintWorn();
   const tray = document.getElementById("toolTray");
   shuffle(GEAR).forEach((gear) => {
@@ -328,7 +328,7 @@ function renderFuel() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearFuel"), () => speak("rocket-fuel"));
+  onTap(document.getElementById("hearFuel"), () => speakTap("rocket-fuel"));
   onTap(document.getElementById("fuelBtn"), (event) => addFuel(event));
   onTap(document.getElementById("snackBtn"), (event) => {
     playBoing();
@@ -487,7 +487,7 @@ function renderMoon() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearMoon"), () => speak(!flagPlanted ? "rocket-flag" : rocks < 3 ? "rocket-rock" : "rocket-hop"));
+  onTap(document.getElementById("hearMoon"), () => speakTap(!flagPlanted ? "rocket-flag" : rocks < 3 ? "rocket-rock" : "rocket-hop"));
   onTap(document.getElementById("flagBtn"), (event) => plantFlag(event));
   onTap(document.getElementById("hopBtn"), (event) => hopBunny(event));
   onTap(document.getElementById("moonBunny"), (event) => hopBunny(event));
@@ -597,7 +597,7 @@ function renderWave() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearWave"), () => speak("rocket-wave"));
+  onTap(document.getElementById("hearWave"), () => speakTap("rocket-wave"));
   const wave = (event) => {
     if (busy) return;
     busy = true;

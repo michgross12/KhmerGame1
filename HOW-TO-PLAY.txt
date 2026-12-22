@@ -46,7 +46,7 @@ A hospital visit. Your child drives there, sees the doctor, then helps as the do
 
 1. Tap Play to start
 2. Hello plays. Tap Play again to begin
-3. A short cartoon of the drive plays. Partway through, the cartoon pauses and the car glows. Tap the car and the cartoon continues. A tap on the empty picture just sparkles. A grown-up can tap Skip
+3. A short cartoon of the drive plays. Partway through, the cartoon pauses and the car glows. Tap the car and the cartoon continues. A tap on the empty picture just sparkles. A grown-up holds Skip to skip the cartoon
 4. Drive the ambulance: tap Go, or tap the ambulance. At a red light, tap the traffic light, then Go again. Tap Beep to flash the lights. Tap the stars on the road
 5. An arrival cartoon plays, then the hospital lobby. Tap Door, then Bell, then Doctor
 6. A cartoon of the doctor plays. Tap Doctor, then Listen, then Sticker
@@ -59,7 +59,7 @@ A hospital visit. Your child drives there, sees the doctor, then helps as the do
 13. If he taps a different tool, it just wiggles and the game names the glowing one
 14. After a friend is better, pick a sticker. The game says the sticker color and counts the friends he has helped. When all three friends are better, a sticker pops up, then Goodbye, then the games page
 
-There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up can tap Skip.
+There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up holds Skip.
 
 The Hospital, Games, and Settings buttons at the top are for a grown-up. Sound is inside Settings.
 
@@ -69,7 +69,7 @@ A Christmas story. Your child decorates the tree, wraps presents, then flies the
 
 1. Tap Play to start
 2. Hello plays. Tap Play to begin
-3. A snowy morning cartoon plays. Partway through, it pauses. Tap Window and the cartoon continues. A grown-up can tap Skip
+3. A snowy morning cartoon plays. Partway through, it pauses. Tap Window and the cartoon continues. A grown-up holds Skip
 4. Decorate the tree: tap the glowing ornament. Each visit picks five ornaments from a bigger set, in a new order
 5. When the tree is full, tap Star. Then a cartoon of the lights coming on plays
 6. Wrap three presents: tap Paper, then Ribbon, then Bow
@@ -78,7 +78,7 @@ A Christmas story. Your child decorates the tree, wraps presents, then flies the
 9. After three houses, a delivery cartoon plays, then a Christmas party cartoon
 10. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
 
-There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up can tap Skip.
+There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up holds Skip.
 While he decorates, the game counts each ornament up to five and says its color. Each wrapped present has a color. Each delivered gift is counted.
 
 Fire / ឡានទឹក
@@ -87,7 +87,7 @@ A fire-station story. Your child puts on gear, drives the truck, sprays the fire
 
 1. Tap Play to start
 2. Hello plays. Tap Play to begin
-3. A fire-station cartoon plays. Partway through, it pauses. Tap Fire and the cartoon continues. A grown-up can tap Skip
+3. A fire-station cartoon plays. Partway through, it pauses. Tap Fire and the cartoon continues. A grown-up holds Skip
 4. Tap Hat, Coat, and Boots. Each visit asks for them in a new order
 5. A driving cartoon plays
 6. Drive the truck: tap Go, or tap the truck. At a red light, tap the traffic light. Tap Siren. Tap the stars on the road
@@ -96,7 +96,7 @@ A fire-station story. Your child puts on gear, drives the truck, sprays the fire
 9. Tap Blanket. Then a safe cartoon plays, then a party cartoon
 10. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
 
-There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up can tap Skip.
+There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up holds Skip.
 The traffic light says Red or Green. Each flame and each star is counted.
 
 Rocket / រ៉ុក្កែត
@@ -105,7 +105,7 @@ A space story. Your child puts on a suit, fuels the rocket, flies through the st
 
 1. Tap Play to start
 2. Hello plays. Tap Play to begin
-3. A ready-to-fly cartoon plays. Partway through, it pauses. Tap Rocket and the cartoon continues. A grown-up can tap Skip
+3. A ready-to-fly cartoon plays. Partway through, it pauses. Tap Rocket and the cartoon continues. A grown-up holds Skip
 4. Tap Helmet, Suit, and Boots. Each visit asks for them in a new order
 5. Tap Fuel three times
 6. Tap 3, then 2, then 1
@@ -117,7 +117,7 @@ A space story. Your child puts on a suit, fuels the rocket, flies through the st
 
 Fuel taps, stars, and moon rocks are counted. Each moon rock has a color.
 
-There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up can tap Skip.
+There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up holds Skip.
 
 Dinosaurs / ដាយណូស័រ
 ---------------
@@ -125,7 +125,7 @@ A dinosaur valley story. Your child puts on explorer gear, drives a jeep, hatche
 
 1. Tap Play to start
 2. Hello plays. Tap Play to begin
-3. A valley cartoon plays. Partway through, it pauses. Tap Dinosaur and the cartoon continues. A grown-up can tap Skip
+3. A valley cartoon plays. Partway through, it pauses. Tap Dinosaur and the cartoon continues. A grown-up holds Skip
 4. Tap Hat, Backpack, and Boots. Each visit asks for them in a new order
 5. A jeep cartoon plays
 6. Drive the jeep: tap Go, or tap the jeep. Tap Roar. Tap the stars on the path
@@ -140,7 +140,7 @@ A dinosaur valley story. Your child puts on explorer gear, drives a jeep, hatche
 
 The jeep has a color. Each hatched egg is counted, and the game says the egg color.
 
-There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up can tap Skip.
+There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up holds Skip.
 
 Nursery / សាលា
 ---------------

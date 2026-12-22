@@ -267,7 +267,7 @@ function renderGear() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearGear"), () => speak(item.clip));
+  onTap(document.getElementById("hearGear"), () => speakTap(item.clip));
   paintWorn();
   const tray = document.getElementById("toolTray");
   shuffle(GEAR).forEach((gear) => {
@@ -471,7 +471,7 @@ function renderHose() {
     onTap(btn, (event) => tapFlame(item, index, btn, event));
     house.appendChild(btn);
   });
-  onTap(document.getElementById("hearHose"), () => speak("fire-tap-flame"));
+  onTap(document.getElementById("hearHose"), () => speakTap("fire-tap-flame"));
   onTap(document.getElementById("hoseBtn"), (event) => {
     const flameBtn = document.querySelector(".flame-btn.next");
     const flame = flames[flameIndex];
@@ -539,7 +539,7 @@ function renderRescue() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearRescue"), () => speak(ladderUp ? rescueFriend.clip : "fire-ladder"));
+  onTap(document.getElementById("hearRescue"), () => speakTap(ladderUp ? rescueFriend.clip : "fire-ladder"));
   onTap(document.getElementById("bunnyBtn"), (event) => saveBunny(event));
   onTap(document.getElementById("ladderBtn"), (event) => raiseLadder(event));
   speak(ladderUp ? rescueFriend.clip : "fire-ladder");
@@ -603,7 +603,7 @@ function renderBlanket() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearBlanket"), () => speak("fire-blanket"));
+  onTap(document.getElementById("hearBlanket"), () => speakTap("fire-blanket"));
   onTap(document.getElementById("blanketBtn"), (event) => {
     if (busy) return;
     busy = true;

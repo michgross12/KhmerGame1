@@ -170,16 +170,30 @@
       }
     });
 
-    wrap.querySelector(".video-skip").addEventListener("pointerdown", (event) => {
+    const skipBtn = wrap.querySelector(".video-skip");
+    let skipHold = 0;
+    const clearSkipHold = () => {
+      if (!skipHold) return;
+      clearTimeout(skipHold);
+      skipHold = 0;
+    };
+    skipBtn.addEventListener("pointerdown", (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       event.preventDefault();
       event.stopPropagation();
-      if (waiting) {
-        resumeStory();
-        return;
-      }
-      finish();
+      clearSkipHold();
+      skipHold = setTimeout(() => {
+        skipHold = 0;
+        if (waiting) {
+          resumeStory();
+          return;
+        }
+        finish();
+      }, 900);
     });
+    skipBtn.addEventListener("pointerup", clearSkipHold);
+    skipBtn.addEventListener("pointerleave", clearSkipHold);
+    skipBtn.addEventListener("pointercancel", clearSkipHold);
 
     video.addEventListener("timeupdate", () => {
       if (!waiting && !resumed && video.currentTime >= beat.at) showBeat();

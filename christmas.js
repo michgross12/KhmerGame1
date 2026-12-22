@@ -268,7 +268,7 @@ function renderTree() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearTree"), () => speak(ornament.clip));
+  onTap(document.getElementById("hearTree"), () => speakTap(ornament.clip));
   paintHangs();
   paintOrnaments();
   speak(ornament.clip);
@@ -343,7 +343,7 @@ function renderStarTop() {
     </div>
   `;
   paintHangs();
-  onTap(document.getElementById("hearStar"), () => speak("xmas-star-top"));
+  onTap(document.getElementById("hearStar"), () => speakTap("xmas-star-top"));
   onTap(document.getElementById("starBtn"), (event) => {
     if (busy) return;
     busy = true;
@@ -376,7 +376,7 @@ function renderWrap() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearWrap"), () => speak(step.clip));
+  onTap(document.getElementById("hearWrap"), () => speakTap(step.clip));
   const tray = document.getElementById("toolTray");
   shuffle(WRAP_STEPS).forEach((item) => {
     const btn = document.createElement("button");

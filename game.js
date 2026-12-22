@@ -559,7 +559,7 @@ function renderWordsGame() {
       <div class="choice-row" id="choiceRow"></div>
     </div>
   `;
-  onTap(document.getElementById("hearWord"), () => playClip(wordTarget.id));
+  onTap(document.getElementById("hearWord"), () => playTap(wordTarget.id));
   const row = document.getElementById("choiceRow");
   shuffle(choices).forEach((item) => {
     const btn = document.createElement("button");
@@ -583,9 +583,8 @@ function renderWordsGame() {
         }, 1100);
       } else {
         playBoing();
-        playClip(item.id);
+        playTap(wordTarget.id);
         wiggle(btn);
-        waitThen(() => playClip(wordTarget.id), 700);
       }
     });
     row.appendChild(btn);
@@ -729,7 +728,7 @@ function renderCountGame() {
       </button>
     </div>
   `;
-  onTap(document.getElementById("hearCount"), () => playClip(number.id));
+  onTap(document.getElementById("hearCount"), () => playTap(number.id));
   const row = document.getElementById("countRow");
   for (let i = 0; i < countTarget; i += 1) {
     const btn = document.createElement("button");
@@ -744,6 +743,7 @@ function renderCountGame() {
 
 function addAppleToBasket(btn, event) {
   if (btn.classList.contains("counted")) return;
+  if (window.ToddlerSay && ToddlerSay.busy && ToddlerSay.busy()) return;
   unlockAudio();
   const basket = document.getElementById("basket");
   if (basketCount >= countTarget) {

@@ -22,6 +22,7 @@
   }
 
   function wait(fn, ms) {
+    token += 1;
     const mine = token;
     hold();
     if (timer) clearTimeout(timer);

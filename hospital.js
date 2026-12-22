@@ -355,10 +355,7 @@ function renderDrive() {
     car.classList.add("honk", "siren");
     speak("beep");
   });
-  onTap(document.getElementById("driveCar"), () => {
-    playHonk();
-    speak("beep");
-  });
+  onTap(document.getElementById("driveCar"), (event) => tapGo(event));
   onTap(document.getElementById("lightBtn"), () => tapLight());
   speak("tap-go-hospital");
 }
@@ -524,6 +521,7 @@ function tapBell(event) {
     speak("first-doors");
     return;
   }
+  if (lobbyStep >= 2) return;
   const bell = document.getElementById("bellBtn");
   bell.classList.remove("ring");
   void bell.offsetWidth;
@@ -559,7 +557,7 @@ function renderCheckup() {
       ${checkupStep === 2 ? `<button class="sticker-btn" id="docSticker" type="button">${drawStar("#fff")}${L("ស្ទីគ័រ", "Sticker")}</button>` : ""}
     </div>
   `;
-  onTap(document.getElementById("hearDoc"), () => speak(lineClips[checkupStep]));
+  onTap(document.getElementById("hearDoc"), () => speakTap(lineClips[checkupStep]));
   onTap(document.getElementById("doctorBtn"), (event) => tapDoctor(event));
   if (checkupStep === 1) {
     onTap(document.getElementById("listenBtn"), (event) => {
@@ -635,7 +633,7 @@ function renderWash() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearWash"), () => speak(clips[washStep]));
+  onTap(document.getElementById("hearWash"), () => speakTap(clips[washStep]));
   onTap(document.getElementById("soapHands"), (event) => tapWash(0, event));
   onTap(document.getElementById("waterHands"), (event) => tapWash(1, event));
   onTap(document.getElementById("towelHands"), (event) => tapWash(2, event));
@@ -686,7 +684,7 @@ function renderCoat() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearCoat"), () => speak(clip));
+  onTap(document.getElementById("hearCoat"), () => speakTap(clip));
   onTap(document.getElementById("coatBtn"), (event) => tapCoat(0, event));
   onTap(document.getElementById("scopeBtn"), (event) => tapCoat(1, event));
   onTap(document.getElementById("coatDoctor"), () => speak(clip));
@@ -758,7 +756,7 @@ function renderWaiting() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearWait"), () => speak("who-needs"));
+  onTap(document.getElementById("hearWait"), () => speakTap("who-needs"));
   const row = document.getElementById("patientRow");
   waiting.forEach((patient, index) => {
     const btn = document.createElement("button");
@@ -840,10 +838,10 @@ function renderExam() {
   `;
   document.getElementById("patientArt").firstElementChild.classList.add("patient-art");
   onTap(document.getElementById("hearExam"), () => {
-    speak(neededTool().tapClip);
+    speakTap(neededTool().tapClip);
   });
   onTap(document.getElementById("bed"), () => {
-    speak(saysClip(current.friend, current.ailment));
+    speakTap(saysClip(current.friend, current.ailment));
     bounce(document.getElementById("bed"));
   });
   paintSteps();

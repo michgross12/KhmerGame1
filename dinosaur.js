@@ -272,7 +272,7 @@ function renderGear() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearGear"), () => speak(item.clip));
+  onTap(document.getElementById("hearGear"), () => speakTap(item.clip));
   paintWorn();
   const tray = document.getElementById("toolTray");
   shuffle(GEAR_POOL).forEach((gear) => {
@@ -414,7 +414,7 @@ function renderDig() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearDig"), () => speak("dino-brush"));
+  onTap(document.getElementById("hearDig"), () => speakTap("dino-brush"));
   onTap(document.getElementById("brushBtn"), (event) => tapBrush(event));
   onTap(document.getElementById("leafBtn"), (event) => {
     playBoing();
@@ -508,7 +508,7 @@ function renderFeed() {
       </div>
     </div>
   `;
-  onTap(document.getElementById("hearFeed"), () => speak("dino-feed"));
+  onTap(document.getElementById("hearFeed"), () => speakTap("dino-feed"));
   const tray = document.getElementById("toolTray");
   const extras = shuffle(Object.values(FOODS).filter((item) => item.id !== food.id)).slice(0, 3);
   shuffle([food, ...extras]).forEach((item) => {
