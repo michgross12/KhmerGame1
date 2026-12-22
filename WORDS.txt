@@ -1,0 +1,198 @@
+English and Khmer words in the toddler games
+===========================================
+
+Child-facing words on screen. Parent Settings text is listed at the end.
+Spoken clips may still say a slightly longer phrase than the word on screen.
+
+English          Khmer
+----------------------------------------
+1                មួយ
+2                ពីរ
+3                បី
+Animals          សត្វ
+Apple            ផ្លែប៉ោម
+Arm              ដៃ
+baby             កូនង៉ា
+Backpack         កាបូប
+Bag              កាបូប
+Ball             បាល់
+Balloons         ប៉េងប៉ោង
+banana           ចេក
+Bandage          បង់រុំ
+Bear             ខ្លាឃ្មុំ
+bed              គ្រែ
+Beep             ប៊ីប
+Bell             កណ្ដឹង
+Better           ល្អ
+Blanket          ភួយ
+blocks           ដុំឈើ
+Blue             ខៀវ
+Body             ខ្លួន
+book             សៀវភៅ
+Boots            ស្បែកជើង
+Bow              បូ
+Bowl             ចាន
+bread            នំប៉័ង
+Brush            ច្រាស
+Bump             ដុំពក
+Bunny            ទន្សាយ
+Burger           ប៊ឺហ្គឺ
+Bye              លាហើយ
+Candy            ស្ករគ្រាប់
+Cane             ស្ករ
+Cape             អាវគ្រប
+Car              ឡាន
+Cat              ឆ្មា
+cheese           ឈីស
+Christmas        ណូអែល
+Close            បិទ
+Cloth            ក្រណាត់
+Coat             អាវ
+Colors           ពណ៌
+Cough            ក្អក
+Count            រាប់
+cow              គោ
+Crown            មកុដ
+dad              ប៉ា
+Desk             តុ
+Dinosaur         ដាយណូស័រ
+Dinosaurs        ដាយណូស័រ
+Doctor           គ្រូពេទ្យ
+Dog              ឆ្កែ
+Door             ទ្វារ
+Drops            ដំណក់
+Duck             ទា
+Ear              ត្រចៀក
+eat              ញ៉ាំ
+Egg              ពង
+eyes             ភ្នែក
+Family           គ្រួសារ
+Farm             កសិដ្ឋាន
+feet             ជើង
+Fever            គ្រុន
+Fine             សប្បាយ
+Fire             ភ្លើង
+Fire             ឡានទឹក
+Flag             ទង់
+Flower           ផ្កា
+Fly              ហោះ
+Food             អាហារ
+friend           មិត្ត
+Friends          មិត្ត
+frog             កង្កែប
+Fruit            ផ្លែឈើ
+Fuel             ប្រេង
+Games            ល្បែង
+Glow             ភ្លឺ
+Go               ទៅ
+good             ល្អ
+green            បៃតង
+Hands            ដៃ
+happy            សប្បាយ
+Hat              មួក
+head             ក្បាល
+Hello            សួស្តី
+Helmet           មួក
+help             ជួយ
+Hero             វីរបុរស
+Home             ផ្ទះ
+Hop              លោត
+Hose             ទុយោ
+Hospital         មន្ទីរពេទ្យ
+house            ផ្ទះ
+How              សុខសប្បាយ
+Hug              ឱប
+Ice              ទឹកកក
+Jeep             ឡាន
+Juice            ទឹកក្រូច
+Khmer            ខ្មែរ
+Knee             ជង្គង់
+Ladder           ជណ្ដើរ
+Leaf             ស្លឹក
+Learn            រៀន
+Light            ភ្លើង
+Listen           ស្តាប់
+Long             កវែង
+mask             របាំងមុខ
+meat             សាច់
+Medicine         ថ្នាំ
+Milk             ទឹកដោះគោ
+mom              ម៉ាក់
+Moon             ព្រះច័ន្ទ
+no               ទេ
+Nursery          សាលា
+Open             បើក
+orange           ក្រូច
+Orange           ទឹកក្រូច
+Paper            ក្រដាស
+Party            ពិធី
+pig              ជ្រូក
+Play             លេង
+please           សូម
+Present          អំណោយ
+Purple           ស្វាយ
+Rainbow          ឥន្ទធនូ
+Red              ក្រហម
+Ribbon           ខ្សែបូ
+Road             ផ្លូវ
+Roar             គ្រហឹម
+Rock             ថ្ម
+Rocket           រ៉ុក្កែត
+Room             បន្ទប់
+Safe             សុវត្ថិភាព
+salad            សាឡាត់
+Santa            តាណូអែល
+School           សាលា
+Shiny            ភ្លឺ
+Siren            ស៊ីរ៉ែន
+Skip             បន្ត
+sleep            គេង
+Sleigh           រទេះ
+Snowflake        ព្រិល
+Soap             សាប៊ូ
+Star             ផ្កាយ
+Stars            ផ្កាយ
+Sticker          ស្ទីគ័រ
+Stickers         ស្ទីគ័រ
+Stocking         ស្រោមជើង
+Suit             ឈុត
+Tea              តែក្តៅ
+Teacher          គ្រូ
+thanks           អរគុណ
+Thermometer      ទែម៉ូម៉ែត្រ
+Toast            នំប៉័ងអាំង
+tomato           ប៉េងប៉ោះ
+Towel            កន្សែង
+Tree             ដើមឈើ
+Tummy            ពោះ
+Wait             រង់ចាំ
+Water            ទឹក
+Wave             គ្រវីដៃ
+Window           បង្អួច
+Words            ពាក្យ
+Yellow           លឿង
+yes              បាទ
+Yes              ល្អ
+Yummy            ឆ្ងាញ់
+
+Total: 168
+
+Parent Settings and grown-up buttons (English)
+----------------------------------------------
+Settings
+Parent settings
+Sound on
+Sound off
+Enter the PIN to change language or clear stickers
+Close
+Language
+Khmer is the language each time the games open.
+Khmer
+English
+Clear stickers
+Clear stickers?
+This clears the sticker book and the saved collections.
+Yes, clear them
+No, keep them
+Games
+Home

@@ -1,0 +1,47 @@
+.star-jar {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 35;
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 0 rgba(36, 48, 68, 0.12);
+  pointer-events: none;
+}
+
+.star-jar-dots {
+  display: flex;
+  gap: 4px;
+  font-size: 28px;
+  line-height: 1;
+  color: #d5deea;
+}
+
+.star-jar-dots .on { color: #ffbf1f; }
+
+.star-jar.pop { animation: jar-pop 0.35s ease; }
+
+@keyframes jar-pop {
+  50% { transform: scale(1.12); }
+}
+
+.star-party {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: rgba(255, 236, 140, 0.28);
+}
+
+.star-party-card {
+  font-size: clamp(42px, 8vw, 84px);
+  color: #ffbf1f;
+  text-shadow: 0 6px 0 rgba(36, 48, 68, 0.12);
+  animation: jar-pop 0.45s ease;
+}

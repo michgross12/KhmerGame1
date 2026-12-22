@@ -75,12 +75,12 @@
   };
 
   const MILESTONES = [
-    { at: 5, id: "sparkle", km: "សៀវភៅស្ទីគ័រភ្លឺហើយ!", en: "The sticker book is glowing!" },
-    { id: "bunny", at: 10, km: "ទន្សាយមកលេងហើយ!", en: "A bunny friend came to visit!" },
-    { at: 15, id: "balloons", km: "ប៉េងប៉ោងហើយ!", en: "Balloons for the sticker book!" },
-    { at: 20, id: "rainbow", km: "ឥន្ទធនូហើយ!", en: "A rainbow over the games!" },
-    { at: 25, id: "crown", km: "បានមកុដហើយ!", en: "A crown for the sticker book!" },
-    { at: 30, id: "parade", km: "មិត្តភក្តិមកហើយ!", en: "All the friends came to the party!" },
+    { at: 5, id: "sparkle", km: "ភ្លឺ", en: "Glow" },
+    { id: "bunny", at: 10, km: "ទន្សាយ", en: "Bunny" },
+    { at: 15, id: "balloons", km: "ប៉េងប៉ោង", en: "Balloons" },
+    { at: 20, id: "rainbow", km: "ឥន្ទធនូ", en: "Rainbow" },
+    { at: 25, id: "crown", km: "មកុដ", en: "Crown" },
+    { at: 30, id: "parade", km: "មិត្ត", en: "Friends" },
   ];
 
   function empty() {
@@ -122,7 +122,7 @@
     const named = MILESTONES.find((item) => item.at === count);
     if (named) return named;
     if (count > 30 && count % 5 === 0) {
-      return { at: count, id: "sparkle", km: "ស្ទីគ័រភ្លឺថ្មី!", en: "A new shiny surprise!" };
+      return { at: count, id: "sparkle", km: "ភ្លឺ", en: "Shiny" };
     }
     return null;
   }
@@ -148,8 +148,7 @@
     layer.innerHTML = `
       <button class="sticker-award-card" type="button">
         <span class="sticker-award-pic${sticker.shiny ? " shiny" : ""}">${sticker.draw()}</span>
-        <span class="sticker-award-text">${en ? "A new sticker!" : "ស្ទីគ័រថ្មី!"}</span>
-        <span class="sticker-award-hint">${en ? "Tap to keep it" : "ចុចដើម្បីទុក"}</span>
+        <span class="sticker-award-text">${en ? "Sticker" : "ស្ទីគ័រ"}</span>
       </button>
     `;
     document.body.appendChild(layer);
@@ -175,7 +174,6 @@
       <button class="sticker-award-card" type="button">
         <span class="sticker-award-pic surprise-${milestone.id}">${surpriseArt(milestone.id)}</span>
         <span class="sticker-award-text">${en ? milestone.en : milestone.km}</span>
-        <span class="sticker-award-hint">${en ? "Tap to see the home page surprise" : "ចុចដើម្បីឃើញ"}</span>
       </button>
     `;
     document.body.appendChild(layer);
@@ -224,10 +222,10 @@
     const shown = state.earned.slice(-12);
     shelf.innerHTML = `
       <button class="sticker-book-btn" id="stickerBookBtn" type="button">
-        <span class="sticker-book-title">${ToddlerLang.isEn() ? "Sticker book" : "សៀវភៅស្ទីគ័រ"}</span>
+        <span class="sticker-book-title">${ToddlerLang.isEn() ? "Stickers" : "ស្ទីគ័រ"}</span>
         <span class="sticker-count">${count}</span>
       </button>
-      <div class="sticker-row">${shown.map((item) => stickerHtml(item, item.id === fresh ? " fresh" : "")).join("") || `<span class="sticker-empty">${ToddlerLang.isEn() ? "Finish a game to get a sticker" : "លេងចប់ដើម្បីបានស្ទីគ័រ"}</span>`}</div>
+      <div class="sticker-row">${shown.map((item) => stickerHtml(item, item.id === fresh ? " fresh" : "")).join("") || `<span class="sticker-empty">${ToddlerLang.isEn() ? "Stickers" : "ស្ទីគ័រ"}</span>`}</div>
       <div class="sticker-dots" aria-hidden="true">${dots}</div>
       <div class="home-surprise" id="homeSurprise"></div>
     `;
@@ -262,8 +260,8 @@
     const en = ToddlerLang.isEn();
     layer.innerHTML = `
       <div class="sticker-book-card">
-        <div class="sticker-book-head">${en ? "Sticker book" : "សៀវភៅស្ទីគ័រ"} · ${state.earned.length}</div>
-        <div class="sticker-book-grid">${state.earned.map((item) => stickerHtml(item)).join("") || `<span class="sticker-empty">${en ? "No stickers yet" : "មិនទាន់មានស្ទីគ័រ"}</span>`}</div>
+        <div class="sticker-book-head">${en ? "Stickers" : "ស្ទីគ័រ"} · ${state.earned.length}</div>
+        <div class="sticker-book-grid">${state.earned.map((item) => stickerHtml(item)).join("") || `<span class="sticker-empty">${en ? "Stickers" : "ស្ទីគ័រ"}</span>`}</div>
         <button class="sticker-book-close" type="button">${en ? "Close" : "បិទ"}</button>
       </div>
     `;

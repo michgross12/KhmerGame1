@@ -16,11 +16,11 @@ const GEAR_POOL = [
 ];
 
 const DINO_POOL = [
-  { id: "long", clip: "dino-long", food: "leaf", color: "#5cbc4a", nameKm: "ដាយណូស័រកវែង", nameEn: "Long-neck" },
-  { id: "orange", clip: "dino-orange", food: "berry", color: "#ff9a3c", nameKm: "ដាយណូស័រទឹកក្រូច", nameEn: "Orange dinosaur" },
-  { id: "blue", clip: "dino-blue", food: "flower", color: "#4aa3ff", nameKm: "ដាយណូស័រខៀវ", nameEn: "Blue dinosaur" },
-  { id: "purple", clip: "dino-purple", food: "apple", color: "#b07cff", nameKm: "ដាយណូស័រស្វាយ", nameEn: "Purple dinosaur" },
-  { id: "yellow", clip: "dino-yellow", food: "leaf", color: "#ffd54a", nameKm: "ដាយណូស័រលឿង", nameEn: "Yellow dinosaur" },
+  { id: "long", clip: "dino-long", food: "leaf", color: "#5cbc4a", nameKm: "កវែង", nameEn: "Long" },
+  { id: "orange", clip: "dino-orange", food: "berry", color: "#ff9a3c", nameKm: "ទឹកក្រូច", nameEn: "Orange" },
+  { id: "blue", clip: "dino-blue", food: "flower", color: "#4aa3ff", nameKm: "ខៀវ", nameEn: "Blue" },
+  { id: "purple", clip: "dino-purple", food: "apple", color: "#b07cff", nameKm: "ស្វាយ", nameEn: "Purple" },
+  { id: "yellow", clip: "dino-yellow", food: "leaf", color: "#ffd54a", nameKm: "លឿង", nameEn: "Yellow" },
 ];
 
 const FOODS = {
@@ -93,6 +93,7 @@ function playHappy() {
   beep(523, 0.12, "sine", 0.1);
   setTimeout(() => beep(659, 0.12, "sine", 0.1), 90);
   setTimeout(() => beep(784, 0.18, "sine", 0.1), 180);
+  if (window.ToddlerFun) ToddlerFun.star();
 }
 
 function playBoing() {
@@ -191,7 +192,7 @@ function playSceneVideo(src, caption, clip, next) {
     src,
     caption,
     skipText: L("បន្ត", "Skip"),
-    yesText: L("ល្អ!", "Yes!"),
+    yesText: L("ល្អ", "Yes"),
     speak: () => speak(clip),
     speakTap: (clip) => speak(clip),
     playHappy,
@@ -234,7 +235,7 @@ function startDino() {
   stomped = [];
   hugged = [];
   setScreen("video");
-  playSceneVideo("video/dino-valley.mp4", L("ជ្រលងដាយណូស័រ!", "The dinosaur valley!"), "dino-valley", () => setScreen("gear"));
+  playSceneVideo("video/dino-valley.mp4", L("ដាយណូស័រ", "Dinosaur"), "dino-valley", () => setScreen("gear"));
 }
 
 function renderGear() {
@@ -242,7 +243,7 @@ function renderGear() {
   const item = gearOrder[gearIndex];
   stage.innerHTML = `
     <div class="gear-scene">
-      <button class="prompt hear-btn" id="hearGear" type="button">${L("ចុច " + item.nameKm + "!", "Tap the " + item.nameEn.toLowerCase() + "!")}</button>
+      <button class="prompt hear-btn" id="hearGear" type="button">${L(item.nameKm, item.nameEn)}</button>
       <div class="gear-main">
         <div class="hero-stage" id="heroStage">
           <div class="hero-art">${drawBunnyWorn()}</div>
@@ -291,10 +292,10 @@ function useGear(item, btn, event) {
     paintWorn();
     gearIndex += 1;
     if (gearIndex >= gearOrder.length) {
-      cheer(L("ល្អ!", "Yes!"));
+      cheer(L("ល្អ", "Yes"));
       setTimeout(() => {
         setScreen("video");
-        playSceneVideo("video/dino-drive.mp4", L("ឡានចេញហើយ!", "The jeep is going!"), "dino-drive", () => setScreen("drive"));
+        playSceneVideo("video/dino-drive.mp4", L("ឡាន", "Jeep"), "dino-drive", () => setScreen("drive"));
       }, 800);
       return;
     }
@@ -306,7 +307,7 @@ function renderDrive() {
   busy = false;
   stage.innerHTML = `
     <div class="drive-scene" id="driveScene">
-      <div class="prompt drive-prompt">${L("ចុច ទៅ ដើម្បីបើកឡាន!", "Tap Go to drive!")}</div>
+      <div class="prompt drive-prompt">${L("ទៅ", "Go")}</div>
       <div class="drive-hill">${drawLongNeck("#5cbc4a")}</div>
       <button class="drive-jeep" id="driveJeep" type="button">${drawJeep(jeepColor)}</button>
       <div class="drive-meter" id="driveMeter">${L("ផ្លូវ", "Road")} ${driveProgress} / ${driveGoal} · ${L("ផ្កាយ", "Stars")} ${driveStars}</div>
@@ -353,7 +354,7 @@ function tapDrive(event) {
     busy = true;
     setTimeout(() => {
       setScreen("video");
-      playSceneVideo("video/dino-dig.mp4", L("ជីកពង!", "Let's find the eggs!"), "dino-dig", () => setScreen("dig"));
+      playSceneVideo("video/dino-dig.mp4", L("ពង", "Egg"), "dino-dig", () => setScreen("dig"));
     }, 400);
   }
 }
@@ -382,7 +383,7 @@ function renderDig() {
   busy = false;
   stage.innerHTML = `
     <div class="dig-scene">
-      <button class="prompt hear-btn" id="hearDig" type="button">${L("ចុចច្រាស! " + brushCount + " / 3", "Tap the brush! " + brushCount + " / 3")}</button>
+      <button class="prompt hear-btn" id="hearDig" type="button">${L("ច្រាស", "Brush")}</button>
       <div class="dig-main">
         <div class="hero-stage" id="heroStage">
           <div class="hero-art">${drawNest(brushCount)}</div>
@@ -429,7 +430,7 @@ function renderHatch() {
   busy = false;
   stage.innerHTML = `
     <div class="hatch-scene">
-      <div class="prompt">${L("ចុចពង!", "Tap the egg!")}</div>
+      <div class="prompt">${L("ពង", "Egg")}</div>
       <div class="egg-row" id="eggRow"></div>
     </div>
   `;
@@ -466,7 +467,7 @@ function tapEgg(dino, btn, event) {
     }
     if (hatched.length >= nest.length) {
       setScreen("video");
-      playSceneVideo("video/dino-hatch.mp4", L("ពងបែកហើយ!", "The eggs are hatching!"), "dino-hatch", () => setScreen("feed"));
+      playSceneVideo("video/dino-hatch.mp4", L("ពង", "Egg"), "dino-hatch", () => setScreen("feed"));
       return;
     }
     renderHatch();
@@ -479,7 +480,7 @@ function renderFeed() {
   const food = FOODS[dino.food];
   stage.innerHTML = `
     <div class="feed-scene">
-      <button class="prompt hear-btn" id="hearFeed" type="button">${L("ចុចអាហារដែលភ្លឺ!", "Tap the glowing food!")}</button>
+      <button class="prompt hear-btn" id="hearFeed" type="button">${L("អាហារ", "Food")}</button>
       <div class="feed-main">
         <div class="hero-stage" id="heroStage">
           <div class="hero-art">${drawBaby(dino)}</div>
@@ -523,7 +524,7 @@ function tapFood(item, btn, event) {
     setTimeout(() => {
       if (feedIndex >= feedOrder.length) {
         setScreen("video");
-        playSceneVideo("video/dino-feed.mp4", L("ឆ្ងាញ់!", "Yummy!"), "dino-yum", () => setScreen("play"));
+        playSceneVideo("video/dino-feed.mp4", L("ឆ្ងាញ់", "Yummy"), "dino-yum", () => setScreen("play"));
         return;
       }
       renderFeed();
@@ -535,7 +536,7 @@ function renderPlay() {
   busy = false;
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចកូនដាយណូស័រ!", "Tap the baby dinosaur!")}</div>
+      <div class="prompt">${L("ដាយណូស័រ", "Dinosaur")}</div>
       <div class="dino-row" id="dinoRow"></div>
     </div>
   `;
@@ -572,7 +573,7 @@ function renderHug() {
   busy = false;
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ឱបកូនដាយណូស័រ!", "Hug the baby dinosaur!")}</div>
+      <div class="prompt">${L("ឱប", "Hug")}</div>
       <div class="dino-row" id="dinoRow"></div>
     </div>
   `;
@@ -603,30 +604,20 @@ function tapHug(dino, btn, event) {
     busy = true;
     setTimeout(() => {
       setScreen("video");
-      playSceneVideo("video/dino-party.mp4", L("ពិធីជប់លៀងដាយណូស័រ!", "A dinosaur party!"), "dino-party", () => setScreen("party"));
+      playSceneVideo("video/dino-party.mp4", L("ពិធី", "Party"), "dino-party", () => setScreen("party"));
     }, 400);
   }
 }
 
 function renderParty() {
-  stage.innerHTML = `
-    <div class="party">
-      ${drawBaby(nest[0])}
-      <div class="prompt">${L("អ្នកថែដាយណូស័របានល្អ!", "You are a great dinosaur helper!")}</div>
-      <div class="nest-book">${nestBook.map((id) => {
-        const dino = DINO_POOL.find((item) => item.id === id);
-        return `<span>${drawBaby(dino)}</span>`;
-      }).join("")}</div>
-      <button class="next-btn" id="againBtn" type="button">${L("លេងទៀត!", "Play again!")}</button>
-    </div>
-  `;
+  stage.innerHTML = "";
   playHappy();
-  speak("dino-hooray");
   if (!partySticker) {
     partySticker = true;
-    ToddlerStickers.award("dino", { pack: "voice" });
+    ToddlerStickers.award("dino", { pack: "voice", done: () => ToddlerIntro.bye(speak) });
+  } else {
+    ToddlerIntro.bye(speak);
   }
-  onTap(document.getElementById("againBtn"), () => startDino());
 }
 
 function flyTo(fromEl, toEl, spot, art, done) {
@@ -695,10 +686,10 @@ function drawBaby(dino) {
 }
 
 function paintChrome() {
-  document.getElementById("startTitle").textContent = L("ដាយណូស័រតូច", "Little Dinosaurs");
-  document.getElementById("startLabel").textContent = L("ចុចដើម្បីជួបដាយណូស័រ", "Tap to meet the dinosaurs");
-  document.getElementById("gameTitle").textContent = L("ដាយណូស័រតូច", "Little Dinosaurs");
-  homeBtn.textContent = L("ដាយណូស័រ", "Dinos");
+  document.getElementById("startTitle").textContent = L("ដាយណូស័រ", "Dinosaurs");
+  document.getElementById("startLabel").textContent = L("លេង", "Play");
+  document.getElementById("gameTitle").textContent = L("ដាយណូស័រ", "Dinosaurs");
+  homeBtn.textContent = L("ដាយណូស័រ", "Dinosaurs");
   document.querySelector(".games-link").textContent = "Games";
   settingsBtn.textContent = ToddlerLang.settingsLabel();
 }

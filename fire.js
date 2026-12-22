@@ -23,9 +23,9 @@ const FLAME_SPOTS = [
 ];
 
 const RESCUE_FRIENDS = [
-  { id: "bunny", nameKm: "ទន្សាយ", nameEn: "bunny", clip: "fire-bunny", helpClip: "fire-rescue", savedClip: "fire-saved", draw: drawBunny },
-  { id: "puppy", nameKm: "កូនឆ្កែ", nameEn: "puppy", clip: "fire-puppy", helpClip: "fire-help-puppy", savedClip: "fire-saved-puppy", draw: drawPuppy },
-  { id: "kitten", nameKm: "កូនឆ្មា", nameEn: "kitten", clip: "fire-kitten", helpClip: "fire-help-kitten", savedClip: "fire-saved-kitten", draw: drawKitten },
+  { id: "bunny", nameKm: "ទន្សាយ", nameEn: "Bunny", clip: "fire-bunny", helpClip: "fire-rescue", savedClip: "fire-saved", draw: drawBunny },
+  { id: "puppy", nameKm: "ឆ្កែ", nameEn: "Dog", clip: "fire-puppy", helpClip: "fire-help-puppy", savedClip: "fire-saved-puppy", draw: drawPuppy },
+  { id: "kitten", nameKm: "ឆ្មា", nameEn: "Cat", clip: "fire-kitten", helpClip: "fire-help-kitten", savedClip: "fire-saved-kitten", draw: drawKitten },
 ];
 
 let soundOn = true;
@@ -90,6 +90,7 @@ function playHappy() {
   beep(523, 0.12, "sine", 0.1);
   setTimeout(() => beep(659, 0.12, "sine", 0.1), 90);
   setTimeout(() => beep(784, 0.18, "sine", 0.1), 180);
+  if (window.ToddlerFun) ToddlerFun.star();
 }
 
 function playBoing() {
@@ -188,7 +189,7 @@ function playSceneVideo(src, caption, clip, next) {
     src,
     caption,
     skipText: L("បន្ត", "Skip"),
-    yesText: L("ល្អ!", "Yes!"),
+    yesText: L("ល្អ", "Yes"),
     speak: () => speak(clip),
     speakTap: (clip) => speak(clip),
     playHappy,
@@ -229,7 +230,7 @@ function startFire() {
   lastRescue = rescueFriend.id;
   redStops = shuffle([1, 2, 3, 4, 5].filter((stop) => stop < driveGoal)).slice(0, 2);
   setScreen("video");
-  playSceneVideo("video/fire-station.mp4", L("ស្ថានីយ៍ឡានពន្លត់ភ្លើង!", "The fire station!"), "fire-station", () => setScreen("gear"));
+  playSceneVideo("video/fire-station.mp4", L("ឡានទឹក", "Fire"), "fire-station", () => setScreen("gear"));
 }
 
 function renderGear() {
@@ -237,7 +238,7 @@ function renderGear() {
   const item = gearOrder[gearIndex];
   stage.innerHTML = `
     <div class="gear-scene">
-      <button class="prompt hear-btn" id="hearGear" type="button">${L("ចុច " + item.nameKm + "!", "Tap the " + item.nameEn.toLowerCase() + "!")}</button>
+      <button class="prompt hear-btn" id="hearGear" type="button">${L(item.nameKm, item.nameEn)}</button>
       <div class="gear-main">
         <div class="hero-stage" id="heroStage">
           <div class="hero-art">${drawBearWorn()}</div>
@@ -286,10 +287,10 @@ function useGear(item, btn, event) {
     paintWorn();
     gearIndex += 1;
     if (gearIndex >= gearOrder.length) {
-      cheer(L("ល្អ!", "Yes!"));
+      cheer(L("ល្អ", "Yes"));
       setTimeout(() => {
         setScreen("video");
-        playSceneVideo("video/fire-drive.mp4", L("ឡានពន្លត់ភ្លើងចេញហើយ!", "The fire engine is going!"), "fire-ready", () => setScreen("drive"));
+        playSceneVideo("video/fire-drive.mp4", L("ឡានទឹក", "Fire"), "fire-ready", () => setScreen("drive"));
       }, 800);
       return;
     }
@@ -301,7 +302,7 @@ function renderDrive() {
   busy = false;
   stage.innerHTML = `
     <div class="drive-scene" id="driveScene">
-      <div class="prompt drive-prompt" id="drivePrompt">${lightState === "red" ? L("ភ្លើងក្រហម! ចុចភ្លើង។", "Red light! Tap the light.") : L("ចុច ទៅ ដើម្បីបើកឡាន!", "Tap Go to drive!")}</div>
+      <div class="prompt drive-prompt" id="drivePrompt">${lightState === "red" ? L("ក្រហម", "Red") : L("ទៅ", "Go")}</div>
       <button class="light-btn ${lightState}" id="lightBtn" type="button">
         <span class="light-dot red"></span>
         <span class="light-dot green"></span>
@@ -338,7 +339,7 @@ function paintDrive() {
   light.classList.toggle("green", lightState === "green");
   go.classList.toggle("wait", lightState === "red");
   go.textContent = lightState === "red" ? L("រង់ចាំ", "Wait") : L("ទៅ", "Go");
-  prompt.textContent = lightState === "red" ? L("ភ្លើងក្រហម! ចុចភ្លើង។", "Red light! Tap the light.") : L("ចុច ទៅ ដើម្បីបើកឡាន!", "Tap Go to drive!");
+  prompt.textContent = lightState === "red" ? L("ក្រហម", "Red") : L("ទៅ", "Go");
   meter.textContent = L("ផ្លូវ", "Road") + " " + driveProgress + " / " + driveGoal + " · " + L("ផ្កាយ", "Stars") + " " + driveStars;
 }
 
@@ -417,7 +418,7 @@ function tapDrive(event) {
     playHappy();
     setTimeout(() => {
       setScreen("video");
-      playSceneVideo("video/fire-hose.mp4", L("បាញ់ទឹក!", "Spray the water!"), "fire-hose", () => setScreen("hose"));
+      playSceneVideo("video/fire-hose.mp4", L("ទឹក", "Water"), "fire-hose", () => setScreen("hose"));
     }, 500);
   }
 }
@@ -427,7 +428,7 @@ function renderHose() {
   const flame = flames[flameIndex];
   stage.innerHTML = `
     <div class="hose-scene">
-      <button class="prompt hear-btn" id="hearHose" type="button">${L("ចុចភ្លើងដែលភ្លឺ!", "Tap the glowing fire!")}</button>
+      <button class="prompt hear-btn" id="hearHose" type="button">${L("ភ្លើង", "Fire")}</button>
       <div class="hose-main">
         <div class="house-stage" id="houseStage">
           <div class="house-art">${drawHouse(true)}</div>
@@ -488,9 +489,9 @@ function tapFlame(item, index, btn, event) {
     const house = document.getElementById("houseStage");
     if (house) house.classList.add("saved-" + outFlames.length);
     if (flameIndex >= flames.length) {
-      cheer(L("ល្អ!", "Yes!"));
+      cheer(L("ល្អ", "Yes"));
       setScreen("video");
-      playSceneVideo("video/fire-rescue.mp4", L("ជួយ" + rescueFriend.nameKm + "!", "Help the " + rescueFriend.nameEn + "!"), rescueFriend.helpClip, () => setScreen("rescue"));
+      playSceneVideo("video/fire-rescue.mp4", L(rescueFriend.nameKm, rescueFriend.nameEn), rescueFriend.helpClip, () => setScreen("rescue"));
       return;
     }
     renderHose();
@@ -500,8 +501,8 @@ function tapFlame(item, index, btn, event) {
 function renderRescue() {
   busy = false;
   const prompt = ladderUp
-    ? L("ចុច" + rescueFriend.nameKm + "នៅបង្អួច!", "Tap the " + rescueFriend.nameEn + " in the window!")
-    : L("ចុចជណ្ដើរ!", "Tap the ladder!");
+    ? L(rescueFriend.nameKm, rescueFriend.nameEn)
+    : L("ជណ្ដើរ", "Ladder");
   stage.innerHTML = `
     <div class="rescue-scene">
       <button class="prompt hear-btn" id="hearRescue" type="button">${prompt}</button>
@@ -569,7 +570,7 @@ function renderBlanket() {
   busy = false;
   stage.innerHTML = `
     <div class="rescue-scene">
-      <button class="prompt hear-btn" id="hearBlanket" type="button">${L("ដាក់ភួយឲ្យ" + rescueFriend.nameKm + "!", "Put the blanket on the " + rescueFriend.nameEn + "!")}</button>
+      <button class="prompt hear-btn" id="hearBlanket" type="button">${L("ភួយ", "Blanket")}</button>
       <div class="rescue-main">
         <div class="house-stage" id="houseStage">
           <div class="house-art">${drawHouse(false)}</div>
@@ -593,9 +594,9 @@ function renderBlanket() {
       if (friend) friend.innerHTML = pic(rescueFriend.id + "-blanket");
       setTimeout(() => {
         setScreen("video");
-        playSceneVideo("video/fire-safe.mp4", L("គ្រប់គ្នាសុវត្ថិភាព!", "Everyone is safe!"), "fire-safe", () => {
+        playSceneVideo("video/fire-safe.mp4", L("សុវត្ថិភាព", "Safe"), "fire-safe", () => {
           setScreen("video");
-          playSceneVideo("video/fire-party.mp4", L("ពិធីជប់លៀង!", "A fire-station party!"), "fire-party", () => setScreen("party"));
+          playSceneVideo("video/fire-party.mp4", L("ពិធី", "Party"), "fire-party", () => setScreen("party"));
         });
       }, 800);
     });
@@ -604,24 +605,14 @@ function renderBlanket() {
 }
 
 function renderParty() {
-  stage.innerHTML = `
-    <div class="party">
-      ${drawTruck()}
-      <div class="prompt">${L("អ្នកជាអ្នកពន្លត់អគ្គិភ័យពូកែ!", "You are a great firefighter!")}</div>
-      <div class="friend-book">${rescuedBook.map((id) => {
-        const friend = RESCUE_FRIENDS.find((item) => item.id === id);
-        return `<span>${friend.draw()}</span>`;
-      }).join("")}</div>
-      <button class="next-btn" id="againBtn" type="button">${L("លេងទៀត!", "Play again!")}</button>
-    </div>
-  `;
+  stage.innerHTML = "";
   playHappy();
-  speak("fire-hooray");
   if (!partySticker) {
     partySticker = true;
-    ToddlerStickers.award("fire", { pack: "voice" });
+    ToddlerStickers.award("fire", { pack: "voice", done: () => ToddlerIntro.bye(speak) });
+  } else {
+    ToddlerIntro.bye(speak);
   }
-  onTap(document.getElementById("againBtn"), () => startFire());
 }
 
 function splashWater(spot) {
@@ -715,10 +706,10 @@ function drawTruck() { return pic("fire-truck"); }
 function drawHouse(withFire) { return pic(withFire ? "house-fire" : "house"); }
 
 function paintChrome() {
-  document.getElementById("startTitle").textContent = L("ឡានពន្លត់អគ្គិភ័យតូច", "Little Fire Engine");
-  document.getElementById("startLabel").textContent = L("ចុចដើម្បីលេងឡានពន្លត់អគ្គិភ័យ", "Tap to ride the fire engine");
-  document.getElementById("gameTitle").textContent = L("ឡានពន្លត់អគ្គិភ័យតូច", "Little Fire Engine");
-  homeBtn.textContent = L("ឡានពន្លត់ភ្លើង", "Fire");
+  document.getElementById("startTitle").textContent = L("ឡានទឹក", "Fire");
+  document.getElementById("startLabel").textContent = L("លេង", "Play");
+  document.getElementById("gameTitle").textContent = L("ឡានទឹក", "Fire");
+  homeBtn.textContent = L("ឡានទឹក", "Fire");
   document.querySelector(".games-link").textContent = "Games";
   settingsBtn.textContent = ToddlerLang.settingsLabel();
 }

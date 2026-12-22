@@ -21,7 +21,7 @@ const COLORS = [
 
 const FIRST_WORDS = [
   { id: "hello", khmer: "សួស្តី", roman: "suo-sdey", english: "hello", draw: drawHello },
-  { id: "thanks", khmer: "អរគុណ", roman: "ar-kun", english: "thank you", draw: drawThanks },
+  { id: "thanks", khmer: "អរគុណ", roman: "ar-kun", english: "thanks", draw: drawThanks },
   { id: "yes", khmer: "បាទ", roman: "baat", english: "yes", draw: drawYes },
   { id: "no", khmer: "ទេ", roman: "tei", english: "no", draw: drawNo },
   { id: "bye", khmer: "លាហើយ", roman: "lea-haey", english: "bye", draw: drawBye },
@@ -63,7 +63,7 @@ const RECIPES = [
     id: "juice",
     khmer: "ទឹកក្រូច",
     roman: "tuk kroch",
-    english: "orange juice",
+    english: "juice",
     action: "mix",
     draw: drawJuice,
     resultClip: "juice",
@@ -74,9 +74,9 @@ const RECIPES = [
   },
   {
     id: "bananaMilk",
-    khmer: "ទឹកដោះគោចេក",
-    roman: "tuk dah ko chek",
-    english: "banana milk",
+    khmer: "ទឹកដោះគោ",
+    roman: "tuk dah ko",
+    english: "milk",
     action: "mix",
     draw: drawBananaMilk,
     resultClip: "good",
@@ -171,6 +171,7 @@ function playHappy() {
   beep(523, 0.12, "sine", 0.1);
   setTimeout(() => beep(659, 0.12, "sine", 0.1), 90);
   setTimeout(() => beep(784, 0.18, "sine", 0.1), 180);
+  if (window.ToddlerFun) ToddlerFun.star();
 }
 
 function playBoing() {
@@ -369,27 +370,9 @@ function renderLearnSet(setId) {
   });
 }
 
-function renderRoundDone(kind) {
-  ToddlerStickers.award("khmer", { pack: "audio" });
-  stage.innerHTML = `
-    <div class="round-done">
-      <div class="prompt">${L("ល្អណាស់!", "Well done!")}</div>
-      <div class="star-shelf">${Array.from({ length: Math.min(khmerStars, 10) }, () => "<span>★</span>").join("")}</div>
-      <button class="next-btn" id="againRound" type="button">${L("លេងទៀត!", "Play again!")}</button>
-    </div>
-  `;
-  onTap(document.getElementById("againRound"), () => {
-    if (kind === "words") {
-      wordWins = 0;
-      renderWordsGame();
-    } else if (kind === "colors") {
-      colorWins = 0;
-      renderColors();
-    } else {
-      countWins = 0;
-      renderCountGame();
-    }
-  });
+function renderRoundDone() {
+  stage.innerHTML = "";
+  ToddlerStickers.award("khmer", { pack: "audio", done: () => ToddlerIntro.bye(playClip) });
 }
 
 function renderFood() {
@@ -407,8 +390,8 @@ function renderFood() {
       </button>
       <button class="big-card" data-go="cook" data-recipe="bananaMilk" type="button">
         ${drawBananaMilk()}
-        <span class="khmer">${L("ទឹកដោះគោចេក", "Banana milk")}</span>
-        <span class="card-label">${L("Banana milk", "ទឹកដោះគោចេក")}</span>
+        <span class="khmer">${L("ទឹកដោះគោ", "Milk")}</span>
+        <span class="card-label">${L("Milk", "ទឹកដោះគោ")}</span>
       </button>
       <button class="big-card" data-go="cook" data-recipe="toast" type="button">
         ${drawToast()}
@@ -477,7 +460,7 @@ function addIngredient(item, btn, event) {
     document.getElementById("bowl").classList.add("ready");
     steamBowl();
     document.getElementById("prompt").innerHTML =
-      `<span class="khmer">${L("ចាន", "Bowl")}</span><span class="roman">${L("Tap the bowl", "ចុចចាន")}</span>`;
+      `<span class="khmer">${L("ចាន", "Bowl")}</span><span class="roman">${L("Bowl", "ចាន")}</span>`;
     playClip("bowl");
   }
 }
@@ -514,16 +497,7 @@ function tapBowl(event) {
   playClip(recipe.resultClip);
   cheer(L("ល្អ", "Yes"));
   earnStar();
-  ToddlerStickers.award("khmer", { pack: "audio" });
-  const again = document.createElement("button");
-  again.className = "next-btn";
-  again.type = "button";
-  again.textContent = L("ម្ហូបទៀត!", "Another snack!");
-  onTap(again, () => {
-    recipe = RECIPES[Math.floor(Math.random() * RECIPES.length)];
-    renderKitchen();
-  });
-  document.querySelector(".kitchen").appendChild(again);
+  ToddlerStickers.award("khmer", { pack: "audio", done: () => ToddlerIntro.bye(playClip) });
 }
 
 function renderWordsGame() {
@@ -538,7 +512,7 @@ function renderWordsGame() {
     <div class="match-game">
       <button class="prompt hear-btn" id="hearWord" type="button">
         <span class="khmer">${L("ពាក្យ", "Words")}</span>
-        <span class="roman">${L("Tap to hear again", "ចុចដើម្បីស្តាប់ម្ដងទៀត")}</span>
+        <span class="roman">${L("Words", "ពាក្យ")}</span>
       </button>
       <div class="choice-row" id="choiceRow"></div>
     </div>
@@ -582,7 +556,7 @@ function renderFarm() {
     <div class="farm" id="farm">
       <div class="prompt farm-prompt">
         <span class="khmer">${L("កសិដ្ឋាន", "Farm")}</span>
-        <span class="roman">${L("Tap an animal to send it home", "ចុចសត្វឲ្យទៅផ្ទះ")}</span>
+        <span class="roman">${L("Animals", "សត្វ")}</span>
       </div>
       <button class="barn" id="barn" type="button">
         ${drawBarn()}
@@ -644,7 +618,7 @@ function playFarmVideo() {
     className: "farm-video",
     src: "video/farm-home.mp4",
     skipText: L("បន្ត", "Skip"),
-    yesText: L("ល្អ!", "Yes!"),
+    yesText: L("ល្អ", "Yes"),
     speakTap: (clip) => playClip(clip),
     playHappy,
     cheer,
@@ -660,8 +634,8 @@ function renderFarmWave() {
   stage.innerHTML = `
     <div class="farm" id="farm">
       <div class="prompt farm-prompt">
-        <span class="khmer">${L("បក់ដៃលាសត្វ!", "Wave goodbye to the animals!")}</span>
-        <span class="roman">${L("Wave goodbye to the animals!", "បក់ដៃលាសត្វ!")}</span>
+        <span class="khmer">${L("លាហើយ", "Bye")}</span>
+        <span class="roman">${L("Bye", "លាហើយ")}</span>
       </div>
     </div>
   `;
@@ -682,8 +656,7 @@ function renderFarmWave() {
       if (waved >= FRIENDS.length) {
         playHappy();
         earnStar();
-        ToddlerStickers.award("khmer", { pack: "audio" });
-        farmTimer = setTimeout(renderFarm, 1400);
+        ToddlerStickers.award("khmer", { pack: "audio", done: () => ToddlerIntro.bye(playClip) });
       }
     });
     farm.appendChild(btn);
@@ -700,7 +673,7 @@ function renderCountGame() {
     <div class="count-game">
       <button class="prompt hear-btn" id="hearCount" type="button">
         <span class="khmer">${L(number.digit + " " + number.khmer, String(countTarget))}</span>
-        <span class="roman">${L("Put " + countTarget + " in the basket", "ដាក់ " + number.khmer + " ក្នុងកន្ត្រក")}</span>
+        <span class="roman">${L(String(countTarget), number.khmer)}</span>
       </button>
       <div class="count-row" id="countRow"></div>
       <button class="basket" id="basket" type="button">
@@ -929,8 +902,8 @@ function paintKhmerChrome() {
   settingsBtn.textContent = ToddlerLang.settingsLabel();
   document.querySelector(".games-link").textContent = "Games";
   homeBtn.lastChild.textContent = L(" ផ្ទះ", " Home");
-  document.querySelector(".start-label").textContent = L("ចុចដើម្បីលេង", "Tap to play");
-  document.querySelector("h1").textContent = L("ខ្មែរតូច", "Little Khmer");
+  document.querySelector(".start-label").textContent = L("លេង", "Play");
+  document.querySelector("h1").textContent = L("ខ្មែរ", "Khmer");
   document.querySelector(".start-khmer").textContent = L("សួស្តី", "Hello");
 }
 paintKhmerChrome();

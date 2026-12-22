@@ -14,6 +14,7 @@ let speakToken = 0;
 let packed = [];
 let played = [];
 let partySticker = false;
+let sceneVideo = null;
 
 const PACK = [
   { id: "bag", art: "pack", word: "bag", clip: "nursery-bag" },
@@ -45,6 +46,7 @@ function playHappy() {
   beep(523, 0.12, "sine", 0.1);
   setTimeout(() => beep(659, 0.12, "sine", 0.1), 90);
   setTimeout(() => beep(784, 0.18, "sine", 0.1), 180);
+  if (window.ToddlerFun) ToddlerFun.star();
 }
 
 function playBoing() {
@@ -95,18 +97,46 @@ function teach(wordId, clip) {
   speak(clip);
 }
 
+function stopSceneVideo() {
+  if (!sceneVideo) return;
+  ToddlerVideo.stop(sceneVideo);
+  sceneVideo = null;
+}
+
+function playSceneVideo(src, caption, clip, next) {
+  stopSceneVideo();
+  homeBtn.classList.add("hidden");
+  stage.innerHTML = "";
+  sceneVideo = ToddlerVideo.play({
+    host: stage,
+    src,
+    caption,
+    skipText: L("បន្ត", "Skip"),
+    yesText: L("ល្អ", "Yes"),
+    speak: () => speak(clip),
+    speakTap: (tapClip) => speak(tapClip),
+    playHappy,
+    next: () => {
+      sceneVideo = null;
+      homeBtn.classList.remove("hidden");
+      next();
+    },
+  });
+}
+
 function startNursery() {
   packed = [];
   played = [];
   partySticker = false;
+  stopSceneVideo();
   homeBtn.classList.remove("hidden");
-  renderHello();
+  playSceneVideo("video/nursery-hello.mp4", L("គ្រូ", "Teacher"), "nursery-hello", renderHello);
 }
 
 function renderHello() {
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចគ្រូ ហើយនិយាយសួស្តី!", "Tap the teacher and say hello!")}</div>
+      <div class="prompt">${L("គ្រូ", "Teacher")}</div>
       <button class="hero-stage" id="teacherBtn" type="button">
         <span class="hero-art">${pic("teacher")}</span>
       </button>
@@ -125,7 +155,7 @@ function renderPack() {
   const next = PACK.find((item) => !packed.includes(item.id));
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ដាក់របស់ក្នុងកាបូប!", "Put things in the bag!")}</div>
+      <div class="prompt">${L("កាបូប", "Bag")}</div>
       <div class="egg-row">
         ${PACK.map((item) => `
           <button class="egg-btn${item.id === next.id ? " next" : ""}${packed.includes(item.id) ? " hatched" : ""}" data-id="${item.id}" type="button">
@@ -149,7 +179,7 @@ function renderPack() {
       packed.push(item.id);
       playHappy();
       teach(item.word, "word-" + item.word);
-      if (packed.length >= PACK.length) setTimeout(renderGo, 1200);
+      if (packed.length >= PACK.length) setTimeout(() => playSceneVideo("video/nursery-arrive.mp4", L("សាលា", "School"), "nursery-go", renderGo), 1200);
       else setTimeout(renderPack, 900);
     });
   });
@@ -158,7 +188,7 @@ function renderPack() {
 function renderGo() {
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចទ្វារដើម្បីទៅសាលា!", "Tap the door to go to nursery!")}</div>
+      <div class="prompt">${L("ទ្វារ", "Door")}</div>
       <button class="hero-stage" id="doorBtn" type="button">
         <span class="hero-art">${pic("pick-nursery")}</span>
       </button>
@@ -176,7 +206,7 @@ function renderGo() {
 function renderCoat() {
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចអាវដើម្បីព្យួរ!", "Tap the coat to hang it up!")}</div>
+      <div class="prompt">${L("អាវ", "Coat")}</div>
       <button class="hero-stage" id="coatBtn" type="button">
         <span class="hero-art">${pic("coat")}</span>
       </button>
@@ -187,7 +217,7 @@ function renderCoat() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("coat", "word-coat");
-    setTimeout(renderPlay, 1400);
+    setTimeout(() => playSceneVideo("video/nursery-play.mp4", L("លេង", "Play"), "nursery-ball", renderPlay), 1400);
   });
 }
 
@@ -195,7 +225,7 @@ function renderPlay() {
   const next = PLAY.find((item) => !played.includes(item.id));
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចដើម្បីលេង!", "Tap to play!")}</div>
+      <div class="prompt">${L("លេង", "Play")}</div>
       <div class="egg-row">
         ${PLAY.map((item) => `
           <button class="egg-btn${item.id === next.id ? " next" : ""}${played.includes(item.id) ? " hatched" : ""}" data-id="${item.id}" type="button">
@@ -219,7 +249,7 @@ function renderPlay() {
       played.push(item.id);
       playHappy();
       teach(item.word, "word-" + item.word);
-      if (played.length >= PLAY.length) setTimeout(renderSnack, 1200);
+      if (played.length >= PLAY.length) setTimeout(() => playSceneVideo("video/nursery-snack.mp4", L("ផ្លែប៉ោម", "Apple"), "nursery-snack", renderSnack), 1200);
       else setTimeout(renderPlay, 900);
     });
   });
@@ -228,7 +258,7 @@ function renderPlay() {
 function renderSnack() {
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចផ្លែប៉ោមដើម្បីញ៉ាំ!", "Tap the apple to eat!")}</div>
+      <div class="prompt">${L("ផ្លែប៉ោម", "Apple")}</div>
       <button class="hero-stage" id="snackBtn" type="button">
         <span class="hero-art">${pic("apple")}</span>
       </button>
@@ -239,14 +269,14 @@ function renderSnack() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("eat", "word-eat");
-    setTimeout(renderBye, 1400);
+    setTimeout(() => playSceneVideo("video/nursery-bye.mp4", L("លាហើយ", "Bye"), "nursery-bye", renderBye), 1400);
   });
 }
 
 function renderBye() {
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចគ្រូ ហើយនិយាយលាហើយ!", "Tap the teacher and say bye!")}</div>
+      <div class="prompt">${L("លាហើយ", "Bye")}</div>
       <button class="hero-stage" id="byeBtn" type="button">
         <span class="hero-art">${pic("teacher")}</span>
       </button>
@@ -262,26 +292,21 @@ function renderBye() {
 }
 
 function renderParty() {
-  stage.innerHTML = `
-    <div class="party">
-      ${pic("nursery-room")}
-      <div class="prompt">${L("ថ្ងៃសាលាល្អណាស់!", "A lovely nursery day!")}</div>
-      <button class="next-btn" id="againBtn" type="button">${L("លេងទៀត!", "Play again!")}</button>
-    </div>
-  `;
+  stopSceneVideo();
+  stage.innerHTML = "";
   playHappy();
-  speak("nursery-hooray");
   if (!partySticker) {
     partySticker = true;
-    ToddlerStickers.award("nursery", { pack: "voice" });
+    ToddlerStickers.award("nursery", { pack: "voice", done: () => ToddlerIntro.bye(speak) });
+  } else {
+    ToddlerIntro.bye(speak);
   }
-  onTap(document.getElementById("againBtn"), () => startNursery());
 }
 
 function paintChrome() {
-  document.getElementById("startTitle").textContent = L("សាលាតូច", "Little Nursery");
-  document.getElementById("startLabel").textContent = L("ចុចដើម្បីទៅសាលា", "Tap to go to nursery");
-  document.getElementById("gameTitle").textContent = L("សាលាតូច", "Little Nursery");
+  document.getElementById("startTitle").textContent = L("សាលា", "Nursery");
+  document.getElementById("startLabel").textContent = L("លេង", "Play");
+  document.getElementById("gameTitle").textContent = L("សាលា", "Nursery");
   homeBtn.textContent = L("សាលា", "Nursery");
   document.querySelector(".games-link").textContent = "Games";
   settingsBtn.textContent = ToddlerLang.settingsLabel();

@@ -16,7 +16,7 @@ const ORNAMENT_POOL = [
   { id: "light", name: "ភ្លើង", nameEn: "Light", clip: "xmas-light", spot: { x: 42, y: 70 }, draw: drawLight },
   { id: "bell", name: "កណ្ដឹង", nameEn: "Bell", clip: "xmas-bell", spot: { x: 58, y: 78 }, draw: drawBell },
   { id: "snow", name: "ព្រិល", nameEn: "Snowflake", clip: "xmas-snow", spot: { x: 36, y: 40 }, draw: drawSnow },
-  { id: "cane", name: "ស្ករដំបង", nameEn: "Candy cane", clip: "xmas-cane", spot: { x: 68, y: 42 }, draw: drawCandy },
+  { id: "cane", name: "ស្ករ", nameEn: "Cane", clip: "xmas-cane", spot: { x: 68, y: 42 }, draw: drawCandy },
   { id: "sock", name: "ស្រោមជើង", nameEn: "Stocking", clip: "xmas-sock", spot: { x: 50, y: 62 }, draw: drawSock },
 ];
 
@@ -28,8 +28,8 @@ const WRAP_STEPS = [
 
 const HOUSE_POOL = [
   { id: "bunny", name: "ទន្សាយ", nameEn: "Bunny", clip: "xmas-bunny" },
-  { id: "puppy", name: "កូនឆ្កែ", nameEn: "Puppy", clip: "xmas-puppy" },
-  { id: "kitten", name: "កូនឆ្មា", nameEn: "Kitten", clip: "xmas-kitten" },
+  { id: "puppy", name: "ឆ្កែ", nameEn: "Dog", clip: "xmas-puppy" },
+  { id: "kitten", name: "ឆ្មា", nameEn: "Cat", clip: "xmas-kitten" },
   { id: "bear", name: "ខ្លាឃ្មុំ", nameEn: "Bear", clip: "xmas-bear" },
   { id: "duck", name: "ទា", nameEn: "Duck", clip: "xmas-duck" },
 ];
@@ -95,6 +95,7 @@ function playHappy() {
   beep(523, 0.12, "sine", 0.1);
   setTimeout(() => beep(659, 0.12, "sine", 0.1), 90);
   setTimeout(() => beep(784, 0.18, "sine", 0.1), 180);
+  if (window.ToddlerFun) ToddlerFun.star();
 }
 
 function playBoing() {
@@ -194,7 +195,7 @@ function playSceneVideo(src, caption, clip, next) {
     src,
     caption,
     skipText: L("បន្ត", "Skip"),
-    yesText: L("ល្អ!", "Yes!"),
+    yesText: L("ល្អ", "Yes"),
     speak: () => speak(clip),
     speakTap: (clip) => speak(clip),
     playHappy,
@@ -230,7 +231,7 @@ function startChristmas() {
   houses = shuffle(HOUSE_POOL).slice(0, 3);
   giftColors = shuffle(GIFT_COLOR_POOL).slice(0, 3);
   setScreen("video");
-  playSceneVideo("video/christmas-morning.mp4", L("ព្រឹកណូអែល!", "Christmas morning!"), "xmas-morning", () => setScreen("tree"));
+  playSceneVideo("video/christmas-morning.mp4", L("ណូអែល", "Christmas"), "xmas-morning", () => setScreen("tree"));
 }
 
 function renderTree() {
@@ -238,7 +239,7 @@ function renderTree() {
   const ornament = ornaments[ornamentIndex];
   stage.innerHTML = `
     <div class="tree-scene">
-      <button class="prompt hear-btn" id="hearTree" type="button">${L("ចុច " + ornament.name + "!", "Tap the " + ornament.nameEn.toLowerCase() + "!")}</button>
+      <button class="prompt hear-btn" id="hearTree" type="button">${L(ornament.name, ornament.nameEn)}</button>
       <div class="tree-main">
         <div class="tree-stage glow-${hung.length}" id="treeStage">
           <div class="tree-art">${drawTree()}</div>
@@ -298,7 +299,7 @@ function useOrnament(item, btn, event) {
     paintHangs();
     ornamentIndex += 1;
     if (ornamentIndex >= ornaments.length) {
-      cheer(L("ល្អ!", "Yes!"));
+      cheer(L("ល្អ", "Yes"));
       setTimeout(() => setScreen("star"), 700);
       return;
     }
@@ -310,7 +311,7 @@ function renderStarTop() {
   busy = false;
   stage.innerHTML = `
     <div class="tree-scene">
-      <button class="prompt hear-btn" id="hearStar" type="button">${L("ដាក់ផ្កាយលើដើមឈើ!", "Put the star on the tree!")}</button>
+      <button class="prompt hear-btn" id="hearStar" type="button">${L("ផ្កាយ", "Star")}</button>
       <div class="tree-main">
         <div class="tree-stage glow-5" id="treeStage">
           <div class="tree-art">${drawTree()}</div>
@@ -335,7 +336,7 @@ function renderStarTop() {
       if (art) art.innerHTML = pic("tree-star");
       setTimeout(() => {
         setScreen("video");
-        playSceneVideo("video/tree-lights.mp4", L("ដើមឈើភ្លឺហើយ!", "The tree is glowing!"), "xmas-tree-done", () => setScreen("wrap"));
+        playSceneVideo("video/tree-lights.mp4", L("ដើមឈើ", "Tree"), "xmas-tree-done", () => setScreen("wrap"));
       }, 800);
     });
   });
@@ -347,7 +348,7 @@ function renderWrap() {
   const step = WRAP_STEPS[wrapStep];
   stage.innerHTML = `
     <div class="wrap-scene">
-      <button class="prompt hear-btn" id="hearWrap" type="button">${L("អំណោយ " + (wrapIndex + 1) + ": ចុច " + step.name + "!", "Present " + (wrapIndex + 1) + ": tap the " + step.nameEn.toLowerCase() + "!")}</button>
+      <button class="prompt hear-btn" id="hearWrap" type="button">${L(step.name, step.nameEn)}</button>
       <div class="wrap-main">
         <div class="gift-stage" id="giftStage">
           <div class="gift-art">${drawGift()}</div>
@@ -399,9 +400,9 @@ function useWrap(item, btn, event) {
     if (wrapIndex >= 3) {
       setTimeout(() => {
         setScreen("video");
-        playSceneVideo("video/wrap-presents.mp4", L("អំណោយរួចហើយ!", "The presents are wrapped!"), "xmas-wrap-done", () => {
+        playSceneVideo("video/wrap-presents.mp4", L("អំណោយ", "Present"), "xmas-wrap-done", () => {
           setScreen("video");
-          playSceneVideo("video/santa-sleigh.mp4", L("តាណូអែលមកហើយ!", "Santa is here!"), "xmas-santa", () => setScreen("sleigh"));
+          playSceneVideo("video/santa-sleigh.mp4", L("តាណូអែល", "Santa"), "xmas-santa", () => setScreen("sleigh"));
         });
       }, 800);
       return;
@@ -415,7 +416,7 @@ function renderSleigh() {
   const house = houses[houseIndex];
   stage.innerHTML = `
     <div class="sleigh-scene">
-      <div class="prompt sleigh-prompt">${house ? L("ចុចផ្ទះ " + house.name + "!", "Tap the " + house.nameEn.toLowerCase() + "'s house!") : L("ដឹកអំណោយរួចហើយ!", "All the presents are delivered!")}</div>
+      <div class="prompt sleigh-prompt">${house ? L(house.name, house.nameEn) : L("អំណោយ", "Present")}</div>
       <div class="sleigh-craft" id="sleighCraft" style="left:${8 + houseIndex * 22}%">${drawSleigh()}</div>
       <div class="house-row" id="houseRow"></div>
       <button class="go-btn" id="goBtn" type="button">${L("ទៅ", "Go")}</button>
@@ -464,9 +465,9 @@ function tapHouse(item, index, btn, event) {
     houseIndex += 1;
     if (houseIndex >= houses.length) {
       setScreen("video");
-      playSceneVideo("video/deliver-gifts.mp4", L("អំណោយដល់ផ្ទះហើយ!", "The present is at the door!"), "xmas-delivered", () => {
+      playSceneVideo("video/deliver-gifts.mp4", L("ផ្ទះ", "Home"), "xmas-delivered", () => {
         setScreen("video");
-        playSceneVideo("video/christmas-party.mp4", L("រីករាយបុណ្យណូអែល!", "Merry Christmas!"), "xmas-party", () => setScreen("party"));
+        playSceneVideo("video/christmas-party.mp4", L("ណូអែល", "Christmas"), "xmas-party", () => setScreen("party"));
       });
       return;
     }
@@ -475,30 +476,14 @@ function tapHouse(item, index, btn, event) {
 }
 
 function renderParty() {
-  stage.innerHTML = `
-    <div class="party">
-      <div class="party-friends">
-        <div class="party-friend">${drawBear()}</div>
-        <div class="party-tree">${pic("tree-star")}</div>
-        <div class="party-friend">${drawBunny()}</div>
-        <div class="party-friend">${drawPuppy()}</div>
-        <div class="party-friend">${drawKitten()}</div>
-      </div>
-      <div class="prompt">${L("រីករាយបុណ្យណូអែល!", "Merry Christmas!")}</div>
-      <div class="ornament-book">${ornamentBook.map((id) => {
-        const ornament = ORNAMENT_POOL.find((item) => item.id === id);
-        return ornament ? `<span>${ornament.draw()}</span>` : "";
-      }).join("")}</div>
-      <button class="next-btn" id="againBtn" type="button">${L("លេងទៀត!", "Play again!")}</button>
-    </div>
-  `;
+  stage.innerHTML = "";
   playHappy();
-  speak("xmas-hooray");
   if (!partySticker) {
     partySticker = true;
-    ToddlerStickers.award("christmas", { pack: "voice" });
+    ToddlerStickers.award("christmas", { pack: "voice", done: () => ToddlerIntro.bye(speak) });
+  } else {
+    ToddlerIntro.bye(speak);
   }
-  onTap(document.getElementById("againBtn"), () => startChristmas());
 }
 
 function flyTo(fromEl, toEl, spot, art, done) {
@@ -615,9 +600,9 @@ ToddlerLang.setSoundControl({
 
 function paintChristmasChrome() {
   settingsBtn.textContent = ToddlerLang.settingsLabel();
-  document.querySelector(".start-title").textContent = L("បុណ្យណូអែលតូច", "Little Christmas");
-  document.querySelector(".start-label").textContent = L("ចុចដើម្បីលេងណូអែល", "Tap to play Christmas");
-  document.querySelector("h1").textContent = L("បុណ្យណូអែលតូច", "Little Christmas");
+  document.querySelector(".start-title").textContent = L("ណូអែល", "Christmas");
+  document.querySelector(".start-label").textContent = L("លេង", "Play");
+  document.querySelector("h1").textContent = L("ណូអែល", "Christmas");
   homeBtn.textContent = L("ណូអែល", "Christmas");
   document.querySelector(".games-link").textContent = "Games";
 }

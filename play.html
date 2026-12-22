@@ -5,7 +5,7 @@
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Play</title>
+  <title>ល្បែង</title>
   <link rel="stylesheet" href="play.css" />
   <link rel="stylesheet" href="stickers.css" />
   <link rel="stylesheet" href="art.css" />
@@ -15,7 +15,7 @@
 <body>
   <main class="picker">
     <div class="picker-top">
-      <h1 id="pickTitle">រើសល្បែង</h1>
+      <h1 id="pickTitle">ល្បែង</h1>
       <button id="settingsBtn" class="lang-btn" type="button">Settings</button>
     </div>
     <button id="wordDay" class="word-day" type="button">
@@ -38,7 +38,7 @@
       </a>
       <a class="pick-card fire" href="fire.html">
         <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-fire.jpg" alt="" draggable="false"></span>
-        <span class="pick-title" data-km="ឡានទឹក" data-en="Fire engine">ឡានទឹក</span>
+        <span class="pick-title" data-km="ឡានទឹក" data-en="Fire">ឡានទឹក</span>
       </a>
       <a class="pick-card rocket" href="rocket.html">
         <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-rocket.jpg" alt="" draggable="false"></span>
@@ -54,7 +54,7 @@
       </a>
       <a class="pick-card hero" href="hero.html">
         <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-hero.jpg" alt="" draggable="false"></span>
-        <span class="pick-title" data-km="វីរបុរស" data-en="Superhero">វីរបុរស</span>
+        <span class="pick-title" data-km="វីរបុរស" data-en="Hero">វីរបុរស</span>
       </a>
       <a class="pick-card khmer" href="index.html">
         <span class="pick-art" aria-hidden="true"><img class="game-pic" src="art/pick-khmer.jpg" alt="" draggable="false"></span>
@@ -79,7 +79,7 @@
 
     function paintPicker() {
       const en = ToddlerLang.isEn();
-      document.getElementById("pickTitle").textContent = en ? "Pick a game" : "រើសល្បែង";
+      document.getElementById("pickTitle").textContent = en ? "Games" : "ល្បែង";
       settingsBtn.textContent = ToddlerLang.settingsLabel();
       document.querySelectorAll("[data-km]").forEach((el) => {
         el.textContent = en ? el.dataset.en : el.dataset.km;

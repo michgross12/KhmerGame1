@@ -19,29 +19,29 @@ const TOOLS = {
   listen: { id: "listen", name: "ស្តាប់", nameEn: "Listen", sayClip: "say-listen", tapClip: "tap-listen", nextClip: "next-listen", draw: drawStethoscope },
   medicine: { id: "medicine", name: "ថ្នាំ", nameEn: "Medicine", sayClip: "say-medicine", tapClip: "tap-medicine", nextClip: "next-medicine", draw: drawMedicine },
   thermo: { id: "thermo", name: "ទែម៉ូម៉ែត្រ", nameEn: "Thermometer", sayClip: "say-thermo", tapClip: "tap-thermo", nextClip: "next-thermo", draw: drawThermo },
-  cloth: { id: "cloth", name: "ក្រណាត់ត្រជាក់", nameEn: "Cool cloth", sayClip: "say-cloth", tapClip: "tap-cloth", nextClip: "next-cloth", draw: drawCloth },
+  cloth: { id: "cloth", name: "ក្រណាត់", nameEn: "Cloth", sayClip: "say-cloth", tapClip: "tap-cloth", nextClip: "next-cloth", draw: drawCloth },
   ice: { id: "ice", name: "ទឹកកក", nameEn: "Ice", sayClip: "say-ice", tapClip: "tap-ice", nextClip: "next-ice", draw: drawIce },
   light: { id: "light", name: "ភ្លើង", nameEn: "Light", sayClip: "say-light", tapClip: "tap-light", nextClip: "next-light", draw: drawLight },
-  drops: { id: "drops", name: "ថ្នាំត្រចៀក", nameEn: "Ear drops", sayClip: "say-drops", tapClip: "tap-drops", nextClip: "next-drops", draw: drawDrops },
+  drops: { id: "drops", name: "ដំណក់", nameEn: "Drops", sayClip: "say-drops", tapClip: "tap-drops", nextClip: "next-drops", draw: drawDrops },
   hug: { id: "hug", name: "ឱប", nameEn: "Hug", sayClip: "say-hug", tapClip: "tap-hug", nextClip: "next-hug", draw: drawHug },
   tea: { id: "tea", name: "តែក្តៅ", nameEn: "Tea", sayClip: "say-tea", tapClip: "tap-tea", nextClip: "next-tea", draw: drawTea },
 };
 
 const AILMENTS = {
-  knee: { id: "knee", need: "ជង្គង់ឈឺ", needEn: "Sore knee", hello: "ជង្គង់ខ្ញុំឈឺ!", helloEn: "My knee hurts!", steps: ["soap", "bandage", "sticker"] },
-  tummy: { id: "tummy", need: "ពោះឈឺ", needEn: "Tummy ache", hello: "ពោះខ្ញុំឈឺ!", helloEn: "My tummy hurts!", steps: ["listen", "tea", "hug"] },
-  cough: { id: "cough", need: "ក្អក", needEn: "Cough", hello: "ខ្ញុំក្អក!", helloEn: "I have a cough!", steps: ["listen", "medicine", "sticker"] },
-  fever: { id: "fever", need: "គ្រុន", needEn: "Fever", hello: "ខ្ញុំក្តៅខ្លួន!", helloEn: "I feel hot!", steps: ["thermo", "cloth", "hug"] },
-  ear: { id: "ear", need: "ត្រចៀកឈឺ", needEn: "Sore ear", hello: "ត្រចៀកខ្ញុំឈឺ!", helloEn: "My ear hurts!", steps: ["light", "drops", "sticker"] },
-  bump: { id: "bump", need: "ដុំពក", needEn: "Bump", hello: "ខ្ញុំមានដុំពក!", helloEn: "I have a bump!", steps: ["ice", "bandage", "sticker"] },
-  arm: { id: "arm", need: "ដៃឈឺ", needEn: "Sore arm", hello: "ដៃខ្ញុំឈឺ!", helloEn: "My arm hurts!", steps: ["soap", "bandage", "sticker"] },
+  knee: { id: "knee", need: "ជង្គង់", needEn: "Knee", hello: "ជង្គង់", helloEn: "Knee", steps: ["soap", "bandage", "sticker"] },
+  tummy: { id: "tummy", need: "ពោះ", needEn: "Tummy", hello: "ពោះ", helloEn: "Tummy", steps: ["listen", "tea", "hug"] },
+  cough: { id: "cough", need: "ក្អក", needEn: "Cough", hello: "ក្អក", helloEn: "Cough", steps: ["listen", "medicine", "sticker"] },
+  fever: { id: "fever", need: "គ្រុន", needEn: "Fever", hello: "គ្រុន", helloEn: "Fever", steps: ["thermo", "cloth", "hug"] },
+  ear: { id: "ear", need: "ត្រចៀក", needEn: "Ear", hello: "ត្រចៀក", helloEn: "Ear", steps: ["light", "drops", "sticker"] },
+  bump: { id: "bump", need: "ដុំពក", needEn: "Bump", hello: "ដុំពក", helloEn: "Bump", steps: ["ice", "bandage", "sticker"] },
+  arm: { id: "arm", need: "ដៃ", needEn: "Arm", hello: "ដៃ", helloEn: "Arm", steps: ["soap", "bandage", "sticker"] },
 };
 
 const FRIENDS = [
   { id: "bear", name: "ខ្លាឃ្មុំ", nameEn: "Bear", draw: drawBear },
   { id: "bunny", name: "ទន្សាយ", nameEn: "Bunny", draw: drawBunny },
-  { id: "puppy", name: "កូនឆ្កែ", nameEn: "Puppy", draw: drawPuppy },
-  { id: "kitten", name: "កូនឆ្មា", nameEn: "Kitten", draw: drawKitten },
+  { id: "puppy", name: "ឆ្កែ", nameEn: "Dog", draw: drawPuppy },
+  { id: "kitten", name: "ឆ្មា", nameEn: "Cat", draw: drawKitten },
   { id: "duck", name: "ទា", nameEn: "Duck", draw: drawDuck },
   { id: "frog", name: "កង្កែប", nameEn: "Frog", draw: drawFrog },
 ];
@@ -129,6 +129,7 @@ function playHappy() {
   beep(523, 0.12, "sine", 0.1);
   setTimeout(() => beep(659, 0.12, "sine", 0.1), 90);
   setTimeout(() => beep(784, 0.18, "sine", 0.1), 180);
+  if (window.ToddlerFun) ToddlerFun.star();
 }
 
 function playBoing() {
@@ -261,7 +262,7 @@ function playSceneVideo(src, caption, clip, next) {
     src,
     caption,
     skipText: L("បន្ត", "Skip"),
-    yesText: L("ល្អ!", "Yes!"),
+    yesText: L("ល្អ", "Yes"),
     speak: () => speak(clip),
     speakTap: (clip) => speak(clip),
     playHappy,
@@ -305,13 +306,13 @@ function startVisit() {
   driveGoal = DRIVE_GOALS[Math.floor(Math.random() * DRIVE_GOALS.length)];
   redStops = shuffle([2, 3, 4, 5, 6].filter((stop) => stop < driveGoal)).slice(0, 2);
   setScreen("video");
-  playSceneVideo("video/drive-to-hospital.mp4", L("តោះទៅមន្ទីរពេទ្យ!", "Let's go to the hospital!"), "drive-start", () => setScreen("drive"));
+  playSceneVideo("video/drive-to-hospital.mp4", L("មន្ទីរពេទ្យ", "Hospital"), "drive-start", () => setScreen("drive"));
 }
 
 function renderDrive() {
   stage.innerHTML = `
     <div class="drive" id="drive">
-      <div class="prompt drive-prompt" id="drivePrompt">${L("ចុច ទៅ ដើម្បីបើកឡាន!", "Tap Go to drive!")}</div>
+      <div class="prompt drive-prompt" id="drivePrompt">${L("ទៅ", "Go")}</div>
       <div class="star-bag" id="starBag">${L("ផ្កាយ", "Stars")} ${driveStars}</div>
       <div class="drive-cloud one"></div>
       <div class="drive-cloud two"></div>
@@ -364,7 +365,7 @@ function paintDrive() {
   light.classList.toggle("green", lightState === "green");
   go.classList.toggle("wait", lightState === "red");
   go.textContent = lightState === "red" ? L("រង់ចាំ", "Wait") : L("ទៅ", "Go");
-  prompt.textContent = lightState === "red" ? L("ភ្លើងក្រហម! ចុចភ្លើង។", "Red light! Tap the light.") : L("ចុច ទៅ ដើម្បីបើកឡាន!", "Tap Go to drive!");
+  prompt.textContent = lightState === "red" ? L("ក្រហម", "Red") : L("ទៅ", "Go");
 }
 
 function tapLight() {
@@ -410,7 +411,7 @@ function tapGo(event) {
     speak("at-hospital");
     setTimeout(() => {
       setScreen("video");
-      playSceneVideo("video/arrive-hospital.mp4", L("យើងដល់មន្ទីរពេទ្យហើយ!", "We are at the hospital!"), "arrived", () => {
+      playSceneVideo("video/arrive-hospital.mp4", L("មន្ទីរពេទ្យ", "Hospital"), "arrived", () => {
         arrived = true;
         lobbyStep = 0;
         setScreen("lobby");
@@ -450,10 +451,10 @@ function spawnDriveStar() {
 
 function renderLobby() {
   const prompt = lobbyStep === 0
-    ? L("ចុចទ្វារ!", "Tap the doors!")
+    ? L("ទ្វារ", "Door")
     : lobbyStep === 1
-      ? L("ចុចកណ្ដឹង!", "Tap the bell!")
-      : L("ចូលមកជួបគ្រូពេទ្យ!", "Come and see the doctor!");
+      ? L("កណ្ដឹង", "Bell")
+      : L("គ្រូពេទ្យ", "Doctor");
   const promptClip = lobbyStep === 0 ? "tap-doors" : lobbyStep === 1 ? "tap-bell" : "see-doctor";
   stage.innerHTML = `
     <div class="lobby">
@@ -462,7 +463,7 @@ function renderLobby() {
       <div class="prompt lobby-prompt">${prompt}</div>
       <button class="lobby-btn lobby-doors${lobbyStep > 0 ? " open" : ""}" id="doorsBtn" type="button">
         ${drawDoors(lobbyStep > 0)}
-        <span class="lobby-label">${lobbyStep > 0 ? L("បើកហើយ!", "Open!") : L("ទ្វារ", "Doors")}</span>
+        <span class="lobby-label">${lobbyStep > 0 ? L("បើក", "Open") : L("ទ្វារ", "Door")}</span>
       </button>
       <button class="lobby-btn lobby-bell" id="bellBtn" type="button">
         ${drawBell()}
@@ -470,7 +471,7 @@ function renderLobby() {
       </button>
       <button class="lobby-btn lobby-desk" id="deskBtn" type="button">
         ${drawDesk()}
-        <span class="lobby-label">${L("តុទទួលភ្ញៀវ", "Hello desk")}</span>
+        <span class="lobby-label">${L("តុ", "Desk")}</span>
       </button>
     </div>
   `;
@@ -519,7 +520,7 @@ function tapBell(event) {
   speak("ding-doctor");
   setTimeout(() => {
     setScreen("video");
-    playSceneVideo("video/meet-doctor.mp4", L("នេះគ្រូពេទ្យ!", "Here is the doctor!"), "here-doctor", () => {
+    playSceneVideo("video/meet-doctor.mp4", L("គ្រូពេទ្យ", "Doctor"), "here-doctor", () => {
       checkupStep = 0;
       setScreen("checkup");
     });
@@ -528,9 +529,9 @@ function tapBell(event) {
 
 function renderCheckup() {
   const lines = [
-    L("សួស្តី! ខ្ញុំជាគ្រូពេទ្យ។ ចុចខ្ញុំ!", "Hello! I am the doctor. Tap me!"),
-    L("ឲ្យខ្ញុំស្តាប់បេះដូង។ ចុច ស្តាប់!", "Let me listen to your heart. Tap Listen!"),
-    L("តឹក តឹក! អ្នកខ្លាំង។ នេះស្ទីគ័រ!", "Lub dub! You are strong. Here is a sticker!"),
+    L("គ្រូពេទ្យ", "Doctor"),
+    L("ស្តាប់", "Listen"),
+    L("ស្ទីគ័រ", "Sticker"),
   ];
   const lineClips = ["doctor-hello", "doctor-listen", "doctor-strong"];
   stage.innerHTML = `
@@ -541,7 +542,7 @@ function renderCheckup() {
         <span class="lobby-label">${L("គ្រូពេទ្យ", "Doctor")}</span>
       </button>
       ${checkupStep === 1 ? `<button class="tool-btn next" id="listenBtn" type="button">${drawStethoscope()}<span class="tool-name">${L("ស្តាប់", "Listen")}</span></button>` : ""}
-      ${checkupStep === 2 ? `<button class="sticker-btn" id="docSticker" type="button">${drawStar("#fff")}${L("អ្នកបានស្ទីគ័រ!", "You got a sticker!")}</button>` : ""}
+      ${checkupStep === 2 ? `<button class="sticker-btn" id="docSticker" type="button">${drawStar("#fff")}${L("ស្ទីគ័រ", "Sticker")}</button>` : ""}
     </div>
   `;
   onTap(document.getElementById("hearDoc"), () => speak(lineClips[checkupStep]));
@@ -561,7 +562,7 @@ function renderCheckup() {
     onTap(document.getElementById("docSticker"), () => {
       speak("help-friends");
       setScreen("video");
-      playSceneVideo("video/wash-hands.mp4", L("លាងដៃឲ្យស្អាត!", "Wash your hands!"), "wash-hands", () => {
+      playSceneVideo("video/wash-hands.mp4", L("ដៃ", "Hands"), "wash-hands", () => {
         washStep = 0;
         setScreen("wash");
       });
@@ -605,7 +606,7 @@ function stopMusic() {
 }
 
 function renderWash() {
-  const prompts = [L("ចុចសាប៊ូ!", "Tap the soap!"), L("ចុចទឹក!", "Tap the water!"), L("ចុចកន្សែង!", "Tap the towel!")];
+  const prompts = [L("សាប៊ូ", "Soap"), L("ទឹក", "Water"), L("កន្សែង", "Towel")];
   const clips = ["tap-soap-hands", "tap-water", "tap-towel"];
   stage.innerHTML = `
     <div class="wash">
@@ -645,14 +646,14 @@ function tapWash(step, event) {
   }
   speak("hands-clean");
   setScreen("video");
-  playSceneVideo("video/doctor-coat.mp4", L("ពាក់អាវគ្រូពេទ្យ!", "Put on the doctor coat!"), "coat-on", () => {
+  playSceneVideo("video/doctor-coat.mp4", L("អាវ", "Coat"), "coat-on", () => {
     coatStep = 0;
     setScreen("coat");
   });
 }
 
 function renderCoat() {
-  const prompt = coatStep === 0 ? L("ចុចអាវ!", "Tap the coat!") : L("ចុចស្តាប់!", "Tap Listen!");
+  const prompt = coatStep === 0 ? L("អាវ", "Coat") : L("ស្តាប់", "Listen");
   const clip = coatStep === 0 ? "tap-coat" : "tap-scope";
   stage.innerHTML = `
     <div class="coat">
@@ -703,7 +704,7 @@ function tapCoat(step, event) {
 function finishCoat() {
   speak("ready-doctor");
   setScreen("video");
-  playSceneVideo("video/exam-room.mp4", L("នេះបន្ទប់ពិនិត្យ!", "This is the exam room!"), "exam-hello", () => {
+  playSceneVideo("video/exam-room.mp4", L("បន្ទប់", "Room"), "exam-hello", () => {
     fillWaitingRoom();
     setScreen("waiting");
   });
@@ -728,7 +729,7 @@ function renderWaiting() {
   stage.innerHTML = `
     <div class="waiting">
       <button class="prompt hear-btn" id="hearWait" type="button">
-        ${left === 3 ? L("តើអ្នកណាត្រូវការគ្រូពេទ្យ?", "Who needs the doctor?") : L(left + " នាក់នៅរង់ចាំ", left + " friends are waiting")}
+        ${left === 3 ? L("មិត្ត", "Friends") : L("មិត្ត", "Friends")}
       </button>
       <div class="patient-row" id="patientRow"></div>
       <div class="chart">
@@ -746,7 +747,7 @@ function renderWaiting() {
     btn.innerHTML = `
       ${patient.friend.draw(patient.helped ? "happy" : "sick", patient.ailment.id)}
       <span class="name">${nm(patient.friend)}</span>
-      <span class="need">${patient.helped ? L("ជាសះស្បើយហើយ!", "All better!") : needOf(patient.ailment)}</span>
+      <span class="need">${patient.helped ? L("ល្អ", "Better") : needOf(patient.ailment)}</span>
     `;
     if (patient.helped) {
       const badge = document.createElement("span");
@@ -799,7 +800,7 @@ function renderExam() {
   stage.innerHTML = `
     <div class="exam">
       <button class="prompt hear-btn" id="hearExam" type="button">
-        ${nm(current.friend)}: ${helloOf(current.ailment)} ${L("ចុច", "Tap")} ${nm(tool)}!
+        ${nm(tool)}
       </button>
       <div class="exam-main">
         <button class="bed" id="bed" type="button">
@@ -886,8 +887,8 @@ function useTool(tool, btn, event) {
       }
       const next = neededTool();
       document.getElementById("hearExam").textContent =
-        nm(current.friend) + L(" កំពុងធូរស្បើយ។ ចុច ", " is feeling better. Tap ") + nm(next) + "!";
-      document.getElementById("bedStatus").textContent = L("កំពុងធូរស្បើយ!", "Feeling better!");
+        nm(next);
+      document.getElementById("bedStatus").textContent = L("ល្អ", "Better");
       paintTools();
       speak(next.nextClip);
       busy = false;
@@ -895,7 +896,7 @@ function useTool(tool, btn, event) {
     if (tool.id === "bandage" && !bandageVideoShown) {
       bandageVideoShown = true;
       setScreen("video");
-      playSceneVideo("video/bandage-arm.mp4", L("បង់រុំលើដៃ!", "A bandage on the arm!"), "bandage-video", () => {
+      playSceneVideo("video/bandage-arm.mp4", L("បង់រុំ", "Bandage"), "bandage-video", () => {
         setScreen("exam");
         continueCare();
       });
@@ -1044,8 +1045,8 @@ function finishPatient() {
   bed.classList.add("happy");
   redrawPatient();
   paintCare();
-  document.getElementById("bedStatus").textContent = L("ជាសះស្បើយហើយ!", "All better!");
-  document.getElementById("hearExam").textContent = L("រើសស្ទីគ័រ!", "Pick a sticker!");
+  document.getElementById("bedStatus").textContent = L("ល្អ", "Better");
+  document.getElementById("hearExam").textContent = L("ស្ទីគ័រ", "Sticker");
   const choices = shuffle(STICKER_COLORS).slice(0, 3);
   const tray = document.getElementById("toolTray");
   tray.innerHTML = "";
@@ -1059,7 +1060,7 @@ function finishPatient() {
     tray.appendChild(btn);
   });
   playHappy();
-  cheer(L("ល្អ!", "Yes!"));
+  cheer(L("ល្អ", "Yes"));
   speak("hospital-pick");
 }
 
@@ -1072,42 +1073,22 @@ function chooseSticker(color) {
   speak("great-doctor");
   if (waiting.every((patient) => patient.helped)) {
     setScreen("video");
-    playSceneVideo("video/all-better.mp4", L("គ្រប់គ្នាជាសះស្បើយហើយ!", "Everyone is all better!"), "everyone-better", () => setScreen("party"));
+    playSceneVideo("video/all-better.mp4", L("ល្អ", "Better"), "everyone-better", () => setScreen("party"));
   } else {
     setScreen("video");
-    playSceneVideo("video/patient-better.mp4", nm(current.friend) + L(" ជាសះស្បើយហើយ!", " is all better!"), betterClip(current.friend), () => setScreen("waiting"));
+    playSceneVideo("video/patient-better.mp4", L("ល្អ", "Better"), betterClip(current.friend), () => setScreen("waiting"));
   }
 }
 
 function renderParty() {
-  fillWaitingRoom();
-  stage.innerHTML = `
-    <div class="party">
-      ${drawAmbulance()}
-      <div class="prompt">${L("វីរបុរសមន្ទីរពេទ្យ! បានជួយ " + helpedToday + " នាក់", "Hospital hero! You helped " + helpedToday + " friends")}</div>
-      <div class="chart-stickers">${stickers.slice(-8).map((color) => drawStar(color)).join("")}</div>
-      <button class="next-btn" id="nextRound" type="button">${L("អ្នកជំងឺទៀត!", "More patients!")}</button>
-      <button class="next-btn" id="driveAgain" type="button">${L("បើកឡានទៀត!", "Drive again!")}</button>
-      <button class="next-btn" id="goodbyeBtn" type="button">${L("លាហើយ!", "Goodbye!")}</button>
-    </div>
-  `;
+  stage.innerHTML = "";
   playHappy();
-  speak("hooray");
   if (!partySticker) {
     partySticker = true;
-    ToddlerStickers.award("hospital", { pack: "voice" });
+    ToddlerStickers.award("hospital", { pack: "voice", done: () => ToddlerIntro.bye(speak) });
+  } else {
+    ToddlerIntro.bye(speak);
   }
-  onTap(document.getElementById("nextRound"), () => {
-    partySticker = false;
-    setScreen("waiting");
-  });
-  onTap(document.getElementById("driveAgain"), () => startVisit());
-  onTap(document.getElementById("goodbyeBtn"), () => {
-    setScreen("video");
-    playSceneVideo("video/goodbye-wave.mp4", L("លាហើយ! ជួបគ្នាពេលក្រោយ!", "Goodbye! See you next time!"), "goodbye", () => {
-      startGate.classList.remove("gone");
-    });
-  });
 }
 
 function svgWrap(inner, extraClass) {
@@ -1225,9 +1206,9 @@ ToddlerLang.setSoundControl({
 
 function paintHospitalChrome() {
   settingsBtn.textContent = ToddlerLang.settingsLabel();
-  document.querySelector(".start-title").textContent = L("មន្ទីរពេទ្យតូច", "Little Hospital");
-  document.querySelector(".start-label").textContent = L("ចុចដើម្បីទៅមន្ទីរពេទ្យ", "Tap to go to the hospital");
-  document.querySelector("h1").textContent = L("មន្ទីរពេទ្យតូច", "Little Hospital");
+  document.querySelector(".start-title").textContent = L("មន្ទីរពេទ្យ", "Hospital");
+  document.querySelector(".start-label").textContent = L("លេង", "Play");
+  document.querySelector("h1").textContent = L("មន្ទីរពេទ្យ", "Hospital");
   homeBtn.textContent = L("មន្ទីរពេទ្យ", "Hospital");
   document.querySelector(".games-link").textContent = "Games";
 }

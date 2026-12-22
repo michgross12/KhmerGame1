@@ -4,9 +4,9 @@
 
   const WORDS = {
     hello: { id: "hello", km: "សួស្តី", roman: "suo-sdey", en: "hello", art: "hello", clip: "intro-hello" },
-    how: { id: "how", km: "សុខសប្បាយទេ", roman: "sok-sabbay te", en: "how are you", art: "hello", clip: "intro-how" },
-    fine: { id: "fine", km: "ខ្ញុំសុខសប្បាយ", roman: "knhom sok-sabbay", en: "I am fine", art: "good", clip: "intro-fine" },
-    thanks: { id: "thanks", km: "អរគុណ", roman: "ar-kun", en: "thank you", art: "thanks", clip: "intro-thanks" },
+    how: { id: "how", km: "សុខសប្បាយ", roman: "sok-sabbay", en: "How", art: "hello", clip: "intro-how" },
+    fine: { id: "fine", km: "សប្បាយ", roman: "sabbay", en: "Fine", art: "good", clip: "intro-fine" },
+    thanks: { id: "thanks", km: "អរគុណ", roman: "ar-kun", en: "Thanks", art: "thanks", clip: "intro-thanks" },
     please: { id: "please", km: "សូម", roman: "som", en: "please", art: "hello", clip: "intro-please" },
     bye: { id: "bye", km: "លាហើយ", roman: "lea-haey", en: "bye", art: "bye", clip: "intro-bye" },
     yes: { id: "yes", km: "បាទ", roman: "baat", en: "yes", art: "yes", clip: "intro-yes" },
@@ -103,7 +103,7 @@
     const list = heard().map((id) => WORDS[id]).filter(Boolean);
     const en = window.ToddlerLang && ToddlerLang.isEn();
     if (!list.length) {
-      host.innerHTML = `<div class="word-book-empty">${en ? "Words he hears will appear here." : "ពាក្យដែលគាត់ឮនឹងមកទីនេះ"}</div>`;
+      host.innerHTML = `<div class="word-book-empty">${en ? "Words" : "ពាក្យ"}</div>`;
       return;
     }
     host.innerHTML = list.slice(-12).map((item) => `

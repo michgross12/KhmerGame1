@@ -83,6 +83,7 @@ function playHappy() {
   beep(523, 0.12, "sine", 0.1);
   setTimeout(() => beep(659, 0.12, "sine", 0.1), 90);
   setTimeout(() => beep(784, 0.18, "sine", 0.1), 180);
+  if (window.ToddlerFun) ToddlerFun.star();
 }
 
 function playBoing() {
@@ -181,7 +182,7 @@ function playSceneVideo(src, caption, clip, next) {
     src,
     caption,
     skipText: L("បន្ត", "Skip"),
-    yesText: L("ល្អ!", "Yes!"),
+    yesText: L("ល្អ", "Yes"),
     speak: () => speak(clip),
     speakTap: (clip) => speak(clip),
     playHappy,
@@ -226,7 +227,7 @@ function startRocket() {
   ]).slice(0, 3);
   rockColors = shuffle(["#c5cad8", "#e0a85a", "#b07cff", "#7ad0ff", "#ff8ab5"]).slice(0, 3);
   setScreen("video");
-  playSceneVideo("video/rocket-ready.mp4", L("ត្រៀមហោះ!", "Ready to fly!"), "rocket-ready", () => setScreen("gear"));
+  playSceneVideo("video/rocket-ready.mp4", L("រ៉ុក្កែត", "Rocket"), "rocket-ready", () => setScreen("gear"));
 }
 
 function renderGear() {
@@ -234,7 +235,7 @@ function renderGear() {
   const item = gearOrder[gearIndex];
   stage.innerHTML = `
     <div class="gear-scene">
-      <button class="prompt hear-btn" id="hearGear" type="button">${L("ចុច " + item.nameKm + "!", "Tap the " + item.nameEn.toLowerCase() + "!")}</button>
+      <button class="prompt hear-btn" id="hearGear" type="button">${L(item.nameKm, item.nameEn)}</button>
       <div class="gear-main">
         <div class="hero-stage" id="heroStage">
           <div class="hero-art">${drawBunnyWorn()}</div>
@@ -283,7 +284,7 @@ function useGear(item, btn, event) {
     paintWorn();
     gearIndex += 1;
     if (gearIndex >= gearOrder.length) {
-      cheer(L("ល្អ!", "Yes!"));
+      cheer(L("ល្អ", "Yes"));
       setTimeout(() => setScreen("fuel"), 800);
       return;
     }
@@ -295,7 +296,7 @@ function renderFuel() {
   busy = false;
   stage.innerHTML = `
     <div class="fuel-scene">
-      <button class="prompt hear-btn" id="hearFuel" type="button">${L("ចុចប្រេង! " + fuel + " / 3", "Tap the fuel! " + fuel + " / 3")}</button>
+      <button class="prompt hear-btn" id="hearFuel" type="button">${L("ប្រេង", "Fuel")}</button>
       <div class="fuel-main">
         <div class="hero-stage" id="heroStage">
           <div class="hero-art">${drawRocket(fuel)}</div>
@@ -356,7 +357,7 @@ function renderCount() {
     <div class="party count-party">
       <div id="countRocket" class="count-rocket rumble">${drawRocket(3)}</div>
       <button class="prompt hear-btn count-num" id="countBtn" type="button">${countLeft}</button>
-      <div class="prompt">${L("ចុចលេខដើម្បីរាប់ថយក្រោយ!", "Tap the number to count down!")}</div>
+      <div class="prompt">${L("រាប់", "Count")}</div>
     </div>
   `;
   onTap(document.getElementById("countBtn"), (event) => tapCount(event));
@@ -375,9 +376,9 @@ function tapCount(event) {
     speak("rocket-blast");
     setTimeout(() => {
       setScreen("video");
-      playSceneVideo("video/rocket-launch.mp4", L("ហោះហើយ!", "Blast off!"), "rocket-blast", () => {
+      playSceneVideo("video/rocket-launch.mp4", L("ហោះ", "Fly"), "rocket-blast", () => {
         setScreen("video");
-        playSceneVideo("video/rocket-space.mp4", L("ទៅកាន់ផ្កាយ!", "Off to the stars!"), "rocket-space", () => setScreen("space"));
+        playSceneVideo("video/rocket-space.mp4", L("ផ្កាយ", "Star"), "rocket-space", () => setScreen("space"));
       });
     }, 400);
     return;
@@ -390,7 +391,7 @@ function renderSpace() {
   const star = stars[starIndex];
   stage.innerHTML = `
     <div class="space-scene" id="spaceScene">
-      <div class="prompt space-prompt">${L("ចុចផ្កាយដែលភ្លឺ!", "Tap the glowing star!")}</div>
+      <div class="prompt space-prompt">${L("ផ្កាយ", "Star")}</div>
       <div class="space-moon" id="spaceMoon" style="transform:scale(${0.4 + starIndex * 0.18})">${drawMoon(false)}</div>
       <div class="space-rocket" id="spaceRocket" style="left:${8 + starIndex * 16}%">${drawRocket(3)}</div>
     </div>
@@ -434,7 +435,7 @@ function tapStar(item, index, btn, event) {
     starIndex += 1;
     if (starIndex >= stars.length) {
       setScreen("video");
-      playSceneVideo("video/rocket-moon.mp4", L("ដល់ព្រះច័ន្ទហើយ!", "We reached the moon!"), "rocket-moon", () => setScreen("moon"));
+      playSceneVideo("video/rocket-moon.mp4", L("ព្រះច័ន្ទ", "Moon"), "rocket-moon", () => setScreen("moon"));
       return;
     }
     renderSpace();
@@ -444,10 +445,10 @@ function tapStar(item, index, btn, event) {
 function renderMoon() {
   busy = false;
   const prompt = !flagPlanted
-    ? L("ចុចទង់ដើម្បីដោត!", "Tap the flag to plant it!")
+    ? L("ទង់", "Flag")
     : rocks < 3
-      ? L("ចុចថ្មព្រះច័ន្ទ! " + rocks + " / 3", "Tap the moon rock! " + rocks + " / 3")
-      : L("ចុចទន្សាយឲ្យលោត! " + hops + " / 3", "Tap the bunny to hop! " + hops + " / 3");
+      ? L("ថ្ម", "Rock")
+      : L("លោត", "Hop");
   stage.innerHTML = `
     <div class="moon-scene">
       <button class="prompt hear-btn" id="hearMoon" type="button">${prompt}</button>
@@ -563,7 +564,7 @@ function renderWave() {
   busy = false;
   stage.innerHTML = `
     <div class="moon-scene">
-      <button class="prompt hear-btn" id="hearWave" type="button">${L("គ្រវីដៃទៅផែនដី!", "Wave to Earth!")}</button>
+      <button class="prompt hear-btn" id="hearWave" type="button">${L("គ្រវីដៃ", "Wave")}</button>
       <div class="moon-main">
         <div class="hero-stage" id="heroStage">
           <div class="hero-art">${drawMoon(true)}</div>
@@ -586,7 +587,7 @@ function renderWave() {
     bunny.classList.add("bounce");
     setTimeout(() => {
       setScreen("video");
-      playSceneVideo("video/rocket-home.mp4", L("ត្រឡប់ផ្ទះ!", "Flying home!"), "rocket-home", () => setScreen("party"));
+      playSceneVideo("video/rocket-home.mp4", L("ផ្ទះ", "Home"), "rocket-home", () => setScreen("party"));
     }, 700);
   };
   onTap(document.getElementById("waveBtn"), wave);
@@ -595,21 +596,14 @@ function renderWave() {
 }
 
 function renderParty() {
-  stage.innerHTML = `
-    <div class="party">
-      ${drawRocket(3)}
-      <div class="prompt">${L("អ្នកជាអវកាសយានិកពូកែ!", "You are a great astronaut!")}</div>
-      <div class="rock-book">${Array.from({ length: Math.min(moonRocks, 8) }, (_, index) => `<span>${drawRock(rockColors[index % rockColors.length] || "#c5cad8")}</span>`).join("")}</div>
-      <button class="next-btn" id="againBtn" type="button">${L("លេងទៀត!", "Play again!")}</button>
-    </div>
-  `;
+  stage.innerHTML = "";
   playHappy();
-  speak("rocket-hooray");
   if (!partySticker) {
     partySticker = true;
-    ToddlerStickers.award("rocket", { pack: "voice" });
+    ToddlerStickers.award("rocket", { pack: "voice", done: () => ToddlerIntro.bye(speak) });
+  } else {
+    ToddlerIntro.bye(speak);
   }
-  onTap(document.getElementById("againBtn"), () => startRocket());
 }
 
 function flyTo(fromEl, toEl, spot, art, done) {
@@ -664,9 +658,9 @@ function drawRocket(level) { return pic(level > 0 ? "rocket-fuel" : "rocket"); }
 function drawMoon(flagged) { return pic(flagged ? "moon-flag" : "moon"); }
 
 function paintChrome() {
-  document.getElementById("startTitle").textContent = L("រ៉ុក្កែតតូច", "Little Rocket");
-  document.getElementById("startLabel").textContent = L("ចុចដើម្បីហោះរ៉ុក្កែត", "Tap to fly the rocket");
-  document.getElementById("gameTitle").textContent = L("រ៉ុក្កែតតូច", "Little Rocket");
+  document.getElementById("startTitle").textContent = L("រ៉ុក្កែត", "Rocket");
+  document.getElementById("startLabel").textContent = L("លេង", "Play");
+  document.getElementById("gameTitle").textContent = L("រ៉ុក្កែត", "Rocket");
   homeBtn.textContent = L("រ៉ុក្កែត", "Rocket");
   document.querySelector(".games-link").textContent = "Games";
   settingsBtn.textContent = ToddlerLang.settingsLabel();

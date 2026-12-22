@@ -13,6 +13,7 @@ let currentAudio = null;
 let speakToken = 0;
 let worn = [];
 let partySticker = false;
+let sceneVideo = null;
 
 const GEAR = [
   { id: "cape", art: "hero-cape", word: "cape", clip: "hero-cape" },
@@ -37,6 +38,7 @@ function playHappy() {
   beep(523, 0.12, "sine", 0.1);
   setTimeout(() => beep(659, 0.12, "sine", 0.1), 90);
   setTimeout(() => beep(784, 0.18, "sine", 0.1), 180);
+  if (window.ToddlerFun) ToddlerFun.star();
 }
 
 function playBoing() {
@@ -94,18 +96,46 @@ function heroArt() {
   return "bunny-plain";
 }
 
+function stopSceneVideo() {
+  if (!sceneVideo) return;
+  ToddlerVideo.stop(sceneVideo);
+  sceneVideo = null;
+}
+
+function playSceneVideo(src, caption, clip, next) {
+  stopSceneVideo();
+  homeBtn.classList.add("hidden");
+  stage.innerHTML = "";
+  sceneVideo = ToddlerVideo.play({
+    host: stage,
+    src,
+    caption,
+    skipText: L("បន្ត", "Skip"),
+    yesText: L("ល្អ", "Yes"),
+    speak: () => speak(clip),
+    speakTap: (tapClip) => speak(tapClip),
+    playHappy,
+    next: () => {
+      sceneVideo = null;
+      homeBtn.classList.remove("hidden");
+      next();
+    },
+  });
+}
+
 function startHero() {
   worn = [];
   partySticker = false;
+  stopSceneVideo();
   homeBtn.classList.remove("hidden");
-  renderGear();
+  playSceneVideo("video/hero-ready.mp4", L("វីរបុរស", "Hero"), "hero-cape", renderGear);
 }
 
 function renderGear() {
   const next = GEAR.find((item) => !worn.includes(item.id));
   stage.innerHTML = `
     <div class="gear-scene">
-      <div class="prompt">${L("ពាក់ឈុតវីរបុរស!", "Put on the hero clothes!")}</div>
+      <div class="prompt">${L("អាវគ្រប", "Cape")}</div>
       <div class="gear-main">
         <div class="hero-stage" id="heroBody">
           <div class="hero-art">${pic(heroArt())}</div>
@@ -135,7 +165,7 @@ function renderGear() {
       worn.push(item.id);
       playHappy();
       teach(item.word, "word-" + item.word);
-      if (worn.length >= GEAR.length) setTimeout(renderFly, 1200);
+      if (worn.length >= GEAR.length) setTimeout(() => playSceneVideo("video/hero-fly.mp4", L("ហោះ", "Fly"), "hero-fly", renderFly), 1200);
       else setTimeout(renderGear, 900);
     });
   });
@@ -144,7 +174,7 @@ function renderGear() {
 function renderFly() {
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចវីរបុរសដើម្បីហោះ!", "Tap the hero to fly!")}</div>
+      <div class="prompt">${L("ហោះ", "Fly")}</div>
       <button class="hero-stage" id="flyBtn" type="button">
         <span class="hero-art">${pic("pick-hero")}</span>
       </button>
@@ -155,14 +185,14 @@ function renderFly() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("fly", "word-fly");
-    setTimeout(renderPuppy, 1400);
+    setTimeout(() => playSceneVideo("video/hero-puppy.mp4", L("ឆ្កែ", "Dog"), "hero-puppy", renderPuppy), 1400);
   });
 }
 
 function renderPuppy() {
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចឆ្កែដើម្បីជួយ!", "Tap the dog to help!")}</div>
+      <div class="prompt">${L("ឆ្កែ", "Dog")}</div>
       <button class="hero-stage" id="puppyBtn" type="button">
         <span class="hero-art">${pic("puppy")}</span>
       </button>
@@ -173,14 +203,14 @@ function renderPuppy() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("dog", "word-dog");
-    setTimeout(renderKitten, 1400);
+    setTimeout(() => playSceneVideo("video/hero-kitten.mp4", L("ឆ្មា", "Cat"), "hero-kitten", renderKitten), 1400);
   });
 }
 
 function renderKitten() {
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចឆ្មាដើម្បីជួយ!", "Tap the cat to help!")}</div>
+      <div class="prompt">${L("ឆ្មា", "Cat")}</div>
       <button class="hero-stage" id="kittenBtn" type="button">
         <span class="hero-art">${pic("kitten")}</span>
       </button>
@@ -191,14 +221,14 @@ function renderKitten() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("cat", "word-cat");
-    setTimeout(renderWave, 1400);
+    setTimeout(() => playSceneVideo("video/hero-wave.mp4", L("គ្រវីដៃ", "Wave"), "hero-wave", renderWave), 1400);
   });
 }
 
 function renderWave() {
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("ចុចវីរបុរសដើម្បីគ្រវីដៃ!", "Tap the hero to wave!")}</div>
+      <div class="prompt">${L("គ្រវីដៃ", "Wave")}</div>
       <button class="hero-stage" id="waveBtn" type="button">
         <span class="hero-art">${pic("hero-bunny")}</span>
       </button>
@@ -214,26 +244,21 @@ function renderWave() {
 }
 
 function renderParty() {
-  stage.innerHTML = `
-    <div class="party">
-      ${pic("hero-bunny")}
-      <div class="prompt">${L("អ្នកជាវីរបុរសល្អ!", "You are a kind hero!")}</div>
-      <button class="next-btn" id="againBtn" type="button">${L("លេងទៀត!", "Play again!")}</button>
-    </div>
-  `;
+  stopSceneVideo();
+  stage.innerHTML = "";
   playHappy();
-  speak("hero-hooray");
   if (!partySticker) {
     partySticker = true;
-    ToddlerStickers.award("hero", { pack: "voice" });
+    ToddlerStickers.award("hero", { pack: "voice", done: () => ToddlerIntro.bye(speak) });
+  } else {
+    ToddlerIntro.bye(speak);
   }
-  onTap(document.getElementById("againBtn"), () => startHero());
 }
 
 function paintChrome() {
-  document.getElementById("startTitle").textContent = L("វីរបុរសតូច", "Little Superhero");
-  document.getElementById("startLabel").textContent = L("ចុចដើម្បីធ្វើជាវីរបុរស", "Tap to be a superhero");
-  document.getElementById("gameTitle").textContent = L("វីរបុរសតូច", "Little Superhero");
+  document.getElementById("startTitle").textContent = L("វីរបុរស", "Hero");
+  document.getElementById("startLabel").textContent = L("លេង", "Play");
+  document.getElementById("gameTitle").textContent = L("វីរបុរស", "Hero");
   homeBtn.textContent = L("វីរបុរស", "Hero");
   document.querySelector(".games-link").textContent = "Games";
   settingsBtn.textContent = ToddlerLang.settingsLabel();
