@@ -188,11 +188,19 @@ function playClip(id) {
 
 function playSeq(ids) {
   if (!soundOn) return;
-  hush();
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(ids) : (ids || []).filter(Boolean)[0];
   if (!clip) return;
+  if (window.ToddlerSay) {
+    ToddlerSay.speakClip(clip);
+    return;
+  }
   currentAudio = new Audio(ToddlerLang.audioUrl(clip));
   currentAudio.play().catch(() => {});
+}
+
+function waitThen(fn, ms) {
+  if (window.ToddlerSay && ToddlerSay.later) return ToddlerSay.later(fn, ms || 0);
+  return setTimeout(fn, ms || 0);
 }
 
 const FOOD_COLORS = {
@@ -244,7 +252,6 @@ function cheer(text) {
 function setScreen(next) {
   screen = next;
   homeBtn.classList.toggle("hidden", next === "home");
-  hush();
   if (countTimer) {
     clearTimeout(countTimer);
     countTimer = 0;
@@ -561,7 +568,8 @@ function renderWordsGame() {
         flyBit(btn, document.getElementById("hearWord"), item.draw(), () => {});
         wordWins += 1;
         earnStar();
-        setTimeout(() => {
+        waitThen(() => {
+          if (screen !== "words") return;
           if (wordWins >= 4) renderRoundDone();
           else renderWordsGame();
         }, 1100);
@@ -569,7 +577,7 @@ function renderWordsGame() {
         playBoing();
         playClip(item.id);
         wiggle(btn);
-        setTimeout(() => playClip(wordTarget.id), 700);
+        waitThen(() => playClip(wordTarget.id), 700);
       }
     });
     row.appendChild(btn);
@@ -629,7 +637,7 @@ function moveAnimalHome(friend, btn, event) {
     playClip("good");
     cheer(L("ល្អ", "Yes"));
     earnStar();
-    farmTimer = setTimeout(playFarmVideo, 900);
+    farmTimer = waitThen(playFarmVideo, 900);
   }
 }
 
@@ -640,6 +648,7 @@ function stopFarmVideo() {
 }
 
 function playFarmVideo() {
+  if (screen !== "animals") return;
   stopFarmVideo();
   farmVideo = ToddlerVideo.play({
     host: stage,
@@ -755,7 +764,8 @@ function addAppleToBasket(btn, event) {
     cheer(NUMBERS[countTarget - 1].digit);
     countWins += 1;
     earnStar();
-    countTimer = setTimeout(() => {
+    countTimer = waitThen(() => {
+      if (screen !== "count") return;
       if (countWins >= 3) renderRoundDone("count");
       else renderCountGame();
     }, 1500);
@@ -800,12 +810,12 @@ function renderColors() {
         colorWins += 1;
         earnStar();
         if (colorWins >= 4) {
-          setTimeout(() => renderRoundDone(), 900);
+          waitThen(() => renderRoundDone(), 900);
           return;
         }
         pickColor();
         paintColorTarget();
-        setTimeout(() => playClip(targetColor.id), 900);
+        waitThen(() => playClip(targetColor.id), 900);
       } else {
         playBoing();
         playClip(color.id);

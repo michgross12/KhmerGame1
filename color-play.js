@@ -54,10 +54,12 @@
           if (opts.playHappy) opts.playHappy();
           if (window.ToddlerFun) ToddlerFun.star();
           if (wins >= rounds) {
-            setTimeout(() => opts.done && opts.done(), 700);
+            if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(() => opts.done && opts.done(), 700);
+            else setTimeout(() => opts.done && opts.done(), 700);
             return;
           }
-          setTimeout(paint, 700);
+          if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(paint, 700);
+          else setTimeout(paint, 700);
         });
         row.appendChild(btn);
       });

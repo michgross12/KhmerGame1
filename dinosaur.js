@@ -122,11 +122,19 @@ function speak(clip) {
 
 function speakSeq(clips) {
   if (!soundOn) return;
-  hush();
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(clips) : (clips || []).filter(Boolean)[0];
   if (!clip) return;
+  if (window.ToddlerSay) {
+    ToddlerSay.speakClip(clip);
+    return;
+  }
   currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
   currentAudio.play().catch(() => {});
+}
+
+function waitThen(fn, ms) {
+  if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(fn, ms || 0);
+  else setTimeout(fn, ms || 0);
 }
 
 function startMusic() {
@@ -206,7 +214,6 @@ function playSceneVideo(src, caption, clip, next) {
 
 function setScreen(next) {
   homeBtn.classList.toggle("hidden", next === "video");
-  hush();
   stopSceneVideo();
   busy = false;
   if (next === "video") stage.innerHTML = "";
@@ -296,13 +303,13 @@ function useGear(item, btn, event) {
     gearIndex += 1;
     if (gearIndex >= gearOrder.length) {
       cheer(L("ល្អ", "Yes"));
-      setTimeout(() => {
+      waitThen(() => {
         setScreen("video");
         playSceneVideo("video/dino-drive.mp4", L("ឡាន", "Jeep"), "dino-drive", () => setScreen("drive"));
       }, 800);
       return;
     }
-    renderGear();
+    waitThen(renderGear, 0);
   });
 }
 
@@ -355,7 +362,7 @@ function tapDrive(event) {
   }
   if (driveProgress >= driveGoal) {
     busy = true;
-    setTimeout(() => {
+    waitThen(() => {
       setScreen("video");
       playSceneVideo("video/dino-dig.mp4", L("ពង", "Egg"), "dino-dig", () => setScreen("dig"));
     }, 400);
@@ -422,10 +429,10 @@ function tapBrush(event) {
   flyTo(document.getElementById("brushBtn"), document.getElementById("heroStage"), { x: 40 + brushCount * 12, y: 62 }, drawBrush(), () => {
     brushCount += 1;
     if (brushCount >= 3) {
-      setScreen("hatch");
+      waitThen(() => setScreen("hatch"), 0);
       return;
     }
-    renderDig();
+    waitThen(renderDig, 0);
   });
 }
 
@@ -462,7 +469,7 @@ function tapEgg(dino, btn, event) {
   playRoar();
   speakSeq(["dino-hatch", ToddlerColor.idForHex(dino.color), ToddlerCount.word(hatched.length + 1)].filter(Boolean));
   btn.classList.add("bounce");
-  setTimeout(() => {
+  waitThen(() => {
     hatched.push(dino.id);
     if (!nestBook.includes(dino.id)) {
       nestBook.push(dino.id);
@@ -524,7 +531,7 @@ function tapFood(item, btn, event) {
     if (art) art.innerHTML = pic("dino-" + dino.id + "-eat");
     fed.push(dino.id);
     feedIndex += 1;
-    setTimeout(() => {
+    waitThen(() => {
       if (feedIndex >= feedOrder.length) {
         setScreen("video");
         playSceneVideo("video/dino-feed.mp4", L("ឆ្ងាញ់", "Yummy"), "dino-yum", () => setScreen("play"));
@@ -568,7 +575,7 @@ function tapDino(dino, btn, event) {
   btn.classList.add("stomped");
   if (stomped.length >= nest.length) {
     busy = true;
-    setTimeout(() => setScreen("hug"), 400);
+    waitThen(() => setScreen("hug"), 400);
   }
 }
 
@@ -605,7 +612,7 @@ function tapHug(dino, btn, event) {
   btn.classList.add("stomped");
   if (hugged.length >= nest.length) {
     busy = true;
-    setTimeout(() => {
+    waitThen(() => {
       setScreen("video");
       playSceneVideo("video/dino-party.mp4", L("ពិធី", "Party"), "dino-party", () => setScreen("party"));
     }, 400);

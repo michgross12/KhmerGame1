@@ -208,6 +208,8 @@
 
   let current = null;
   let lastStart = 0;
+  let pendingClip = "";
+  let playing = false;
 
   function pageName() {
     return (location.pathname.split("/").pop() || "play.html").toLowerCase();
@@ -226,17 +228,39 @@
   }
 
   function stop() {
+    pendingClip = "";
+    playing = false;
     if (!current) return;
     current.pause();
     current = null;
   }
 
+  function playNow(clip) {
+    playing = true;
+    lastStart = Date.now();
+    const audio = new Audio(url(clip));
+    current = audio;
+    const finish = () => {
+      if (current !== audio) return;
+      current = null;
+      playing = false;
+      const next = pendingClip;
+      pendingClip = "";
+      if (next) playNow(next);
+    };
+    audio.onended = finish;
+    audio.play().catch(finish);
+  }
+
   function speakClip(clip) {
     if (!clip || !soundOn()) return Promise.resolve();
-    stop();
-    lastStart = Date.now();
-    current = new Audio(url(clip));
-    return current.play().catch(() => {});
+    if (playing && current && !current.ended) {
+      pendingClip = clip;
+      return Promise.resolve();
+    }
+    pendingClip = "";
+    playNow(clip);
+    return Promise.resolve();
   }
 
   function clipsFor(text, el) {
@@ -274,12 +298,32 @@
   }
 
   function speakSeq(clips) {
-    const clip = oneClip(clips);
-    if (!clip || !soundOn()) return Promise.resolve();
-    stop();
-    lastStart = Date.now();
-    current = new Audio(url(clip));
-    return current.play().catch(() => {});
+    return speakClip(oneClip(clips));
+  }
+
+  function busy() {
+    return playing && current && !current.ended;
+  }
+
+  function after(fn) {
+    if (!busy()) {
+      fn();
+      return;
+    }
+    const audio = current;
+    const go = () => {
+      if (busy() && current !== audio) {
+        after(fn);
+        return;
+      }
+      fn();
+    };
+    audio.addEventListener("ended", go, { once: true });
+    audio.addEventListener("error", go, { once: true });
+  }
+
+  function later(fn, ms) {
+    return setTimeout(() => after(fn), ms || 0);
   }
 
   function lead(clips) {
@@ -330,10 +374,11 @@
       const title = card.querySelector(".pick-title");
       speakText(title ? title.textContent : card.textContent, title || card);
       const href = card.getAttribute("href");
-      setTimeout(() => { location.href = href; }, 800);
+      later(() => { location.href = href; }, 800);
       return;
     }
-    const host = event.target.closest(".prompt, .video-caption, .khmer, .card-label, .lobby-label, .tool-name, .need, .chart-label, .cheer, .sticker-award-text, .vocab-chip, h1, .start-title, .start-label, .start-khmer, .intro-km, .intro-next, .pick-title, .drive-meter, .star-bag, #startBtn");
+    if (event.target.closest("button") && !event.target.closest(".prompt, .hear-btn, .intro-next, #startBtn, .sticker-book-btn")) return;
+    const host = event.target.closest(".prompt, .video-caption, .khmer, .card-label, .lobby-label, .tool-name, .need, .chart-label, .cheer, .sticker-award-text, .vocab-chip, h1, .start-title, .start-label, .start-khmer, .intro-km, .intro-next, .pick-title, .drive-meter, .star-bag, .prize-name, #startBtn");
     if (!host) return;
     const text = host.id === "startBtn" ? visibleText(host.querySelector(".start-label") || host) : visibleText(host);
     if (clipsFor(text, host).length) speakText(text, host);
@@ -356,5 +401,5 @@
   if (document.body) startWatch();
   else document.addEventListener("DOMContentLoaded", startWatch);
 
-  window.ToddlerSay = { clipsFor, speakText, speakClip, speakSeq, oneClip, lead, stop };
+  window.ToddlerSay = { clipsFor, speakText, speakClip, speakSeq, oneClip, lead, stop, after, later, busy };
 })();

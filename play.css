@@ -47,45 +47,10 @@ h1 {
   font-size: clamp(26px, 3.6vw, 40px);
 }
 
-.word-day {
-  border: 0;
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 8px 0 rgba(43, 58, 74, 0.12);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 14px;
-  font: inherit;
-  min-height: 52px;
-}
-
-.word-day img {
-  width: 42px;
-  height: 42px;
-  object-fit: cover;
-  border-radius: 16px;
-}
-
-.word-day strong {
-  display: block;
-  font-size: 24px;
-  text-align: left;
-}
-
-.word-day small {
-  display: block;
-  color: #4d6274;
-  font-size: 16px;
-  text-align: left;
-}
-
 .picker .sticker-shelf {
-  min-height: 64px;
-  padding: 6px 10px;
+  min-height: 118px;
+  padding: 8px 12px;
 }
-
-.picker .word-book { min-height: 58px; }
 
 .picker-grid {
   flex: 1;

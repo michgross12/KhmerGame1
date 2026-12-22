@@ -171,11 +171,19 @@ function speak(clip) {
 
 function speakSeq(clips) {
   if (!soundOn) return;
-  hush();
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(clips) : (clips || []).filter(Boolean)[0];
   if (!clip) return;
+  if (window.ToddlerSay) {
+    ToddlerSay.speakClip(clip);
+    return;
+  }
   currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
   currentAudio.play().catch(() => {});
+}
+
+function waitThen(fn, ms) {
+  if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(fn, ms || 0);
+  else setTimeout(fn, ms || 0);
 }
 
 function saysClip(friend, ailment) {
@@ -271,7 +279,6 @@ function playSceneVideo(src, caption, clip, next) {
 function setScreen(next) {
   screen = next;
   homeBtn.classList.toggle("hidden", next === "drive" || next === "video");
-  hush();
   stopSceneVideo();
   if (partyTimer) {
     clearTimeout(partyTimer);
@@ -406,7 +413,7 @@ function tapGo(event) {
   if (driveProgress >= driveGoal) {
     playHappy();
     speak("at-hospital");
-    setTimeout(() => {
+    waitThen(() => {
       setScreen("video");
       playSceneVideo("video/arrive-hospital.mp4", L("មន្ទីរពេទ្យ", "Hospital"), "arrived", () => {
         arrived = true;
@@ -496,7 +503,7 @@ function tapDoors(event) {
   lobbyStep = 1;
   playHappy();
   speak("doors-slide");
-  renderLobby();
+  waitThen(renderLobby, 0);
 }
 
 function tapBell(event) {
@@ -515,7 +522,7 @@ function tapBell(event) {
   setTimeout(() => beep(1174, 0.16, "sine", 0.1), 120);
   lobbyStep = 2;
   speak("ding-doctor");
-  setTimeout(() => {
+  waitThen(() => {
     setScreen("video");
     playSceneVideo("video/meet-doctor.mp4", L("គ្រូពេទ្យ", "Doctor"), "here-doctor", () => {
       checkupStep = 0;
@@ -552,17 +559,19 @@ function renderCheckup() {
       checkupStep = 2;
       stickers.push("#ff8ab5");
       saveStickers();
-      setTimeout(renderCheckup, 900);
+      waitThen(renderCheckup, 900);
     });
   }
   if (checkupStep === 2) {
     onTap(document.getElementById("docSticker"), () => {
       speak("help-friends");
-      setScreen("video");
-      playSceneVideo("video/wash-hands.mp4", L("ដៃ", "Hands"), "wash-hands", () => {
-        washStep = 0;
-        setScreen("wash");
-      });
+      waitThen(() => {
+        setScreen("video");
+        playSceneVideo("video/wash-hands.mp4", L("ដៃ", "Hands"), "wash-hands", () => {
+          washStep = 0;
+          setScreen("wash");
+        });
+      }, 0);
     });
   }
   speak(lineClips[checkupStep]);
@@ -575,7 +584,7 @@ function tapDoctor(event) {
     playHappy();
     speak("glad-you-came");
     checkupStep = 1;
-    setTimeout(renderCheckup, 700);
+    waitThen(renderCheckup, 700);
     return;
   }
   speak(checkupStep === 1 ? "tap-listen-now" : "brave-helper");
@@ -638,15 +647,17 @@ function tapWash(step, event) {
   sink.classList.add("wash-pop", "step-" + step);
   washStep += 1;
   if (washStep < 3) {
-    setTimeout(renderWash, 420);
+    waitThen(renderWash, 420);
     return;
   }
   speak("hands-clean");
-  setScreen("video");
-  playSceneVideo("video/doctor-coat.mp4", L("អាវ", "Coat"), "coat-on", () => {
-    coatStep = 0;
-    setScreen("coat");
-  });
+  waitThen(() => {
+    setScreen("video");
+    playSceneVideo("video/doctor-coat.mp4", L("អាវ", "Coat"), "coat-on", () => {
+      coatStep = 0;
+      setScreen("coat");
+    });
+  }, 0);
 }
 
 function renderCoat() {
@@ -689,22 +700,24 @@ function tapCoat(step, event) {
     coatStep += 1;
     busy = false;
     if (coatStep < 2) {
-      renderCoat();
+      waitThen(renderCoat, 0);
       return;
     }
     const doctor = document.getElementById("coatDoctor");
     if (doctor) doctor.innerHTML = `${drawDoctor()}<span class="lobby-label">${L("គ្រូពេទ្យ", "Doctor")}</span>`;
-    setTimeout(finishCoat, 700);
+    waitThen(finishCoat, 700);
   });
 }
 
 function finishCoat() {
   speak("ready-doctor");
-  setScreen("video");
-  playSceneVideo("video/exam-room.mp4", L("បន្ទប់", "Room"), "exam-hello", () => {
-    fillWaitingRoom();
-    setScreen("waiting");
-  });
+  waitThen(() => {
+    setScreen("video");
+    playSceneVideo("video/exam-room.mp4", L("បន្ទប់", "Room"), "exam-hello", () => {
+      fillWaitingRoom();
+      setScreen("waiting");
+    });
+  }, 0);
 }
 
 function fillWaitingRoom() {
@@ -779,7 +792,7 @@ function choosePatient(patient, btn, event) {
   current.care = [];
   stepIndex = 0;
   speak(saysClip(patient.friend, patient.ailment));
-  setScreen("exam");
+  waitThen(() => setScreen("exam"), 0);
 }
 
 function neededTool() {
@@ -889,14 +902,16 @@ function useTool(tool, btn, event) {
     };
     if (tool.id === "bandage" && !bandageVideoShown) {
       bandageVideoShown = true;
-      setScreen("video");
-      playSceneVideo("video/bandage-arm.mp4", L("បង់រុំ", "Bandage"), "bandage-video", () => {
-        setScreen("exam");
-        continueCare();
-      });
+      waitThen(() => {
+        setScreen("video");
+        playSceneVideo("video/bandage-arm.mp4", L("បង់រុំ", "Bandage"), "bandage-video", () => {
+          setScreen("exam");
+          continueCare();
+        });
+      }, 0);
       return;
     }
-    continueCare();
+    waitThen(continueCare, 0);
   });
 }
 
@@ -1065,13 +1080,15 @@ function chooseSticker(color) {
   saveStickers();
   playHappy();
   speakSeq(["great-doctor", ToddlerColor.idForHex(color), ToddlerCount.word(helpedToday)].filter(Boolean));
-  if (waiting.every((patient) => patient.helped)) {
-    setScreen("video");
-    playSceneVideo("video/all-better.mp4", L("ល្អ", "Better"), "everyone-better", () => setScreen("party"));
-  } else {
-    setScreen("video");
-    playSceneVideo("video/patient-better.mp4", L("ល្អ", "Better"), betterClip(current.friend), () => setScreen("waiting"));
-  }
+  waitThen(() => {
+    if (waiting.every((patient) => patient.helped)) {
+      setScreen("video");
+      playSceneVideo("video/all-better.mp4", L("ល្អ", "Better"), "everyone-better", () => setScreen("party"));
+    } else {
+      setScreen("video");
+      playSceneVideo("video/patient-better.mp4", L("ល្អ", "Better"), betterClip(current.friend), () => setScreen("waiting"));
+    }
+  }, 0);
 }
 
 function renderParty() {

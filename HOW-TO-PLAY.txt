@@ -4,7 +4,7 @@ Toddler games
 Eight touch-screen games for a 3-year-old. There is no losing, no timer, and no reading needed.
 The games open in Khmer. Every subgame starts with Hello. He taps the picture to hear it again, then taps Play.
 When a subgame finishes, a sticker pops up. Tap it to keep it. Then Goodbye plays and the games page comes back.
-Child-facing text is a short word, such as Go, Bag, or Doctor. Each moment plays one spoken clip, with no pause between words. Tap a word to hear that word.
+Child-facing text is a short word, such as Go, Bag, or Doctor. Each moment plays one spoken clip, with no pause between words. The next clip waits until the current clip finishes. Tap a word to hear that word.
 The Khmer voice is the friendly female voice, spoken a little slower and a little warmer so the words are easier for him to hear.
 Each play shuffles the order, the friends, or the jobs, so a second round is not the same as the first.
 He plays by tapping. A mouse is needed only to open Settings, which takes a right-click.
@@ -13,10 +13,11 @@ Happy taps drop a star into a jar. Five stars make a short party, then the jar s
 Stickers
 --------
 Finishing a game gives a sticker. A big sticker pops up. Tap it to keep it.
-The sticker book is on the home page, above the games. The newest sticker bounces.
-Five dots show how close the next surprise is. Every 5 stickers, something new appears on the home page:
-5 Glow, 10 Bunny, 15 Balloons, 20 Rainbow, 25 Crown, 30 Friends.
-After that, every 5 stickers brings another Shiny surprise. Later stickers from the same game can be shiny.
+The home page shows stickers and the next prize. Five big spots fill as stickers come in.
+Every 5 stickers, a prize pops up with its picture and name. Tap the prize to hear it.
+The prizes are 5 Glow, 10 Bunny, 15 Balloons, 20 Rainbow, 25 Crown, and 30 Friends.
+After that, every 5 stickers brings another Shiny prize. Won prizes stay on the home page.
+Later stickers from the same game can be shiny.
 Tap the sticker book to see every sticker.
 To start the sticker book again, right-click Settings, enter PIN 2182, and tap Clear stickers.
 
@@ -25,7 +26,7 @@ Settings stays in English. Right-click Settings to open it. A normal tap does no
 After the same PIN, Clear stickers empties the sticker book and the saved collections. It asks once more before it clears them.
 A wrong PIN does not change the language or clear the stickers.
 
-The home page shows a word of the day. Tap it to hear the Khmer. Words he has heard appear in the word book under it. Tap a word in the book to hear it again.
+The home page shows stickers and prizes.
 In Little Khmer, the Learn card teaches hello words, family, body, home, school, hero, sky, colors, and number words. Each tap shows the Khmer word and speaks it.
 Colors and counting happen inside the stories. When he taps a red light, a yellow star, or a colored egg, the game says the color. When he hangs ornaments, packs the bag, or helps friends, the game counts one to five.
 

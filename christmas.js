@@ -136,11 +136,19 @@ function speak(clip) {
 
 function speakSeq(clips) {
   if (!soundOn) return;
-  hush();
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(clips) : (clips || []).filter(Boolean)[0];
   if (!clip) return;
+  if (window.ToddlerSay) {
+    ToddlerSay.speakClip(clip);
+    return;
+  }
   currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
   currentAudio.play().catch(() => {});
+}
+
+function waitThen(fn, ms) {
+  if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(fn, ms || 0);
+  else setTimeout(fn, ms || 0);
 }
 
 function onTap(el, handler) {
@@ -210,7 +218,6 @@ function playSceneVideo(src, caption, clip, next) {
 function setScreen(next) {
   screen = next;
   homeBtn.classList.toggle("hidden", next === "video");
-  hush();
   stopSceneVideo();
   busy = false;
   if (next === "video") stage.innerHTML = "";
@@ -303,10 +310,10 @@ function useOrnament(item, btn, event) {
     ornamentIndex += 1;
     if (ornamentIndex >= ornaments.length) {
       cheer(L("ល្អ", "Yes"));
-      setTimeout(() => setScreen("star"), 700);
+      waitThen(() => setScreen("star"), 700);
       return;
     }
-    renderTree();
+    waitThen(renderTree, 0);
   });
 }
 
@@ -337,7 +344,7 @@ function renderStarTop() {
     flyTo(document.getElementById("starBtn"), document.getElementById("treeStage"), { x: 50, y: 16 }, drawStar(), () => {
       const art = document.querySelector("#treeStage .tree-art");
       if (art) art.innerHTML = pic("tree-star");
-      setTimeout(() => {
+      waitThen(() => {
         setScreen("video");
         playSceneVideo("video/tree-lights.mp4", L("ដើមឈើ", "Tree"), "xmas-tree-done", () => setScreen("wrap"));
       }, 800);
@@ -393,16 +400,18 @@ function useWrap(item, btn, event) {
     if (giftArt) giftArt.innerHTML = drawGift();
     wrapStep += 1;
     if (wrapStep < WRAP_STEPS.length) {
-      renderWrap();
-      const gift = document.getElementById("giftStage");
-      if (gift) gift.classList.add("bounce");
+      waitThen(() => {
+        renderWrap();
+        const gift = document.getElementById("giftStage");
+        if (gift) gift.classList.add("bounce");
+      }, 0);
       return;
     }
     wrapIndex += 1;
     wrapStep = 0;
     wrapped = [];
     if (wrapIndex >= 3) {
-      setTimeout(() => {
+      waitThen(() => {
         setScreen("video");
         playSceneVideo("video/wrap-presents.mp4", L("អំណោយ", "Present"), "xmas-wrap-done", () => {
           setScreen("video");
@@ -411,7 +420,7 @@ function useWrap(item, btn, event) {
       }, 800);
       return;
     }
-    setTimeout(renderWrap, 700);
+    waitThen(renderWrap, 700);
   });
 }
 
@@ -468,14 +477,16 @@ function tapHouse(item, index, btn, event) {
     btn.classList.add("lit");
     houseIndex += 1;
     if (houseIndex >= houses.length) {
-      setScreen("video");
-      playSceneVideo("video/deliver-gifts.mp4", L("ផ្ទះ", "Home"), "xmas-delivered", () => {
+      waitThen(() => {
         setScreen("video");
-        playSceneVideo("video/christmas-party.mp4", L("ណូអែល", "Christmas"), "xmas-party", () => setScreen("party"));
-      });
+        playSceneVideo("video/deliver-gifts.mp4", L("ផ្ទះ", "Home"), "xmas-delivered", () => {
+          setScreen("video");
+          playSceneVideo("video/christmas-party.mp4", L("ណូអែល", "Christmas"), "xmas-party", () => setScreen("party"));
+        });
+      }, 0);
       return;
     }
-    renderSleigh();
+    waitThen(renderSleigh, 0);
   });
 }
 

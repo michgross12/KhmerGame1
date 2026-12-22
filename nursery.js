@@ -70,11 +70,19 @@ function speak(clip) {
 
 function speakSeq(clips) {
   if (!soundOn) return;
-  hush();
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(clips) : (clips || []).filter(Boolean)[0];
   if (!clip) return;
+  if (window.ToddlerSay) {
+    ToddlerSay.speakClip(clip);
+    return;
+  }
   currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
   currentAudio.play().catch(() => {});
+}
+
+function waitThen(fn, ms) {
+  if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(fn, ms || 0);
+  else setTimeout(fn, ms || 0);
 }
 
 function onTap(el, handler) {
@@ -154,7 +162,7 @@ function renderHello() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("teacher", "word-teacher");
-    setTimeout(renderPack, 1400);
+    waitThen(renderPack, 1400);
   });
 }
 
@@ -187,8 +195,8 @@ function renderPack() {
       playHappy();
       ToddlerVocab.show(item.word);
       speakSeq(["word-" + item.word, ToddlerCount.word(packed.length), item.id === "food" ? "red" : ""].filter(Boolean));
-      if (packed.length >= PACK.length) setTimeout(() => playSceneVideo("video/nursery-arrive.mp4", L("សាលា", "School"), "nursery-go", renderGo), 1200);
-      else setTimeout(renderPack, 900);
+      if (packed.length >= PACK.length) waitThen(() => playSceneVideo("video/nursery-arrive.mp4", L("សាលា", "School"), "nursery-go", renderGo), 1200);
+      else waitThen(renderPack, 900);
     });
   });
 }
@@ -207,7 +215,7 @@ function renderGo() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("school", "word-school");
-    setTimeout(renderCoat, 1400);
+    waitThen(renderCoat, 1400);
   });
 }
 
@@ -225,7 +233,7 @@ function renderCoat() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("coat", "word-coat");
-    setTimeout(() => playSceneVideo("video/nursery-play.mp4", L("លេង", "Play"), "nursery-ball", renderPlay), 1400);
+    waitThen(() => playSceneVideo("video/nursery-play.mp4", L("លេង", "Play"), "nursery-ball", renderPlay), 1400);
   });
 }
 
@@ -258,8 +266,8 @@ function renderPlay() {
       playHappy();
       ToddlerVocab.show(item.word);
       speakSeq(["word-" + item.word, ToddlerCount.word(played.length)].filter(Boolean));
-      if (played.length >= PLAY.length) setTimeout(() => playSceneVideo("video/nursery-snack.mp4", L("ផ្លែប៉ោម", "Apple"), "nursery-snack", renderSnack), 1200);
-      else setTimeout(renderPlay, 900);
+      if (played.length >= PLAY.length) waitThen(() => playSceneVideo("video/nursery-snack.mp4", L("ផ្លែប៉ោម", "Apple"), "nursery-snack", renderSnack), 1200);
+      else waitThen(renderPlay, 900);
     });
   });
 }
@@ -278,7 +286,7 @@ function renderSnack() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("eat", "word-eat");
-    setTimeout(() => playSceneVideo("video/nursery-bye.mp4", L("លាហើយ", "Bye"), "nursery-bye", renderBye), 1400);
+    waitThen(() => playSceneVideo("video/nursery-bye.mp4", L("លាហើយ", "Bye"), "nursery-bye", renderBye), 1400);
   });
 }
 
@@ -296,7 +304,7 @@ function renderBye() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("bye", "intro-bye");
-    setTimeout(renderParty, 1400);
+    waitThen(renderParty, 1400);
   });
 }
 

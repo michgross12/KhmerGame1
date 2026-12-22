@@ -112,11 +112,19 @@ function speak(clip) {
 
 function speakSeq(clips) {
   if (!soundOn) return;
-  hush();
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(clips) : (clips || []).filter(Boolean)[0];
   if (!clip) return;
+  if (window.ToddlerSay) {
+    ToddlerSay.speakClip(clip);
+    return;
+  }
   currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
   currentAudio.play().catch(() => {});
+}
+
+function waitThen(fn, ms) {
+  if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(fn, ms || 0);
+  else setTimeout(fn, ms || 0);
 }
 
 function startMusic() {
@@ -196,7 +204,6 @@ function playSceneVideo(src, caption, clip, next) {
 
 function setScreen(next) {
   homeBtn.classList.toggle("hidden", next === "video");
-  hush();
   stopSceneVideo();
   busy = false;
   if (next === "video") stage.innerHTML = "";
@@ -288,10 +295,10 @@ function useGear(item, btn, event) {
     gearIndex += 1;
     if (gearIndex >= gearOrder.length) {
       cheer(L("ល្អ", "Yes"));
-      setTimeout(() => setScreen("fuel"), 800);
+      waitThen(() => setScreen("fuel"), 800);
       return;
     }
-    renderGear();
+    waitThen(renderGear, 0);
   });
 }
 
@@ -338,10 +345,10 @@ function addFuel(event) {
     fuel += 1;
     puffSmoke();
     if (fuel >= 3) {
-      setScreen("count");
+      waitThen(() => setScreen("count"), 0);
       return;
     }
-    renderFuel();
+    waitThen(renderFuel, 0);
   });
 }
 
@@ -377,7 +384,7 @@ function tapCount(event) {
   if (countLeft <= 0) {
     busy = true;
     speak("rocket-blast");
-    setTimeout(() => {
+    waitThen(() => {
       setScreen("video");
       playSceneVideo("video/rocket-launch.mp4", L("ហោះ", "Fly"), "rocket-blast", () => {
         setScreen("video");
@@ -386,7 +393,7 @@ function tapCount(event) {
     }, 400);
     return;
   }
-  renderCount();
+  waitThen(renderCount, 0);
 }
 
 function renderSpace() {
@@ -437,11 +444,13 @@ function tapStar(item, index, btn, event) {
     caught.push(item.id);
     starIndex += 1;
     if (starIndex >= stars.length) {
-      setScreen("video");
-      playSceneVideo("video/rocket-moon.mp4", L("ព្រះច័ន្ទ", "Moon"), "rocket-moon", () => setScreen("moon"));
+      waitThen(() => {
+        setScreen("video");
+        playSceneVideo("video/rocket-moon.mp4", L("ព្រះច័ន្ទ", "Moon"), "rocket-moon", () => setScreen("moon"));
+      }, 0);
       return;
     }
-    renderSpace();
+    waitThen(renderSpace, 0);
   });
 }
 
@@ -509,7 +518,7 @@ function tapRock(index, btn, event) {
     rocks += 1;
     moonRocks += 1;
     localStorage.setItem("rocketMoonRocks", String(moonRocks));
-    renderMoon();
+    waitThen(renderMoon, 0);
   });
 }
 
@@ -526,7 +535,7 @@ function plantFlag(event) {
   speak("rocket-flag-ok");
   flyTo(document.getElementById("flagBtn"), document.getElementById("heroStage"), { x: 72, y: 62 }, drawFlag(), () => {
     flagPlanted = true;
-    renderMoon();
+    waitThen(renderMoon, 0);
   });
 }
 
@@ -559,7 +568,7 @@ function hopBunny(event) {
   speak("rocket-hop");
   if (hops >= 3) {
     busy = true;
-    setTimeout(() => setScreen("wave"), 500);
+    waitThen(() => setScreen("wave"), 500);
   }
 }
 
@@ -588,7 +597,7 @@ function renderWave() {
     speak("rocket-wave");
     const bunny = document.getElementById("waveBunny");
     bunny.classList.add("bounce");
-    setTimeout(() => {
+    waitThen(() => {
       setScreen("video");
       playSceneVideo("video/rocket-home.mp4", L("ផ្ទះ", "Home"), "rocket-home", () => setScreen("party"));
     }, 700);

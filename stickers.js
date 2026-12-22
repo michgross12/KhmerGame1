@@ -1,4 +1,4 @@
-// A sticker for every finished game. The home page keeps the book, and every 5 stickers unlocks a new surprise.
+// A sticker for every finished game. Every 5 stickers awards a prize on the home page.
 (function () {
   const KEY = "toddlerStickers";
   const FRESH = "toddlerStickerFresh";
@@ -133,9 +133,36 @@
   }
 
   function playClip(pack, clip) {
+    if (window.ToddlerSay && ToddlerSay.speakClip) {
+      ToddlerSay.speakClip(clip);
+      return;
+    }
     const url = pack === "audio" ? ToddlerLang.audioUrl(clip) : ToddlerLang.voiceUrl(clip);
     const audio = new Audio(url);
     audio.play().catch(() => {});
+  }
+
+  function prizeClip(milestone) {
+    if (!milestone) return "";
+    if (milestone.en === "Shiny") return "say-shiny";
+    if (milestone.id === "sparkle") return "say-glow";
+    if (milestone.id === "parade") return "say-friends";
+    return "say-" + milestone.id;
+  }
+
+  function nextPrize(count) {
+    const named = MILESTONES.find((item) => item.at > count);
+    if (named) return named;
+    const at = Math.ceil((count + 1) / 5) * 5;
+    return { at, id: "sparkle", km: "ភ្លឺ", en: "Shiny" };
+  }
+
+  function earnedPrizes(count) {
+    const list = MILESTONES.filter((item) => count >= item.at);
+    for (let at = 35; at <= count; at += 5) {
+      list.push({ at, id: "sparkle", km: "ភ្លឺ", en: "Shiny" });
+    }
+    return list;
   }
 
   function showAward(sticker, milestone, opts) {
@@ -171,13 +198,15 @@
     layer.className = "sticker-award milestone";
     const en = ToddlerLang.isEn();
     layer.innerHTML = `
-      <button class="sticker-award-card" type="button">
+      <button class="sticker-award-card prize-card" type="button">
+        <span class="prize-burst" aria-hidden="true"></span>
         <span class="sticker-award-pic surprise-${milestone.id}">${surpriseArt(milestone.id)}</span>
-        <span class="sticker-award-text">${en ? milestone.en : milestone.km}</span>
+        <span class="sticker-award-text prize-name">${en ? milestone.en : milestone.km}</span>
+        <span class="sticker-award-hint">${en ? "Prize" : "រង្វាន់"}</span>
       </button>
     `;
     document.body.appendChild(layer);
-    if (!opts || opts.sound !== false) playClip(opts && opts.pack, "sticker-five");
+    if (!opts || opts.sound !== false) playClip(opts && opts.pack, prizeClip(milestone));
     layer.querySelector(".sticker-award-card").addEventListener("pointerdown", (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       event.preventDefault();
@@ -201,7 +230,9 @@
     state.earned.push({ id: sticker.id, baseId: sticker.baseId, game, shiny: sticker.shiny });
     save(state);
     localStorage.setItem(FRESH, sticker.id);
-    showAward(sticker, milestoneFor(state.earned.length), opts || {});
+    const begin = () => showAward(sticker, milestoneFor(state.earned.length), opts || {});
+    if (window.ToddlerSay && ToddlerSay.after) ToddlerSay.after(begin);
+    else begin();
     return sticker;
   }
 
@@ -217,37 +248,50 @@
 
     const shelf = document.getElementById("stickerShelf");
     if (!shelf) return;
-    const toward = count > 0 && count % 5 === 0 ? 5 : count % 5;
-    const dots = [0, 1, 2, 3, 4].map((index) => `<span class="sticker-dot${index < toward ? " on" : ""}"></span>`).join("");
-    const shown = state.earned.slice(-12);
+    const en = ToddlerLang.isEn();
+    const toward = count % 5;
+    const groupStart = count - toward;
+    const slots = [0, 1, 2, 3, 4].map((index) => {
+      const item = state.earned[groupStart + index];
+      if (!item) return `<span class="prize-slot"></span>`;
+      return stickerHtml(item, item.id === fresh ? " fresh" : "");
+    }).join("");
+    const prize = nextPrize(count);
+    const won = earnedPrizes(count);
     shelf.innerHTML = `
       <button class="sticker-book-btn" id="stickerBookBtn" type="button">
-        <span class="sticker-book-title">${ToddlerLang.isEn() ? "Stickers" : "ស្ទីគ័រ"}</span>
+        <span class="sticker-book-title">${en ? "Stickers" : "ស្ទីគ័រ"}</span>
         <span class="sticker-count">${count}</span>
       </button>
-      <div class="sticker-row">${shown.map((item) => stickerHtml(item, item.id === fresh ? " fresh" : "")).join("") || `<span class="sticker-empty">${ToddlerLang.isEn() ? "Stickers" : "ស្ទីគ័រ"}</span>`}</div>
-      <div class="sticker-dots" aria-hidden="true">${dots}</div>
-      <div class="home-surprise" id="homeSurprise"></div>
+      <div class="prize-track">
+        <div class="prize-slots">${slots}</div>
+        <button class="prize-btn next-prize" type="button" data-clip="${prizeClip(prize)}">
+          <span class="prize-pic">${surpriseArt(prize.id)}</span>
+          <span class="prize-name">${en ? prize.en : prize.km}</span>
+          <span class="prize-label">${en ? "Prize" : "រង្វាន់"}</span>
+        </button>
+      </div>
+      <div class="home-surprise" id="homeSurprise">${won.map((item) => `
+        <button class="prize-btn won-prize" type="button" data-clip="${prizeClip(item)}">
+          <span class="prize-pic">${surpriseArt(item.id)}</span>
+          <span class="prize-name">${en ? item.en : item.km}</span>
+        </button>
+      `).join("")}</div>
     `;
-    paintSurprise(count);
     const bookBtn = document.getElementById("stickerBookBtn");
     bookBtn.addEventListener("pointerdown", (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       event.preventDefault();
       openBook();
     });
+    shelf.querySelectorAll(".prize-btn").forEach((btn) => {
+      btn.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        event.preventDefault();
+        playClip("voice", btn.dataset.clip);
+      });
+    });
     if (fresh) localStorage.removeItem(FRESH);
-  }
-
-  function paintSurprise(count) {
-    const host = document.getElementById("homeSurprise");
-    if (!host) return;
-    let html = "";
-    if (count >= 10) html += `<span class="home-bunny">${surpriseArt("bunny")}</span>`;
-    if (count >= 15) html += `<span class="home-balloons">${surpriseArt("balloons")}</span>`;
-    if (count >= 25) html += `<span class="home-crown">${surpriseArt("crown")}</span>`;
-    if (count >= 30) html += `<span class="home-parade">${surpriseArt("parade")}</span>`;
-    host.innerHTML = html;
   }
 
   function openBook() {

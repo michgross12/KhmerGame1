@@ -58,7 +58,10 @@
         if (opts.speak) opts.speak(NUMBERS[counted - 1].id);
         if (opts.playHappy && counted === target) opts.playHappy();
         if (window.ToddlerFun) ToddlerFun.star();
-        if (counted === target) setTimeout(() => opts.done && opts.done(), 900);
+        if (counted === target) {
+          if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(() => opts.done && opts.done(), 900);
+          else setTimeout(() => opts.done && opts.done(), 900);
+        }
       });
       grid.appendChild(btn);
     }

@@ -62,11 +62,19 @@ function speak(clip) {
 
 function speakSeq(clips) {
   if (!soundOn) return;
-  hush();
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(clips) : (clips || []).filter(Boolean)[0];
   if (!clip) return;
+  if (window.ToddlerSay) {
+    ToddlerSay.speakClip(clip);
+    return;
+  }
   currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
   currentAudio.play().catch(() => {});
+}
+
+function waitThen(fn, ms) {
+  if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(fn, ms || 0);
+  else setTimeout(fn, ms || 0);
 }
 
 function onTap(el, handler) {
@@ -173,8 +181,8 @@ function renderGear() {
       playHappy();
       ToddlerVocab.show(item.word);
       speakSeq(["word-" + item.word, item.id === "cape" ? "red" : "blue"].filter(Boolean));
-      if (worn.length >= GEAR.length) setTimeout(() => playSceneVideo("video/hero-fly.mp4", L("ហោះ", "Fly"), "hero-fly", renderFly), 1200);
-      else setTimeout(renderGear, 900);
+      if (worn.length >= GEAR.length) waitThen(() => playSceneVideo("video/hero-fly.mp4", L("ហោះ", "Fly"), "hero-fly", renderFly), 1200);
+      else waitThen(renderGear, 900);
     });
   });
 }
@@ -193,7 +201,7 @@ function renderFly() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("fly", "word-fly");
-    setTimeout(() => playSceneVideo("video/hero-puppy.mp4", L("ឆ្កែ", "Dog"), "hero-puppy", renderPuppy), 1400);
+    waitThen(() => playSceneVideo("video/hero-puppy.mp4", L("ឆ្កែ", "Dog"), "hero-puppy", renderPuppy), 1400);
   });
 }
 
@@ -212,7 +220,7 @@ function renderPuppy() {
     playHappy();
     ToddlerVocab.show("dog");
     speakSeq(["word-dog", "one"]);
-    setTimeout(() => playSceneVideo("video/hero-kitten.mp4", L("ឆ្មា", "Cat"), "hero-kitten", renderKitten), 1400);
+    waitThen(() => playSceneVideo("video/hero-kitten.mp4", L("ឆ្មា", "Cat"), "hero-kitten", renderKitten), 1400);
   });
 }
 
@@ -231,7 +239,7 @@ function renderKitten() {
     playHappy();
     ToddlerVocab.show("cat");
     speakSeq(["word-cat", "two"]);
-    setTimeout(() => playSceneVideo("video/hero-wave.mp4", L("គ្រវីដៃ", "Wave"), "hero-wave", renderWave), 1400);
+    waitThen(() => playSceneVideo("video/hero-wave.mp4", L("គ្រវីដៃ", "Wave"), "hero-wave", renderWave), 1400);
   });
 }
 
@@ -249,7 +257,7 @@ function renderWave() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("happy", "word-happy");
-    setTimeout(renderParty, 1400);
+    waitThen(renderParty, 1400);
   });
 }
 

@@ -29,10 +29,12 @@
     });
     layer.querySelector("#introNext").addEventListener("pointerdown", (event) => {
       event.preventDefault();
-      setTimeout(() => {
+      const go = () => {
         layer.remove();
         opts.done();
-      }, 550);
+      };
+      if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(go, 550);
+      else setTimeout(go, 550);
     });
   }
 
@@ -50,7 +52,8 @@
       event.preventDefault();
       leave();
     });
-    setTimeout(leave, 2400);
+    if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(leave, 2400);
+    else setTimeout(leave, 2400);
   }
 
   window.ToddlerIntro = { start, bye };

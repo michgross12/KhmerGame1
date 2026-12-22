@@ -119,11 +119,19 @@ function speak(clip) {
 
 function speakSeq(clips) {
   if (!soundOn) return;
-  hush();
   const clip = window.ToddlerSay ? ToddlerSay.oneClip(clips) : (clips || []).filter(Boolean)[0];
   if (!clip) return;
+  if (window.ToddlerSay) {
+    ToddlerSay.speakClip(clip);
+    return;
+  }
   currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
   currentAudio.play().catch(() => {});
+}
+
+function waitThen(fn, ms) {
+  if (window.ToddlerSay && ToddlerSay.later) ToddlerSay.later(fn, ms || 0);
+  else setTimeout(fn, ms || 0);
 }
 
 function startMusic() {
@@ -203,7 +211,6 @@ function playSceneVideo(src, caption, clip, next) {
 
 function setScreen(next) {
   homeBtn.classList.toggle("hidden", next === "video");
-  hush();
   stopSceneVideo();
   busy = false;
   if (next === "video") stage.innerHTML = "";
@@ -291,13 +298,13 @@ function useGear(item, btn, event) {
     gearIndex += 1;
     if (gearIndex >= gearOrder.length) {
       cheer(L("ល្អ", "Yes"));
-      setTimeout(() => {
+      waitThen(() => {
         setScreen("video");
         playSceneVideo("video/fire-drive.mp4", L("ឡានទឹក", "Fire"), "fire-ready", () => setScreen("drive"));
       }, 800);
       return;
     }
-    renderGear();
+    waitThen(renderGear, 0);
   });
 }
 
@@ -419,7 +426,7 @@ function tapDrive(event) {
   if (driveProgress >= driveGoal) {
     busy = true;
     playHappy();
-    setTimeout(() => {
+    waitThen(() => {
       setScreen("video");
       playSceneVideo("video/fire-hose.mp4", L("ទឹក", "Water"), "fire-hose", () => setScreen("hose"));
     }, 500);
@@ -493,11 +500,13 @@ function tapFlame(item, index, btn, event) {
     if (house) house.classList.add("saved-" + outFlames.length);
     if (flameIndex >= flames.length) {
       cheer(L("ល្អ", "Yes"));
-      setScreen("video");
-      playSceneVideo("video/fire-rescue.mp4", L(rescueFriend.nameKm, rescueFriend.nameEn), rescueFriend.helpClip, () => setScreen("rescue"));
+      waitThen(() => {
+        setScreen("video");
+        playSceneVideo("video/fire-rescue.mp4", L(rescueFriend.nameKm, rescueFriend.nameEn), rescueFriend.helpClip, () => setScreen("rescue"));
+      }, 0);
       return;
     }
-    renderHose();
+    waitThen(renderHose, 0);
   });
 }
 
@@ -540,7 +549,7 @@ function raiseLadder(event) {
   speak("fire-ladder");
   flyTo(document.getElementById("ladderBtn"), document.getElementById("houseStage"), { x: 50, y: 62 }, drawLadder(), () => {
     ladderUp = true;
-    renderRescue();
+    waitThen(renderRescue, 0);
   });
 }
 
@@ -561,7 +570,7 @@ function saveBunny(event) {
     localStorage.setItem("fireRescued", JSON.stringify(rescuedBook));
   }
   flyTo(document.getElementById("bunnyBtn"), document.getElementById("houseStage"), { x: 50, y: 82 }, rescueFriend.draw(), () => {
-    setScreen("blanket");
+    waitThen(() => setScreen("blanket"), 0);
   });
 }
 
@@ -595,7 +604,7 @@ function renderBlanket() {
     flyTo(document.getElementById("blanketBtn"), document.getElementById("houseStage"), { x: 50, y: 70 }, drawBlanket(), () => {
       const friend = document.getElementById("friendSafe");
       if (friend) friend.innerHTML = pic(rescueFriend.id + "-blanket");
-      setTimeout(() => {
+      waitThen(() => {
         setScreen("video");
         playSceneVideo("video/fire-safe.mp4", L("សុវត្ថិភាព", "Safe"), "fire-safe", () => {
           setScreen("video");

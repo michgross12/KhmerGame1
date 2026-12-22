@@ -193,12 +193,18 @@ body.hospital .tool-btn img.game-pic {
   border-radius: 50%;
 }
 
-.home-surprise img.game-pic {
+.home-surprise img.game-pic,
+.prize-pic img.game-pic {
   width: 64px;
   height: 64px;
   background: #fff6d8;
   border-radius: 50%;
   box-shadow: 0 0 0 3px #ffd54a;
+}
+
+.won-prize .prize-pic img.game-pic {
+  width: 48px;
+  height: 48px;
 }
 
 .sticker-award-pic img.game-pic {
