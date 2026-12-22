@@ -104,8 +104,8 @@ img.game-pic {
 }
 
 .apple-btn img.game-pic {
-  width: min(28vw, 180px);
-  height: min(28vw, 180px);
+  width: min(14vw, 80px);
+  height: min(14vw, 80px);
 }
 
 .barn img.game-pic,

@@ -215,6 +215,8 @@ function setScreen(next) {
   if (next === "star") renderStarTop();
   if (next === "wrap") renderWrap();
   if (next === "sleigh") renderSleigh();
+  if (next === "colors") renderColors();
+  if (next === "numbers") renderNumbers();
   if (next === "party") renderParty();
 }
 
@@ -467,11 +469,32 @@ function tapHouse(item, index, btn, event) {
       setScreen("video");
       playSceneVideo("video/deliver-gifts.mp4", L("ផ្ទះ", "Home"), "xmas-delivered", () => {
         setScreen("video");
-        playSceneVideo("video/christmas-party.mp4", L("ណូអែល", "Christmas"), "xmas-party", () => setScreen("party"));
+        playSceneVideo("video/christmas-party.mp4", L("ណូអែល", "Christmas"), "xmas-party", () => setScreen("colors"));
       });
       return;
     }
     renderSleigh();
+  });
+}
+
+function renderColors() {
+  homeBtn.classList.remove("hidden");
+  ToddlerColor.play({
+    host: stage,
+    speak,
+    playHappy,
+    done: () => setScreen("numbers"),
+  });
+}
+
+function renderNumbers() {
+  homeBtn.classList.remove("hidden");
+  ToddlerCount.play({
+    host: stage,
+    art: "star",
+    speak,
+    playHappy,
+    done: () => setScreen("party"),
   });
 }
 

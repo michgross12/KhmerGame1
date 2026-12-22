@@ -476,8 +476,14 @@ h1 {
 }
 
 .apple-btn {
-  min-height: 180px;
-  height: min(32vh, 240px);
+  min-height: 72px;
+  height: min(16vh, 120px);
+}
+
+.count-row {
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  overflow: auto;
+  align-content: start;
 }
 
 .apple-btn svg {

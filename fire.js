@@ -209,6 +209,8 @@ function setScreen(next) {
   if (next === "hose") renderHose();
   if (next === "rescue") renderRescue();
   if (next === "blanket") renderBlanket();
+  if (next === "colors") renderColors();
+  if (next === "numbers") renderNumbers();
   if (next === "party") renderParty();
 }
 
@@ -596,12 +598,33 @@ function renderBlanket() {
         setScreen("video");
         playSceneVideo("video/fire-safe.mp4", L("សុវត្ថិភាព", "Safe"), "fire-safe", () => {
           setScreen("video");
-          playSceneVideo("video/fire-party.mp4", L("ពិធី", "Party"), "fire-party", () => setScreen("party"));
+          playSceneVideo("video/fire-party.mp4", L("ពិធី", "Party"), "fire-party", () => setScreen("colors"));
         });
       }, 800);
     });
   });
   speak("fire-blanket");
+}
+
+function renderColors() {
+  homeBtn.classList.remove("hidden");
+  ToddlerColor.play({
+    host: stage,
+    speak,
+    playHappy,
+    done: () => setScreen("numbers"),
+  });
+}
+
+function renderNumbers() {
+  homeBtn.classList.remove("hidden");
+  ToddlerCount.play({
+    host: stage,
+    art: "star",
+    speak,
+    playHappy,
+    done: () => setScreen("party"),
+  });
 }
 
 function renderParty() {

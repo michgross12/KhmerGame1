@@ -214,6 +214,8 @@ function setScreen(next) {
   if (next === "feed") renderFeed();
   if (next === "play") renderPlay();
   if (next === "hug") renderHug();
+  if (next === "colors") renderColors();
+  if (next === "numbers") renderNumbers();
   if (next === "party") renderParty();
 }
 
@@ -604,9 +606,30 @@ function tapHug(dino, btn, event) {
     busy = true;
     setTimeout(() => {
       setScreen("video");
-      playSceneVideo("video/dino-party.mp4", L("ពិធី", "Party"), "dino-party", () => setScreen("party"));
+      playSceneVideo("video/dino-party.mp4", L("ពិធី", "Party"), "dino-party", () => setScreen("colors"));
     }, 400);
   }
+}
+
+function renderColors() {
+  homeBtn.classList.remove("hidden");
+  ToddlerColor.play({
+    host: stage,
+    speak,
+    playHappy,
+    done: () => setScreen("numbers"),
+  });
+}
+
+function renderNumbers() {
+  homeBtn.classList.remove("hidden");
+  ToddlerCount.play({
+    host: stage,
+    art: "egg",
+    speak,
+    playHappy,
+    done: () => setScreen("party"),
+  });
 }
 
 function renderParty() {

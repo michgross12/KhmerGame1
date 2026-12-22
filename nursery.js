@@ -287,7 +287,28 @@ function renderBye() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("bye", "intro-bye");
-    setTimeout(renderParty, 1400);
+    setTimeout(renderColors, 1400);
+  });
+}
+
+function renderColors() {
+  homeBtn.classList.remove("hidden");
+  ToddlerColor.play({
+    host: stage,
+    speak,
+    playHappy,
+    done: renderNumbers,
+  });
+}
+
+function renderNumbers() {
+  homeBtn.classList.remove("hidden");
+  ToddlerCount.play({
+    host: stage,
+    art: "apple",
+    speak,
+    playHappy,
+    done: renderParty,
   });
 }
 

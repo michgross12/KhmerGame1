@@ -35,13 +35,16 @@ const FRIENDS = [
   { id: "duck", khmer: "ទា", roman: "tea", english: "duck", draw: drawDuck },
   { id: "frog", khmer: "កង្កែប", roman: "kang-kep", english: "frog", draw: drawFrog },
   { id: "pig", khmer: "ជ្រូក", roman: "chruuk", english: "pig", draw: drawPig },
+  { id: "bird", khmer: "បក្សី", roman: "baksey", english: "bird", draw: drawBird },
+  { id: "fish", khmer: "ត្រី", roman: "trey", english: "fish", draw: drawFish },
 ];
 
-const NUMBERS = [
-  { id: "one", khmer: "មួយ", roman: "muoy", digit: "១" },
-  { id: "two", khmer: "ពីរ", roman: "pii", digit: "២" },
-  { id: "three", khmer: "បី", roman: "bei", digit: "៣" },
-];
+const NUMBERS = ToddlerCount.NUMBERS.map((item) => ({
+  id: item.id,
+  khmer: item.km,
+  roman: item.en,
+  digit: item.digit,
+}));
 
 const RECIPES = [
   {
@@ -318,6 +321,9 @@ const LEARN_SETS = [
   { id: "home", km: "ផ្ទះ", en: "Home", art: "house" },
   { id: "school", km: "សាលា", en: "School", art: "pick-nursery" },
   { id: "hero", km: "វីរបុរស", en: "Hero", art: "hero-bunny" },
+  { id: "nature", km: "មេឃ", en: "Sky", art: "sun" },
+  { id: "colors", km: "ពណ៌", en: "Colors", art: "colors" },
+  { id: "numbers", km: "រាប់", en: "Count", art: "apple" },
 ];
 
 function renderLearn() {
@@ -367,6 +373,27 @@ function renderLearnSet(setId) {
       void btn.offsetWidth;
       btn.classList.add("bounce");
     });
+  });
+}
+
+function renderColorsThenCount() {
+  homeBtn.classList.remove("hidden");
+  ToddlerColor.play({
+    host: stage,
+    speak: playClip,
+    playHappy,
+    done: renderCountThenDone,
+  });
+}
+
+function renderCountThenDone() {
+  homeBtn.classList.remove("hidden");
+  ToddlerCount.play({
+    host: stage,
+    art: "apple",
+    speak: playClip,
+    playHappy,
+    done: renderRoundDone,
   });
 }
 
@@ -497,7 +524,7 @@ function tapBowl(event) {
   playClip(recipe.resultClip);
   cheer(L("ល្អ", "Yes"));
   earnStar();
-  ToddlerStickers.award("khmer", { pack: "audio", done: () => ToddlerIntro.bye(playClip) });
+  renderColorsThenCount();
 }
 
 function renderWordsGame() {
@@ -535,7 +562,7 @@ function renderWordsGame() {
         wordWins += 1;
         earnStar();
         setTimeout(() => {
-          if (wordWins >= 4) renderRoundDone("words");
+          if (wordWins >= 4) renderColorsThenCount();
           else renderWordsGame();
         }, 1100);
       } else {
@@ -570,8 +597,8 @@ function renderFarm() {
     btn.className = "farm-animal";
     btn.type = "button";
     btn.innerHTML = friend.draw();
-    btn.style.left = 4 + (index % 3) * 18 + Math.random() * 4 + "%";
-    btn.style.top = 28 + Math.floor(index / 3) * 28 + Math.random() * 4 + "%";
+    btn.style.left = 3 + (index % 4) * 15 + Math.random() * 3 + "%";
+    btn.style.top = 26 + Math.floor(index / 4) * 24 + Math.random() * 3 + "%";
     onTap(btn, (event) => moveAnimalHome(friend, btn, event));
     farm.appendChild(btn);
   });
@@ -645,8 +672,8 @@ function renderFarmWave() {
     btn.className = "farm-animal";
     btn.type = "button";
     btn.innerHTML = friend.draw();
-    btn.style.left = 8 + (index % 3) * 28 + "%";
-    btn.style.top = 32 + Math.floor(index / 3) * 28 + "%";
+    btn.style.left = 4 + (index % 4) * 22 + "%";
+    btn.style.top = 28 + Math.floor(index / 4) * 28 + "%";
     onTap(btn, (event) => {
       playClip(friend.id);
       sparkle(event.clientX, event.clientY, "#ffe27a");
@@ -656,7 +683,7 @@ function renderFarmWave() {
       if (waved >= FRIENDS.length) {
         playHappy();
         earnStar();
-        ToddlerStickers.award("khmer", { pack: "audio", done: () => ToddlerIntro.bye(playClip) });
+        renderColorsThenCount();
       }
     });
     farm.appendChild(btn);
@@ -665,7 +692,7 @@ function renderFarmWave() {
 }
 
 function renderCountGame() {
-  countTarget = 1 + Math.floor(Math.random() * 3);
+  countTarget = 1 + Math.floor(Math.random() * 20);
   basketCount = 0;
   countFruit = COUNT_FRUITS[Math.floor(Math.random() * COUNT_FRUITS.length)];
   const number = NUMBERS[countTarget - 1];
@@ -684,7 +711,7 @@ function renderCountGame() {
   `;
   onTap(document.getElementById("hearCount"), () => playClip(number.id));
   const row = document.getElementById("countRow");
-  for (let i = 0; i < 3; i += 1) {
+  for (let i = 0; i < countTarget; i += 1) {
     const btn = document.createElement("button");
     btn.className = "apple-btn";
     btn.type = "button";
@@ -770,7 +797,7 @@ function renderColors() {
         colorWins += 1;
         earnStar();
         if (colorWins >= 4) {
-          setTimeout(() => renderRoundDone("colors"), 900);
+          setTimeout(() => renderCountThenDone(), 900);
           return;
         }
         pickColor();
@@ -858,6 +885,8 @@ function drawCow() { return pic("cow"); }
 function drawDuck() { return pic("duck"); }
 function drawFrog() { return pic("frog"); }
 function drawPig() { return pic("pig"); }
+function drawBird() { return pic("bird"); }
+function drawFish() { return pic("fish"); }
 function drawToast() { return pic("toast"); }
 function drawCheese() { return pic("cheese"); }
 function drawApple() { return pic("apple"); }

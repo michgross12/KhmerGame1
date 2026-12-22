@@ -289,6 +289,8 @@ function setScreen(next) {
   if (next === "coat") renderCoat();
   if (next === "waiting") renderWaiting();
   if (next === "exam") renderExam();
+  if (next === "colors") renderColors();
+  if (next === "numbers") renderNumbers();
   if (next === "party") renderParty();
 }
 
@@ -1073,11 +1075,32 @@ function chooseSticker(color) {
   speak("great-doctor");
   if (waiting.every((patient) => patient.helped)) {
     setScreen("video");
-    playSceneVideo("video/all-better.mp4", L("ល្អ", "Better"), "everyone-better", () => setScreen("party"));
+    playSceneVideo("video/all-better.mp4", L("ល្អ", "Better"), "everyone-better", () => setScreen("colors"));
   } else {
     setScreen("video");
     playSceneVideo("video/patient-better.mp4", L("ល្អ", "Better"), betterClip(current.friend), () => setScreen("waiting"));
   }
+}
+
+function renderColors() {
+  homeBtn.classList.remove("hidden");
+  ToddlerColor.play({
+    host: stage,
+    speak,
+    playHappy,
+    done: () => setScreen("numbers"),
+  });
+}
+
+function renderNumbers() {
+  homeBtn.classList.remove("hidden");
+  ToddlerCount.play({
+    host: stage,
+    art: "star",
+    speak,
+    playHappy,
+    done: () => setScreen("party"),
+  });
 }
 
 function renderParty() {

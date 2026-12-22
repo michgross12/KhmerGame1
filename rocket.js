@@ -203,6 +203,8 @@ function setScreen(next) {
   if (next === "space") renderSpace();
   if (next === "moon") renderMoon();
   if (next === "wave") renderWave();
+  if (next === "colors") renderColors();
+  if (next === "numbers") renderNumbers();
   if (next === "party") renderParty();
 }
 
@@ -587,12 +589,33 @@ function renderWave() {
     bunny.classList.add("bounce");
     setTimeout(() => {
       setScreen("video");
-      playSceneVideo("video/rocket-home.mp4", L("ផ្ទះ", "Home"), "rocket-home", () => setScreen("party"));
+      playSceneVideo("video/rocket-home.mp4", L("ផ្ទះ", "Home"), "rocket-home", () => setScreen("colors"));
     }, 700);
   };
   onTap(document.getElementById("waveBtn"), wave);
   onTap(document.getElementById("waveBunny"), wave);
   speak("rocket-wave");
+}
+
+function renderColors() {
+  homeBtn.classList.remove("hidden");
+  ToddlerColor.play({
+    host: stage,
+    speak,
+    playHappy,
+    done: () => setScreen("numbers"),
+  });
+}
+
+function renderNumbers() {
+  homeBtn.classList.remove("hidden");
+  ToddlerCount.play({
+    host: stage,
+    art: "star",
+    speak,
+    playHappy,
+    done: () => setScreen("party"),
+  });
 }
 
 function renderParty() {
