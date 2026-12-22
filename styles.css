@@ -31,7 +31,7 @@ body {
 .start-gate {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 75;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -145,8 +145,10 @@ h1 {
 
 #stage {
   flex: 1;
+  min-height: 0;
   position: relative;
   padding: 12px 18px 24px;
+  overflow: hidden;
 }
 
 .home-grid,

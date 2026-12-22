@@ -98,6 +98,7 @@ function playBoost() {
 
 function hush() {
   speakToken += 1;
+  if (window.ToddlerSay) ToddlerSay.stop();
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
@@ -106,14 +107,21 @@ function hush() {
 }
 
 function speak(clip) {
+  speakSeq([clip]);
+}
+
+function speakSeq(clips) {
   if (!soundOn) return;
   hush();
+  clips = window.ToddlerSay ? ToddlerSay.lead(clips) : clips;
   const token = speakToken;
-  currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
-  currentAudio.play().catch(() => {});
-  currentAudio.onended = () => {
-    if (token === speakToken) currentAudio = null;
+  const playNext = (index) => {
+    if (!soundOn || token !== speakToken || index >= clips.length) return;
+    currentAudio = new Audio(ToddlerLang.voiceUrl(clips[index]));
+    currentAudio.onended = () => playNext(index + 1);
+    currentAudio.play().catch(() => playNext(index + 1));
   };
+  playNext(0);
 }
 
 function startMusic() {
@@ -203,8 +211,6 @@ function setScreen(next) {
   if (next === "space") renderSpace();
   if (next === "moon") renderMoon();
   if (next === "wave") renderWave();
-  if (next === "colors") renderColors();
-  if (next === "numbers") renderNumbers();
   if (next === "party") renderParty();
 }
 
@@ -227,7 +233,7 @@ function startRocket() {
     { x: 72, y: 60 },
     { x: 40, y: 48 },
   ]).slice(0, 3);
-  rockColors = shuffle(["#c5cad8", "#e0a85a", "#b07cff", "#7ad0ff", "#ff8ab5"]).slice(0, 3);
+  rockColors = shuffle(["#ff5a5a", "#ffd54a", "#4aa3ff", "#5ad36a", "#b07cff"]).slice(0, 3);
   setScreen("video");
   playSceneVideo("video/rocket-ready.mp4", L("រ៉ុក្កែត", "Rocket"), "rocket-ready", () => setScreen("gear"));
 }
@@ -326,7 +332,7 @@ function addFuel(event) {
   busy = true;
   sparkle(event.clientX, event.clientY, "#ffd54a");
   playBoost();
-  speak("rocket-fuel-ok");
+  speakSeq(["rocket-fuel-ok", ToddlerCount.word(fuel + 1)].filter(Boolean));
   const rocket = document.querySelector("#heroStage .hero-art");
   if (rocket) {
     rocket.classList.remove("rumble");
@@ -425,7 +431,7 @@ function tapStar(item, index, btn, event) {
   busy = true;
   playHappy();
   playBoost();
-  speak("rocket-got-star");
+  speakSeq(["rocket-got-star", "yellow", ToddlerCount.word(starIndex + 1)].filter(Boolean));
   const rocket = document.getElementById("spaceRocket");
   if (rocket) {
     rocket.style.left = item.spot.x - 8 + "%";
@@ -503,7 +509,7 @@ function tapRock(index, btn, event) {
   if (busy) return;
   busy = true;
   playHappy();
-  speak("rocket-rock-ok");
+  speakSeq(["rocket-rock-ok", ToddlerColor.idForHex(rockColors[index]), ToddlerCount.word(index + 1)].filter(Boolean));
   flyTo(btn, document.getElementById("heroStage"), { x: 28, y: 78 }, drawRock(rockColors[index]), () => {
     rocks += 1;
     moonRocks += 1;
@@ -589,7 +595,7 @@ function renderWave() {
     bunny.classList.add("bounce");
     setTimeout(() => {
       setScreen("video");
-      playSceneVideo("video/rocket-home.mp4", L("ផ្ទះ", "Home"), "rocket-home", () => setScreen("colors"));
+      playSceneVideo("video/rocket-home.mp4", L("ផ្ទះ", "Home"), "rocket-home", () => setScreen("party"));
     }, 700);
   };
   onTap(document.getElementById("waveBtn"), wave);
@@ -597,26 +603,6 @@ function renderWave() {
   speak("rocket-wave");
 }
 
-function renderColors() {
-  homeBtn.classList.remove("hidden");
-  ToddlerColor.play({
-    host: stage,
-    speak,
-    playHappy,
-    done: () => setScreen("numbers"),
-  });
-}
-
-function renderNumbers() {
-  homeBtn.classList.remove("hidden");
-  ToddlerCount.play({
-    host: stage,
-    art: "star",
-    speak,
-    playHappy,
-    done: () => setScreen("party"),
-  });
-}
 
 function renderParty() {
   stage.innerHTML = "";

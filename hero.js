@@ -48,6 +48,7 @@ function playBoing() {
 
 function hush() {
   speakToken += 1;
+  if (window.ToddlerSay) ToddlerSay.stop();
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
@@ -56,10 +57,21 @@ function hush() {
 }
 
 function speak(clip) {
+  speakSeq([clip]);
+}
+
+function speakSeq(clips) {
   if (!soundOn) return;
   hush();
-  currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
-  currentAudio.play().catch(() => {});
+  clips = window.ToddlerSay ? ToddlerSay.lead(clips) : clips;
+  const token = speakToken;
+  const playNext = (index) => {
+    if (!soundOn || token !== speakToken || index >= clips.length) return;
+    currentAudio = new Audio(ToddlerLang.voiceUrl(clips[index]));
+    currentAudio.onended = () => playNext(index + 1);
+    currentAudio.play().catch(() => playNext(index + 1));
+  };
+  playNext(0);
 }
 
 function onTap(el, handler) {
@@ -164,7 +176,8 @@ function renderGear() {
       }
       worn.push(item.id);
       playHappy();
-      teach(item.word, "word-" + item.word);
+      ToddlerVocab.show(item.word);
+      speakSeq(["word-" + item.word, item.id === "cape" ? "red" : "blue"].filter(Boolean));
       if (worn.length >= GEAR.length) setTimeout(() => playSceneVideo("video/hero-fly.mp4", L("ហោះ", "Fly"), "hero-fly", renderFly), 1200);
       else setTimeout(renderGear, 900);
     });
@@ -202,7 +215,8 @@ function renderPuppy() {
   onTap(document.getElementById("puppyBtn"), (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
-    teach("dog", "word-dog");
+    ToddlerVocab.show("dog");
+    speakSeq(["word-dog", "one"]);
     setTimeout(() => playSceneVideo("video/hero-kitten.mp4", L("ឆ្មា", "Cat"), "hero-kitten", renderKitten), 1400);
   });
 }
@@ -220,7 +234,8 @@ function renderKitten() {
   onTap(document.getElementById("kittenBtn"), (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
-    teach("cat", "word-cat");
+    ToddlerVocab.show("cat");
+    speakSeq(["word-cat", "two"]);
     setTimeout(() => playSceneVideo("video/hero-wave.mp4", L("គ្រវីដៃ", "Wave"), "hero-wave", renderWave), 1400);
   });
 }
@@ -239,28 +254,7 @@ function renderWave() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("happy", "word-happy");
-    setTimeout(renderColors, 1400);
-  });
-}
-
-function renderColors() {
-  homeBtn.classList.remove("hidden");
-  ToddlerColor.play({
-    host: stage,
-    speak,
-    playHappy,
-    done: renderNumbers,
-  });
-}
-
-function renderNumbers() {
-  homeBtn.classList.remove("hidden");
-  ToddlerCount.play({
-    host: stage,
-    art: "star",
-    speak,
-    playHappy,
-    done: renderParty,
+    setTimeout(renderParty, 1400);
   });
 }
 

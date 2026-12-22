@@ -71,9 +71,11 @@
 
 .vocab-chip {
   position: fixed;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%) translateY(20px);
+  right: 16px;
+  left: auto;
+  top: 122px;
+  bottom: auto;
+  transform: translateY(-12px);
   z-index: 50;
   background: rgba(255, 255, 255, 0.96);
   border-radius: 22px;
@@ -86,8 +88,9 @@
 
 .vocab-chip.pop {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
   transition: 0.2s ease;
+  pointer-events: auto;
 }
 
 .vocab-chip-km {
@@ -141,13 +144,27 @@
   padding: 8px 4px;
 }
 
+body:has(.learn-grid) {
+  touch-action: pan-y;
+}
+
 .learn-grid {
   height: 100%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: minmax(120px, 1fr);
-  gap: 12px;
-  overflow: auto;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(148px, auto);
+  gap: 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 12px;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.learn-digit {
+  font-size: clamp(28px, 4.2vw, 46px);
+  line-height: 1;
+  color: #2b3a4a;
 }
 
 .learn-card {
@@ -159,14 +176,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   font: inherit;
   padding: 8px;
+  min-height: 148px;
+  overflow: hidden;
 }
 
 .learn-card img {
-  width: min(18vw, 120px);
-  height: min(14vw, 90px);
+  width: min(16vw, 96px);
+  height: min(10vw, 64px);
   object-fit: cover;
   border-radius: 16px;
 }

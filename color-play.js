@@ -1,4 +1,4 @@
-// A short color lesson. He hears a color, then taps the matching blob.
+// Color words used inside the stories.
 (function () {
   const COLORS = [
     { id: "red", km: "ក្រហម", en: "Red", hex: "#ff5a5a" },
@@ -72,5 +72,22 @@
     paint();
   }
 
-  window.ToddlerColor = { play, COLORS };
+  const HEX = {
+    "#ff5a5a": "red",
+    "#ff5a6a": "red",
+    "#ffd54a": "yellow",
+    "#4aa3ff": "blue",
+    "#7ad0ff": "blue",
+    "#5ad36a": "green",
+    "#5cbc4a": "green",
+    "#8be07a": "green",
+    "#b07cff": "purple",
+    "#c9a0ff": "purple",
+  };
+
+  function idForHex(hex) {
+    return HEX[String(hex || "").toLowerCase()] || "";
+  }
+
+  window.ToddlerColor = { play, COLORS, idForHex };
 })();

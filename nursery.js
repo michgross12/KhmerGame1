@@ -56,6 +56,7 @@ function playBoing() {
 
 function hush() {
   speakToken += 1;
+  if (window.ToddlerSay) ToddlerSay.stop();
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
@@ -64,10 +65,21 @@ function hush() {
 }
 
 function speak(clip) {
+  speakSeq([clip]);
+}
+
+function speakSeq(clips) {
   if (!soundOn) return;
   hush();
-  currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
-  currentAudio.play().catch(() => {});
+  clips = window.ToddlerSay ? ToddlerSay.lead(clips) : clips;
+  const token = speakToken;
+  const playNext = (index) => {
+    if (!soundOn || token !== speakToken || index >= clips.length) return;
+    currentAudio = new Audio(ToddlerLang.voiceUrl(clips[index]));
+    currentAudio.onended = () => playNext(index + 1);
+    currentAudio.play().catch(() => playNext(index + 1));
+  };
+  playNext(0);
 }
 
 function onTap(el, handler) {
@@ -178,7 +190,8 @@ function renderPack() {
       }
       packed.push(item.id);
       playHappy();
-      teach(item.word, "word-" + item.word);
+      ToddlerVocab.show(item.word);
+      speakSeq(["word-" + item.word, ToddlerCount.word(packed.length), item.id === "food" ? "red" : ""].filter(Boolean));
       if (packed.length >= PACK.length) setTimeout(() => playSceneVideo("video/nursery-arrive.mp4", L("សាលា", "School"), "nursery-go", renderGo), 1200);
       else setTimeout(renderPack, 900);
     });
@@ -248,7 +261,8 @@ function renderPlay() {
       }
       played.push(item.id);
       playHappy();
-      teach(item.word, "word-" + item.word);
+      ToddlerVocab.show(item.word);
+      speakSeq(["word-" + item.word, ToddlerCount.word(played.length)].filter(Boolean));
       if (played.length >= PLAY.length) setTimeout(() => playSceneVideo("video/nursery-snack.mp4", L("ផ្លែប៉ោម", "Apple"), "nursery-snack", renderSnack), 1200);
       else setTimeout(renderPlay, 900);
     });
@@ -287,28 +301,7 @@ function renderBye() {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("bye", "intro-bye");
-    setTimeout(renderColors, 1400);
-  });
-}
-
-function renderColors() {
-  homeBtn.classList.remove("hidden");
-  ToddlerColor.play({
-    host: stage,
-    speak,
-    playHappy,
-    done: renderNumbers,
-  });
-}
-
-function renderNumbers() {
-  homeBtn.classList.remove("hidden");
-  ToddlerCount.play({
-    host: stage,
-    art: "apple",
-    speak,
-    playHappy,
-    done: renderParty,
+    setTimeout(renderParty, 1400);
   });
 }
 

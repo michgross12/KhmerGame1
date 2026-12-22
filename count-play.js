@@ -1,4 +1,4 @@
-// A short count section. The child hears a number up to 20, then taps that many pictures.
+// Number words for counting. Story games count only up to 5.
 (function () {
   const NUMBERS = [
     { id: "one", km: "មួយ", en: "One", digit: "១" },
@@ -70,5 +70,10 @@
     if (opts.speak) opts.speak(number.id);
   }
 
-  window.ToddlerCount = { play, NUMBERS };
+  function word(n) {
+    if (n < 1 || n > 5) return "";
+    return NUMBERS[n - 1].id;
+  }
+
+  window.ToddlerCount = { play, NUMBERS, word };
 })();

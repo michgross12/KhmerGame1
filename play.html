@@ -63,6 +63,7 @@
     </div>
   </main>
   <script src="lang.js"></script>
+  <script src="say.js"></script>
   <script src="vocab.js"></script>
   <script src="art.js"></script>
   <script src="stickers.js"></script>
@@ -72,8 +73,6 @@
     const day = ToddlerVocab.word(dayIds[new Date().getDate() % dayIds.length]);
 
     function speakDay() {
-      const audio = new Audio(ToddlerLang.voiceUrl(day.clip));
-      audio.play().catch(() => {});
       ToddlerVocab.show(day.id);
     }
 
@@ -104,8 +103,6 @@
       if (!btn) return;
       event.preventDefault();
       const item = ToddlerVocab.word(btn.dataset.word);
-      const audio = new Audio(ToddlerLang.voiceUrl(item.clip));
-      audio.play().catch(() => {});
       ToddlerVocab.show(item.id);
     });
     paintPicker();

@@ -108,6 +108,7 @@ function playRoar() {
 
 function hush() {
   speakToken += 1;
+  if (window.ToddlerSay) ToddlerSay.stop();
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
@@ -116,14 +117,21 @@ function hush() {
 }
 
 function speak(clip) {
+  speakSeq([clip]);
+}
+
+function speakSeq(clips) {
   if (!soundOn) return;
   hush();
+  clips = window.ToddlerSay ? ToddlerSay.lead(clips) : clips;
   const token = speakToken;
-  currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
-  currentAudio.play().catch(() => {});
-  currentAudio.onended = () => {
-    if (token === speakToken) currentAudio = null;
+  const playNext = (index) => {
+    if (!soundOn || token !== speakToken || index >= clips.length) return;
+    currentAudio = new Audio(ToddlerLang.voiceUrl(clips[index]));
+    currentAudio.onended = () => playNext(index + 1);
+    currentAudio.play().catch(() => playNext(index + 1));
   };
+  playNext(0);
 }
 
 function startMusic() {
@@ -214,8 +222,6 @@ function setScreen(next) {
   if (next === "feed") renderFeed();
   if (next === "play") renderPlay();
   if (next === "hug") renderHug();
-  if (next === "colors") renderColors();
-  if (next === "numbers") renderNumbers();
   if (next === "party") renderParty();
 }
 
@@ -227,7 +233,7 @@ function startDino() {
   driveProgress = 0;
   driveGoal = [4, 5, 6][Math.floor(Math.random() * 3)];
   driveStars = 0;
-  jeepColor = shuffle(["#ffd54a", "#7ad0ff", "#ff8ab5", "#8be07a"])[0];
+  jeepColor = shuffle(["#ffd54a", "#4aa3ff", "#ff5a5a", "#5ad36a", "#b07cff"])[0];
   brushCount = 0;
   nest = shuffle(DINO_POOL).slice(0, 3);
   feedOrder = shuffle(nest);
@@ -327,7 +333,7 @@ function renderDrive() {
   });
   onTap(document.getElementById("goBtn"), (event) => tapDrive(event));
   onTap(document.getElementById("driveJeep"), (event) => tapDrive(event));
-  speak("dino-go");
+  speakSeq(["dino-go", ToddlerColor.idForHex(jeepColor)].filter(Boolean));
 }
 
 function paintDrive() {
@@ -459,7 +465,7 @@ function tapEgg(dino, btn, event) {
   busy = true;
   playHappy();
   playRoar();
-  speak("dino-hatch");
+  speakSeq(["dino-hatch", ToddlerColor.idForHex(dino.color), ToddlerCount.word(hatched.length + 1)].filter(Boolean));
   btn.classList.add("bounce");
   setTimeout(() => {
     hatched.push(dino.id);
@@ -517,7 +523,7 @@ function tapFood(item, btn, event) {
   }
   busy = true;
   playHappy();
-  speak("dino-yum");
+  speakSeq(["dino-yum", ToddlerCount.word(feedIndex + 1)].filter(Boolean));
   flyTo(btn, document.getElementById("heroStage"), { x: 50, y: 58 }, item.draw(), () => {
     const art = document.querySelector("#heroStage .hero-art");
     if (art) art.innerHTML = pic("dino-" + dino.id + "-eat");
@@ -606,30 +612,9 @@ function tapHug(dino, btn, event) {
     busy = true;
     setTimeout(() => {
       setScreen("video");
-      playSceneVideo("video/dino-party.mp4", L("ពិធី", "Party"), "dino-party", () => setScreen("colors"));
+      playSceneVideo("video/dino-party.mp4", L("ពិធី", "Party"), "dino-party", () => setScreen("party"));
     }, 400);
   }
-}
-
-function renderColors() {
-  homeBtn.classList.remove("hidden");
-  ToddlerColor.play({
-    host: stage,
-    speak,
-    playHappy,
-    done: () => setScreen("numbers"),
-  });
-}
-
-function renderNumbers() {
-  homeBtn.classList.remove("hidden");
-  ToddlerCount.play({
-    host: stage,
-    art: "egg",
-    speak,
-    playHappy,
-    done: () => setScreen("party"),
-  });
 }
 
 function renderParty() {

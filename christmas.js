@@ -10,14 +10,14 @@ const settingsBtn = document.getElementById("settingsBtn");
 const L = ToddlerLang.t;
 
 const ORNAMENT_POOL = [
-  { id: "star", name: "ផ្កាយ", nameEn: "Star", clip: "xmas-star", spot: { x: 50, y: 24 }, draw: drawStar },
-  { id: "ball", name: "បាល់", nameEn: "Ball", clip: "xmas-ball", spot: { x: 42, y: 48 }, draw: () => drawBall("#ff5a6a") },
-  { id: "candy", name: "ស្ករគ្រាប់", nameEn: "Candy", clip: "xmas-candy", spot: { x: 64, y: 54 }, draw: drawCandy },
-  { id: "light", name: "ភ្លើង", nameEn: "Light", clip: "xmas-light", spot: { x: 42, y: 70 }, draw: drawLight },
-  { id: "bell", name: "កណ្ដឹង", nameEn: "Bell", clip: "xmas-bell", spot: { x: 58, y: 78 }, draw: drawBell },
-  { id: "snow", name: "ព្រិល", nameEn: "Snowflake", clip: "xmas-snow", spot: { x: 36, y: 40 }, draw: drawSnow },
-  { id: "cane", name: "ស្ករ", nameEn: "Cane", clip: "xmas-cane", spot: { x: 68, y: 42 }, draw: drawCandy },
-  { id: "sock", name: "ស្រោមជើង", nameEn: "Stocking", clip: "xmas-sock", spot: { x: 50, y: 62 }, draw: drawSock },
+  { id: "star", name: "ផ្កាយ", nameEn: "Star", clip: "xmas-star", color: "yellow", spot: { x: 50, y: 24 }, draw: drawStar },
+  { id: "ball", name: "បាល់", nameEn: "Ball", clip: "xmas-ball", color: "red", spot: { x: 42, y: 48 }, draw: () => drawBall("#ff5a6a") },
+  { id: "candy", name: "ស្ករគ្រាប់", nameEn: "Candy", clip: "xmas-candy", color: "red", spot: { x: 64, y: 54 }, draw: drawCandy },
+  { id: "light", name: "ភ្លើង", nameEn: "Light", clip: "xmas-light", color: "yellow", spot: { x: 42, y: 70 }, draw: drawLight },
+  { id: "bell", name: "កណ្ដឹង", nameEn: "Bell", clip: "xmas-bell", color: "yellow", spot: { x: 58, y: 78 }, draw: drawBell },
+  { id: "snow", name: "ព្រិល", nameEn: "Snowflake", clip: "xmas-snow", color: "blue", spot: { x: 36, y: 40 }, draw: drawSnow },
+  { id: "cane", name: "ស្ករ", nameEn: "Cane", clip: "xmas-cane", color: "red", spot: { x: 68, y: 42 }, draw: drawCandy },
+  { id: "sock", name: "ស្រោមជើង", nameEn: "Stocking", clip: "xmas-sock", color: "red", spot: { x: 50, y: 62 }, draw: drawSock },
 ];
 
 const WRAP_STEPS = [
@@ -34,7 +34,7 @@ const HOUSE_POOL = [
   { id: "duck", name: "ទា", nameEn: "Duck", clip: "xmas-duck" },
 ];
 
-const GIFT_COLOR_POOL = ["#ff5a6a", "#4aa3ff", "#5ad36a", "#ffd54a", "#c9a0ff", "#ff8ab5"];
+const GIFT_COLOR_POOL = ["#ff5a6a", "#4aa3ff", "#5ad36a", "#ffd54a", "#c9a0ff"];
 
 let soundOn = true;
 let audioCtx = null;
@@ -105,6 +105,7 @@ function playBoing() {
 
 function hush() {
   speakToken += 1;
+  if (window.ToddlerSay) ToddlerSay.stop();
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
@@ -130,14 +131,21 @@ function stopMusic() {
 }
 
 function speak(clip) {
+  speakSeq([clip]);
+}
+
+function speakSeq(clips) {
   if (!soundOn) return;
   hush();
+  clips = window.ToddlerSay ? ToddlerSay.lead(clips) : clips;
   const token = speakToken;
-  currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
-  currentAudio.play().catch(() => {});
-  currentAudio.onended = () => {
-    if (token === speakToken) currentAudio = null;
+  const playNext = (index) => {
+    if (!soundOn || token !== speakToken || index >= clips.length) return;
+    currentAudio = new Audio(ToddlerLang.voiceUrl(clips[index]));
+    currentAudio.onended = () => playNext(index + 1);
+    currentAudio.play().catch(() => playNext(index + 1));
   };
+  playNext(0);
 }
 
 function onTap(el, handler) {
@@ -215,8 +223,6 @@ function setScreen(next) {
   if (next === "star") renderStarTop();
   if (next === "wrap") renderWrap();
   if (next === "sleigh") renderSleigh();
-  if (next === "colors") renderColors();
-  if (next === "numbers") renderNumbers();
   if (next === "party") renderParty();
 }
 
@@ -291,7 +297,7 @@ function useOrnament(item, btn, event) {
   }
   busy = true;
   playHappy();
-  speak("xmas-hang");
+  speakSeq(["xmas-hang", ToddlerCount.word(ornamentIndex + 1), needed.color].filter(Boolean));
   flyTo(btn, document.getElementById("treeStage"), needed.spot, item.draw(), () => {
     hung.push(item.id);
     if (!ornamentBook.includes(item.id)) {
@@ -369,7 +375,8 @@ function renderWrap() {
     onTap(btn, (event) => useWrap(item, btn, event));
     tray.appendChild(btn);
   });
-  speak(step.clip);
+  const giftColor = ToddlerColor.idForHex(giftColors[wrapIndex]);
+  speakSeq([step.clip, giftColor].filter(Boolean));
 }
 
 function useWrap(item, btn, event) {
@@ -457,7 +464,7 @@ function tapHouse(item, index, btn, event) {
   if (busy) return;
   busy = true;
   playHappy();
-  speak("xmas-deliver");
+  speakSeq(["xmas-deliver", ToddlerCount.word(houseIndex + 1)].filter(Boolean));
   const craft = document.getElementById("sleighCraft");
   craft.style.left = 8 + index * 28 + "%";
   craft.classList.add("fly");
@@ -469,32 +476,11 @@ function tapHouse(item, index, btn, event) {
       setScreen("video");
       playSceneVideo("video/deliver-gifts.mp4", L("ផ្ទះ", "Home"), "xmas-delivered", () => {
         setScreen("video");
-        playSceneVideo("video/christmas-party.mp4", L("ណូអែល", "Christmas"), "xmas-party", () => setScreen("colors"));
+        playSceneVideo("video/christmas-party.mp4", L("ណូអែល", "Christmas"), "xmas-party", () => setScreen("party"));
       });
       return;
     }
     renderSleigh();
-  });
-}
-
-function renderColors() {
-  homeBtn.classList.remove("hidden");
-  ToddlerColor.play({
-    host: stage,
-    speak,
-    playHappy,
-    done: () => setScreen("numbers"),
-  });
-}
-
-function renderNumbers() {
-  homeBtn.classList.remove("hidden");
-  ToddlerCount.play({
-    host: stage,
-    art: "star",
-    speak,
-    playHappy,
-    done: () => setScreen("party"),
   });
 }
 

@@ -145,7 +145,28 @@ h1 {
 }
 
 @media (max-aspect-ratio: 3/4) {
+  html,
+  body {
+    overflow: auto;
+    touch-action: pan-y;
+    height: auto;
+    min-height: 100%;
+  }
+
+  .picker {
+    height: auto;
+    min-height: 100%;
+    padding-bottom: 18px;
+  }
+
   .picker-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: minmax(148px, auto);
+  }
+
+  .pick-art {
+    width: min(36vw, 160px);
+    height: min(24vw, 100px);
   }
 }

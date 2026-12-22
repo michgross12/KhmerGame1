@@ -4,7 +4,7 @@ Toddler games
 Eight touch-screen games for a 3-year-old. There is no losing, no timer, and no reading needed.
 The games open in Khmer. Every subgame starts with Hello. He taps the picture to hear it again, then taps Play.
 When a subgame finishes, a sticker pops up. Tap it to keep it. Then Goodbye plays and the games page comes back.
-Child-facing text is a short word, such as Go, Bag, or Doctor.
+Child-facing text is a short word, such as Go, Bag, or Doctor. Every word on screen is spoken. Tap the word to hear it again.
 The Khmer voice is the friendly female voice, spoken a little slower and a little warmer so the words are easier for him to hear.
 Each play shuffles the order, the friends, or the jobs, so a second round is not the same as the first.
 He plays by tapping. A mouse is needed only to open Settings, which takes a right-click.
@@ -27,7 +27,7 @@ A wrong PIN does not change the language or clear the stickers.
 
 The home page shows a word of the day. Tap it to hear the Khmer. Words he has heard appear in the word book under it. Tap a word in the book to hear it again.
 In Little Khmer, the Learn card teaches hello words, family, body, home, school, hero, sky, colors, and number words. Each tap shows the Khmer word and speaks it.
-Before the sticker, every subgame has a short color lesson and a short count. He hears a color, then taps Red, Yellow, Blue, Green, or Purple. A wrong color just wiggles. Then he hears a number from 1 to 20, and taps that many pictures. Each tap says the next number.
+Colors and counting happen inside the stories. When he taps a red light, a yellow star, or a colored egg, the game says the color. When he hangs ornaments, packs the bag, or helps friends, the game counts one to five.
 
 Play on this PC
 ---------------
@@ -55,7 +55,7 @@ A hospital visit. Your child drives there, sees the doctor, then helps as the do
 11. The first bandage of the visit plays a short cartoon
 12. Each friend needs three caring steps
 13. If he taps a different tool, it just wiggles and the game names the glowing one
-14. After a friend is better, pick a sticker. When all three friends are better, a color lesson plays, then a count section. He hears a number from 1 to 20, then taps that many stars. Then a sticker pops up, then Goodbye, then the games page
+14. After a friend is better, pick a sticker. The game says the sticker color and counts the friends he has helped. When all three friends are better, a sticker pops up, then Goodbye, then the games page
 
 There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up can tap Skip.
 
@@ -74,11 +74,10 @@ A Christmas story. Your child decorates the tree, wraps presents, then flies the
 7. A wrapping cartoon plays, then Santa
 8. Tap Go, then tap the glowing house. Each visit picks three houses
 9. After three houses, a delivery cartoon plays, then a Christmas party cartoon
-10. A color lesson plays. He hears a color, then taps the matching color
-11. A count section plays. He hears a number from 1 to 20, then taps that many stars
-12. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
+10. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
 
 There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up can tap Skip.
+While he decorates, the game counts each ornament up to five and says its color. Each wrapped present has a color. Each delivered gift is counted.
 
 Fire / ឡានទឹក
 ---------------
@@ -93,11 +92,10 @@ A fire-station story. Your child puts on gear, drives the truck, sprays the fire
 7. A hose cartoon plays. Tap Fire, or tap Hose
 8. A rescue cartoon plays. The friend is Bunny, Dog, or Cat. Tap Ladder, then tap the friend
 9. Tap Blanket. Then a safe cartoon plays, then a party cartoon
-10. A color lesson plays. He hears a color, then taps the matching color
-11. A count section plays. He hears a number from 1 to 20, then taps that many stars
-12. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
+10. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
 
 There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up can tap Skip.
+The traffic light says Red or Green. Each flame and each star is counted.
 
 Rocket / រ៉ុក្កែត
 ---------------
@@ -113,9 +111,9 @@ A space story. Your child puts on a suit, fuels the rocket, flies through the st
 8. Tap Star
 9. A moon cartoon plays. Tap Flag, then three Rocks, then Hop
 10. Tap Wave. Then a flying-home cartoon plays
-11. A color lesson plays. He hears a color, then taps the matching color
-12. A count section plays. He hears a number from 1 to 20, then taps that many stars
-13. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
+11. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
+
+Fuel taps, stars, and moon rocks are counted. Each moon rock has a color.
 
 There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up can tap Skip.
 
@@ -136,9 +134,9 @@ A dinosaur valley story. Your child puts on explorer gear, drives a jeep, hatche
 11. A feeding cartoon plays
 12. Tap each baby, then tap Hug
 13. A dinosaur party cartoon plays
-14. A color lesson plays. He hears a color, then taps the matching color
-15. A count section plays. He hears a number from 1 to 20, then taps that many eggs
-16. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
+14. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
+
+The jeep has a color. Each hatched egg is counted, and the game says the egg color.
 
 There is no losing and no timer. A cartoon pauses partway. Tap the named thing in the scene, and the cartoon continues. A grown-up can tap Skip.
 
@@ -155,9 +153,9 @@ A nursery day. Your child says hello, packs a bag, goes to nursery, plays, eats 
 7. A play cartoon plays. Tap Ball, then Book, then Blocks
 8. A snack cartoon plays. Tap Apple
 9. A bye cartoon plays. Tap Teacher
-10. A color lesson plays. He hears a color, then taps the matching color
-11. A count section plays. He hears a number from 1 to 20, then taps that many apples
-12. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
+10. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
+
+Packing the bag and playing with toys are counted. The apple is red.
 
 Hero / វីរបុរស
 ---------------
@@ -170,9 +168,9 @@ A gentle superhero story. Your child puts on a cape and mask, flies, and helps a
 5. A dog cartoon plays. Tap Dog
 6. A cat cartoon plays. Tap Cat
 7. A wave cartoon plays. Tap Wave
-8. A color lesson plays. He hears a color, then taps the matching color
-9. A count section plays. He hears a number from 1 to 20, then taps that many stars
-10. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
+8. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
+
+The cape is red and the mask is blue. Helping the dog is one, and helping the cat is two.
 
 Khmer
 ------------
@@ -180,11 +178,11 @@ A touch-screen game that teaches basic words. In Khmer it speaks Khmer. In Engli
 
 The first menu
 --------------
-- Food: choose Burger, Juice, Milk, or Toast. After a snack is ready, a color lesson and a count section play, then a sticker, Goodbye, and the games page
-- Animals: a farm. Tap an animal to hear its name and send it Home. The farm has Dog, Cat, Cow, Duck, Frog, Pig, Bird, and Fish. When every animal is home, a short farm video plays. Partway through, it pauses. Tap Cow and the video continues. After that, tap each animal to wave Bye. Then a color lesson, a count section, a sticker, Goodbye, and the games page
-- Count: hear a number from 1 to 20, then put that many apples, bananas, or oranges in the basket. After three baskets, a sticker, Goodbye, and the games page
-- Words: hear a word, then tap the matching picture. After four words, a color lesson, a count section, a sticker, Goodbye, and the games page
-- Colors: hear a color, then tap Red, Yellow, Blue, Green, or Purple. After four colors, a count section, a sticker, Goodbye, and the games page
+- Food: choose Burger, Juice, Milk, or Toast. Each ingredient is counted, and tomato, salad, banana, and cheese say their colors. After a snack is ready, a sticker pops up, then Goodbye, and the games page
+- Animals: a farm. Tap an animal to hear its name and send it Home. The farm has Dog, Cat, Cow, Duck, Frog, Pig, Bird, and Fish. The first five animals home are counted. When every animal is home, a short farm video plays. Partway through, it pauses. Tap Cow and the video continues. After that, tap each animal to wave Bye. Then a sticker, Goodbye, and the games page
+- Count: hear a number from 1 to 5, then put that many apples, bananas, or oranges in the basket. After three baskets, a sticker, Goodbye, and the games page
+- Words: hear a word, then tap the matching picture. After four words, a sticker, Goodbye, and the games page
+- Colors: hear a color, then tap Red, Yellow, Blue, Green, or Purple. After four colors, a sticker, Goodbye, and the games page
 - Learn: tap a group, then tap a picture to see and hear the word. Groups are Hello, Family, Body, Home, School, Hero, Sky, Colors, and Count. Family includes Grandma, Grandpa, Sister, and Brother. Body includes Nose, Mouth, Ears, and Tummy. Home includes Cup, Door, and Chair. Sky includes Sun, Moon, Flower, Bird, and Fish. Colors teaches Red, Yellow, Blue, Green, and Purple. Count teaches One through Twenty
 Stars stay on the first menu after a finished round.
 

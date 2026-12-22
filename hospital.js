@@ -67,7 +67,7 @@ const TOOL_SPOT = {
   drops: { x: 30, y: 30 },
 };
 
-const STICKER_COLORS = ["#ffd54a", "#ff8ab5", "#7ad0ff", "#8be07a", "#ffb15a", "#c9a0ff"];
+const STICKER_COLORS = ["#ff5a5a", "#ffd54a", "#4aa3ff", "#5ad36a", "#b07cff"];
 const DRIVE_GOALS = [6, 7, 8];
 
 let soundOn = true;
@@ -172,6 +172,7 @@ function speak(clip) {
 function speakSeq(clips) {
   if (!soundOn) return;
   hush();
+  clips = window.ToddlerSay ? ToddlerSay.lead(clips) : clips;
   const token = speakToken;
   const playNext = (index) => {
     if (!soundOn || token !== speakToken || index >= clips.length) return;
@@ -192,6 +193,7 @@ function betterClip(friend) {
 
 function hush() {
   speakToken += 1;
+  if (window.ToddlerSay) ToddlerSay.stop();
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
@@ -289,8 +291,6 @@ function setScreen(next) {
   if (next === "coat") renderCoat();
   if (next === "waiting") renderWaiting();
   if (next === "exam") renderExam();
-  if (next === "colors") renderColors();
-  if (next === "numbers") renderNumbers();
   if (next === "party") renderParty();
 }
 
@@ -377,7 +377,7 @@ function tapLight() {
   }
   lightState = "green";
   playHappy();
-  speak("green-go");
+  speakSeq(["green-go", "green"]);
   paintDrive();
 }
 
@@ -387,7 +387,7 @@ function tapGo(event) {
   if (lightState === "red") {
     playBoing();
     wiggle(document.getElementById("lightBtn"));
-    speak("red-tap-light");
+    speakSeq(["red-tap-light", "red"]);
     return;
   }
   playEngine();
@@ -402,7 +402,7 @@ function tapGo(event) {
   setTimeout(() => drive.classList.remove("rolling"), 500);
   if (redStops.includes(driveProgress) && driveProgress < driveGoal) {
     lightState = "red";
-    speak("red-tap-light");
+    speakSeq(["red-tap-light", "red"]);
   } else {
     speak("go");
   }
@@ -434,7 +434,7 @@ function spawnDriveStar() {
     driveStars += 1;
     playHappy();
     sparkle(event.clientX, event.clientY, "#ffd54a");
-    speak("star");
+    speakSeq(["star", "yellow", ToddlerCount.word(driveStars)].filter(Boolean));
     const bag = document.getElementById("starBag");
     if (bag) {
       flyStarToBag(star, bag, () => {
@@ -871,7 +871,7 @@ function useTool(tool, btn, event) {
   }
   busy = true;
   playToolSound(tool.id);
-  speak(tool.sayClip);
+  speakSeq([tool.sayClip, ToddlerCount.word(stepIndex + 1)].filter(Boolean));
   bounce(btn);
   btn.classList.add("used");
   flyToolToPatient(tool, btn, () => {
@@ -1072,35 +1072,14 @@ function chooseSticker(color) {
   stickers.push(color);
   saveStickers();
   playHappy();
-  speak("great-doctor");
+  speakSeq(["great-doctor", ToddlerColor.idForHex(color), ToddlerCount.word(helpedToday)].filter(Boolean));
   if (waiting.every((patient) => patient.helped)) {
     setScreen("video");
-    playSceneVideo("video/all-better.mp4", L("ល្អ", "Better"), "everyone-better", () => setScreen("colors"));
+    playSceneVideo("video/all-better.mp4", L("ល្អ", "Better"), "everyone-better", () => setScreen("party"));
   } else {
     setScreen("video");
     playSceneVideo("video/patient-better.mp4", L("ល្អ", "Better"), betterClip(current.friend), () => setScreen("waiting"));
   }
-}
-
-function renderColors() {
-  homeBtn.classList.remove("hidden");
-  ToddlerColor.play({
-    host: stage,
-    speak,
-    playHappy,
-    done: () => setScreen("numbers"),
-  });
-}
-
-function renderNumbers() {
-  homeBtn.classList.remove("hidden");
-  ToddlerCount.play({
-    host: stage,
-    art: "star",
-    speak,
-    playHappy,
-    done: () => setScreen("party"),
-  });
 }
 
 function renderParty() {

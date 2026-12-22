@@ -105,6 +105,7 @@ function playSiren() {
 
 function hush() {
   speakToken += 1;
+  if (window.ToddlerSay) ToddlerSay.stop();
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
@@ -113,14 +114,21 @@ function hush() {
 }
 
 function speak(clip) {
+  speakSeq([clip]);
+}
+
+function speakSeq(clips) {
   if (!soundOn) return;
   hush();
+  clips = window.ToddlerSay ? ToddlerSay.lead(clips) : clips;
   const token = speakToken;
-  currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
-  currentAudio.play().catch(() => {});
-  currentAudio.onended = () => {
-    if (token === speakToken) currentAudio = null;
+  const playNext = (index) => {
+    if (!soundOn || token !== speakToken || index >= clips.length) return;
+    currentAudio = new Audio(ToddlerLang.voiceUrl(clips[index]));
+    currentAudio.onended = () => playNext(index + 1);
+    currentAudio.play().catch(() => playNext(index + 1));
   };
+  playNext(0);
 }
 
 function startMusic() {
@@ -209,8 +217,6 @@ function setScreen(next) {
   if (next === "hose") renderHose();
   if (next === "rescue") renderRescue();
   if (next === "blanket") renderBlanket();
-  if (next === "colors") renderColors();
-  if (next === "numbers") renderNumbers();
   if (next === "party") renderParty();
 }
 
@@ -324,7 +330,7 @@ function renderDrive() {
   onTap(document.getElementById("goBtn"), (event) => tapDrive(event));
   onTap(document.getElementById("driveTruck"), (event) => tapDrive(event));
   onTap(document.getElementById("lightBtn"), () => tapFireLight());
-  speak(lightState === "red" ? "fire-red" : "fire-go");
+  speakSeq(lightState === "red" ? ["fire-red", "red"] : ["fire-go"]);
 }
 
 function paintDrive() {
@@ -362,7 +368,7 @@ function tapFireLight() {
   }
   lightState = "green";
   playHappy();
-  speak("fire-green");
+  speakSeq(["fire-green", "green"]);
   paintDrive();
 }
 
@@ -379,7 +385,7 @@ function spawnFireStar() {
     driveStars += 1;
     playHappy();
     sparkle(event.clientX, event.clientY, "#ffd54a");
-    speak("fire-star");
+    speakSeq(["fire-star", "yellow", ToddlerCount.word(driveStars)].filter(Boolean));
     flyTo(star, document.getElementById("driveMeter"), { x: 50, y: 50 }, drawStar(), () => {
       star.remove();
       paintDrive();
@@ -394,7 +400,7 @@ function tapDrive(event) {
   if (lightState === "red") {
     playBoing();
     wiggle(document.getElementById("lightBtn"));
-    speak("fire-red");
+    speakSeq(["fire-red", "red"]);
     return;
   }
   playSiren();
@@ -409,7 +415,7 @@ function tapDrive(event) {
   truck.classList.add("bounce", "siren");
   if (redStops.includes(driveProgress)) {
     lightState = "red";
-    speak("fire-red");
+    speakSeq(["fire-red", "red"]);
   } else {
     speak("fire-go");
   }
@@ -480,7 +486,7 @@ function tapFlame(item, index, btn, event) {
   if (busy) return;
   busy = true;
   playHappy();
-  speak("fire-spray");
+  speakSeq(["fire-spray", "red", ToddlerCount.word(flameIndex + 1)].filter(Boolean));
   sprayStream(item.spot);
   flyTo(document.getElementById("hoseBtn"), document.getElementById("houseStage"), item.spot, drawWater(), () => {
     btn.classList.add("out");
@@ -598,33 +604,12 @@ function renderBlanket() {
         setScreen("video");
         playSceneVideo("video/fire-safe.mp4", L("សុវត្ថិភាព", "Safe"), "fire-safe", () => {
           setScreen("video");
-          playSceneVideo("video/fire-party.mp4", L("ពិធី", "Party"), "fire-party", () => setScreen("colors"));
+          playSceneVideo("video/fire-party.mp4", L("ពិធី", "Party"), "fire-party", () => setScreen("party"));
         });
       }, 800);
     });
   });
   speak("fire-blanket");
-}
-
-function renderColors() {
-  homeBtn.classList.remove("hidden");
-  ToddlerColor.play({
-    host: stage,
-    speak,
-    playHappy,
-    done: () => setScreen("numbers"),
-  });
-}
-
-function renderNumbers() {
-  homeBtn.classList.remove("hidden");
-  ToddlerCount.play({
-    host: stage,
-    art: "star",
-    speak,
-    playHappy,
-    done: () => setScreen("party"),
-  });
 }
 
 function renderParty() {

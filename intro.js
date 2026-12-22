@@ -29,8 +29,10 @@
     });
     layer.querySelector("#introNext").addEventListener("pointerdown", (event) => {
       event.preventDefault();
-      layer.remove();
-      opts.done();
+      setTimeout(() => {
+        layer.remove();
+        opts.done();
+      }, 550);
     });
   }
 

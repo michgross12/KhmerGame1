@@ -183,13 +183,31 @@ function playBoing() {
 }
 
 function playClip(id) {
-  if (!soundOn) return;
-  hush();
-  currentAudio = new Audio(ToddlerLang.audioUrl(id));
-  currentAudio.play().catch(() => {});
+  playSeq([id]);
 }
 
+function playSeq(ids) {
+  if (!soundOn) return;
+  hush();
+  const clips = (window.ToddlerSay ? ToddlerSay.lead(ids) : ids).filter(Boolean);
+  const playNext = (index) => {
+    if (!soundOn || index >= clips.length) return;
+    currentAudio = new Audio(ToddlerLang.audioUrl(clips[index]));
+    currentAudio.onended = () => playNext(index + 1);
+    currentAudio.play().catch(() => playNext(index + 1));
+  };
+  playNext(0);
+}
+
+const FOOD_COLORS = {
+  tomato: "red",
+  salad: "green",
+  banana: "yellow",
+  cheese: "yellow",
+};
+
 function hush() {
+  if (window.ToddlerSay) ToddlerSay.stop();
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
@@ -353,9 +371,13 @@ function renderLearnSet(setId) {
     <div class="learn-grid">
       ${ids.map((id) => {
         const item = ToddlerVocab.word(id);
+        const numberIndex = ToddlerCount.NUMBERS.findIndex((entry) => entry.id === id);
+        const face = numberIndex >= 0
+          ? `<span class="learn-digit">${L(ToddlerCount.NUMBERS[numberIndex].digit, String(numberIndex + 1))}</span>`
+          : `<img src="art/${item.art}.jpg" alt="" draggable="false">`;
         return `
           <button class="learn-card" data-word="${id}" type="button">
-            <img src="art/${item.art}.jpg" alt="" draggable="false">
+            ${face}
             <span class="khmer">${L(item.km, item.en)}</span>
             <span class="card-label">${L(item.roman, item.km)}</span>
           </button>
@@ -373,27 +395,6 @@ function renderLearnSet(setId) {
       void btn.offsetWidth;
       btn.classList.add("bounce");
     });
-  });
-}
-
-function renderColorsThenCount() {
-  homeBtn.classList.remove("hidden");
-  ToddlerColor.play({
-    host: stage,
-    speak: playClip,
-    playHappy,
-    done: renderCountThenDone,
-  });
-}
-
-function renderCountThenDone() {
-  homeBtn.classList.remove("hidden");
-  ToddlerCount.play({
-    host: stage,
-    art: "apple",
-    speak: playClip,
-    playHappy,
-    done: renderRoundDone,
   });
 }
 
@@ -468,13 +469,16 @@ function renderKitchen() {
 function addIngredient(item, btn, event) {
   unlockAudio();
   playBoing();
-  playClip(item.id);
   sparkle(event.clientX, event.clientY, "#ffe27a");
   btn.classList.remove("bounce");
   void btn.offsetWidth;
   btn.classList.add("bounce");
-  if (addedIds.includes(item.id) || foodReady) return;
+  if (addedIds.includes(item.id) || foodReady) {
+    playClip(item.id);
+    return;
+  }
   addedIds.push(item.id);
+  playSeq([item.id, FOOD_COLORS[item.id], ToddlerCount.word(addedIds.length)]);
   btn.classList.add("used");
   flyBit(btn, document.getElementById("bowl"), item.draw(), () => {
     const contents = document.getElementById("bowlContents");
@@ -524,7 +528,7 @@ function tapBowl(event) {
   playClip(recipe.resultClip);
   cheer(L("ល្អ", "Yes"));
   earnStar();
-  renderColorsThenCount();
+  renderRoundDone();
 }
 
 function renderWordsGame() {
@@ -538,8 +542,8 @@ function renderWordsGame() {
   stage.innerHTML = `
     <div class="match-game">
       <button class="prompt hear-btn" id="hearWord" type="button">
-        <span class="khmer">${L("ពាក្យ", "Words")}</span>
-        <span class="roman">${L("Words", "ពាក្យ")}</span>
+        <span class="khmer">${wordOf(wordTarget)}</span>
+        <span class="roman">${subOf(wordTarget)}</span>
       </button>
       <div class="choice-row" id="choiceRow"></div>
     </div>
@@ -562,7 +566,7 @@ function renderWordsGame() {
         wordWins += 1;
         earnStar();
         setTimeout(() => {
-          if (wordWins >= 4) renderColorsThenCount();
+          if (wordWins >= 4) renderRoundDone();
           else renderWordsGame();
         }, 1100);
       } else {
@@ -607,9 +611,9 @@ function renderFarm() {
 
 function moveAnimalHome(friend, btn, event) {
   unlockAudio();
-  playClip(friend.id);
   sparkle(event.clientX, event.clientY, "#ffe27a");
   if (btn.classList.contains("home")) {
+    playClip(friend.id);
     btn.classList.remove("bounce");
     void btn.offsetWidth;
     btn.classList.add("bounce");
@@ -623,6 +627,7 @@ function moveAnimalHome(friend, btn, event) {
   void barn.offsetWidth;
   barn.classList.add("open");
   barnCount += 1;
+  playSeq([friend.id, ToddlerCount.word(barnCount)]);
   if (barnCount === FRIENDS.length) {
     playHappy();
     playClip("good");
@@ -644,8 +649,10 @@ function playFarmVideo() {
     host: stage,
     className: "farm-video",
     src: "video/farm-home.mp4",
+    caption: L("គោ", "Cow"),
     skipText: L("បន្ត", "Skip"),
     yesText: L("ល្អ", "Yes"),
+    speak: () => playClip("video-tap-cow"),
     speakTap: (clip) => playClip(clip),
     playHappy,
     cheer,
@@ -683,7 +690,7 @@ function renderFarmWave() {
       if (waved >= FRIENDS.length) {
         playHappy();
         earnStar();
-        renderColorsThenCount();
+        renderRoundDone();
       }
     });
     farm.appendChild(btn);
@@ -692,7 +699,7 @@ function renderFarmWave() {
 }
 
 function renderCountGame() {
-  countTarget = 1 + Math.floor(Math.random() * 20);
+  countTarget = 1 + Math.floor(Math.random() * 5);
   basketCount = 0;
   countFruit = COUNT_FRUITS[Math.floor(Math.random() * COUNT_FRUITS.length)];
   const number = NUMBERS[countTarget - 1];
@@ -797,7 +804,7 @@ function renderColors() {
         colorWins += 1;
         earnStar();
         if (colorWins >= 4) {
-          setTimeout(() => renderCountThenDone(), 900);
+          setTimeout(() => renderRoundDone(), 900);
           return;
         }
         pickColor();

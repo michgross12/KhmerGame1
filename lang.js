@@ -42,6 +42,10 @@
     return "Settings";
   }
 
+  function isSoundOn() {
+    return !soundControl || soundControl.isOn();
+  }
+
   function applyDocumentLang() {
     document.documentElement.lang = isEn() ? "en" : "km";
   }
@@ -199,6 +203,7 @@
     audioUrl,
     setLang,
     settingsLabel,
+    isSoundOn,
     openSettings,
     setSoundControl,
     applyDocumentLang,
