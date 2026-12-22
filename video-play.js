@@ -59,7 +59,9 @@
     const vh = video.videoHeight || 9;
     const videoRatio = vw / vh;
     const boxRatio = box.width / Math.max(1, box.height);
-    if (boxRatio > videoRatio) {
+    const contain = (getComputedStyle(video).objectFit || "cover") === "contain";
+    const fitWidth = contain ? boxRatio <= videoRatio : boxRatio > videoRatio;
+    if (fitWidth) {
       const height = box.width / videoRatio;
       return { left: box.left, top: box.top + (box.height - height) / 2, width: box.width, height };
     }
@@ -70,8 +72,13 @@
   function placeHotspot(btn, wrap, video, beat) {
     const content = contentBox(video);
     const wrapBox = wrap.getBoundingClientRect();
-    btn.style.left = content.left - wrapBox.left + content.width * beat.x / 100 + "px";
-    btn.style.top = content.top - wrapBox.top + content.height * beat.y / 100 + "px";
+    const pad = Math.min(wrapBox.width, wrapBox.height) * 0.14 + 8;
+    let x = content.left - wrapBox.left + content.width * beat.x / 100;
+    let y = content.top - wrapBox.top + content.height * beat.y / 100;
+    x = Math.min(wrapBox.width - pad, Math.max(pad, x));
+    y = Math.min(wrapBox.height - pad, Math.max(pad, y));
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
   }
 
   function burst(host, clientX, clientY, color) {

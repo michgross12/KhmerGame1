@@ -618,6 +618,10 @@ h1 {
   object-fit: cover;
 }
 
+@media (max-aspect-ratio: 3/4) {
+  .farm-video video { object-fit: contain; }
+}
+
 .farm-video .roman {
   position: absolute;
   bottom: 18px;

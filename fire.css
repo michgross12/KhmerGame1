@@ -214,9 +214,9 @@ body.hints-on .tool-btn.next { outline: 8px solid #ffd54a; animation: pulse 0.9s
 .drive-truck {
   position: absolute;
   left: 18%;
-  bottom: 28%;
-  width: min(34vw, 240px);
-  height: min(24vw, 170px);
+  bottom: 22%;
+  width: min(48vw, 360px);
+  height: min(34vw, 250px);
   border: 0;
   background: transparent;
   transition: left 0.4s ease;
@@ -414,6 +414,9 @@ body.hints-on .window-btn.next { outline: 8px solid #ffd54a; border-radius: 24px
   touch-action: none;
 }
 .scene-video video { width: 100%; height: 100%; object-fit: cover; }
+@media (max-aspect-ratio: 3/4) {
+  .scene-video video { object-fit: contain; }
+}
 .scene-video .video-caption, .scene-video .roman {
   position: absolute;
   background: rgba(255, 255, 255, 0.92);
@@ -467,5 +470,20 @@ body.hints-on .window-btn.next { outline: 8px solid #ffd54a; border-radius: 24px
 @keyframes steam { to { transform: translate(-50%, -90%) scale(1.8); opacity: 0; } }
 
 @media (max-aspect-ratio: 3/4) {
-  .gear-main, .hose-main, .rescue-main, .tool-tray { grid-template-columns: 1fr; }
+  .gear-main, .hose-main, .rescue-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1.15fr 0.85fr;
+  }
+  .gear-main .hero-art { inset: 0; }
+  .gear-main .hero-art img.game-pic {
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: 32px;
+  }
+  .gear-main .tool-tray { grid-template-columns: repeat(3, 1fr); }
+  .gear-main .tool-btn img.game-pic {
+    width: min(22vw, 120px);
+    height: min(22vw, 120px);
+  }
+  .hose-main .tool-tray, .rescue-main .tool-tray { grid-template-columns: 1fr; }
 }

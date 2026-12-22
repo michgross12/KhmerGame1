@@ -51,10 +51,11 @@ html, body {
 .start-pic { width: 220px; height: 150px; }
 .start-pic svg { width: 100%; height: 100%; }
 .dino-icon {
-  width: 36px;
+  width: 34px;
   height: 28px;
-  background: #e0a85a;
-  border-radius: 16px 20px 10px 12px;
+  background: #c9b6ff;
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: inset 0 -8px 0 #f0c27a;
 }
 h1 { color: #5b3d8a; }
 
@@ -286,11 +287,18 @@ body.hints-on .tool-btn.next { outline: 8px solid #ffd54a; animation: pulse 0.9s
 }
 
 .egg-btn, .dino-btn {
-  background: rgba(255,255,255,0.7);
+  background: #fff;
   border-radius: 32px;
   min-height: 220px;
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
+
+.egg-btn .tool-name { font-size: clamp(18px, 2.2vw, 26px); }
 body.hints-on .egg-btn.next, body.hints-on .dino-btn.next { outline: 8px solid #ffd54a; animation: pulse 0.9s ease infinite; }
 .egg-btn.hatched, .dino-btn.fed, .dino-btn.stomped { outline: 8px solid #5ad36a; }
 
@@ -354,6 +362,9 @@ button.hero-stage { width: 100%; min-height: 280px; }
   touch-action: none;
 }
 .scene-video video { width: 100%; height: 100%; object-fit: cover; }
+@media (max-aspect-ratio: 3/4) {
+  .scene-video video { object-fit: contain; }
+}
 .scene-video .video-caption, .scene-video .roman {
   position: absolute;
   background: rgba(255, 255, 255, 0.92);

@@ -34,6 +34,14 @@
   pointer-events: none;
 }
 
+@media (max-aspect-ratio: 3/4) {
+  .scene-video video,
+  .farm-video video {
+    object-fit: contain;
+    background: #000;
+  }
+}
+
 .scene-video.waiting video,
 .farm-video.waiting video {
   filter: saturate(1.05) brightness(0.96);

@@ -486,38 +486,39 @@ function renderLobby() {
       ? L("កណ្ដឹង", "Bell")
       : L("គ្រូពេទ្យ", "Doctor");
   const promptClip = lobbyStep === 0 ? "tap-doors" : lobbyStep === 1 ? "tap-bell" : "see-doctor";
-  stage.innerHTML = `
-    <div class="lobby">
-      <div class="lobby-window"></div>
-      <div class="lobby-plant"></div>
-      <div class="prompt lobby-prompt">${prompt}</div>
-      <button class="lobby-btn lobby-doors${lobbyStep > 0 ? " open" : ""}" id="doorsBtn" type="button">
-        ${drawDoors(lobbyStep > 0)}
-        <span class="lobby-label">${lobbyStep > 0 ? L("បើក", "Open") : L("ទ្វារ", "Door")}</span>
-      </button>
-      <button class="lobby-btn lobby-bell" id="bellBtn" type="button">
-        ${drawBell()}
-        <span class="lobby-label">${L("កណ្ដឹង", "Bell")}</span>
-      </button>
-      <button class="lobby-btn lobby-desk drag-target" id="deskBtn" type="button">
-        ${drawDesk()}
-        <span class="lobby-label">${L("តុ", "Desk")}</span>
-      </button>
-      ${lobbyStep === 0 ? `<button class="lobby-piece next" id="lobbyPiece" type="button">${pic("hello")}<span class="lobby-label">${L("សួស្តី", "Hello")}</span></button>` : ""}
-    </div>
-  `;
-  document.getElementById("doorsBtn").classList.add("drag-target");
   if (lobbyStep === 0) {
+    stage.innerHTML = `
+      <div class="lobby-play">
+        <div class="prompt">${prompt}</div>
+        <div class="drag-board">
+          <div class="hero-stage drag-target" id="doorsBtn">
+            <span class="hero-art">${pic("hospital")}</span>
+          </div>
+          <button class="tool-btn next" id="lobbyPiece" type="button">
+            ${pic("hello")}
+            <span class="tool-name">${L("សួស្តី", "Hello")}</span>
+          </button>
+        </div>
+      </div>
+    `;
     onDrag(document.getElementById("lobbyPiece"), "#doorsBtn", (event) => tapDoors(event));
-  }
-  if (lobbyStep === 1) {
+  } else {
+    stage.innerHTML = `
+      <div class="lobby-play">
+        <div class="prompt">${prompt}</div>
+        <div class="drag-board">
+          <div class="hero-stage drag-target" id="deskBtn">
+            <span class="hero-art">${pic("desk")}</span>
+          </div>
+          <button class="tool-btn next" id="bellBtn" type="button">
+            ${pic("bell")}
+            <span class="tool-name">${L("កណ្ដឹង", "Bell")}</span>
+          </button>
+        </div>
+      </div>
+    `;
     onDrag(document.getElementById("bellBtn"), "#deskBtn", (event) => tapBell(event));
   }
-  onTap(document.getElementById("deskBtn"), (event) => {
-    sparkle(event.clientX, event.clientY, "#fff");
-    playBoing();
-    speak("welcome");
-  });
   speak(promptClip);
 }
 
@@ -572,15 +573,16 @@ function renderCheckup() {
   ];
   const lineClips = ["doctor-hello", "doctor-listen", "doctor-strong"];
   stage.innerHTML = `
-    <div class="checkup">
+    <div class="lobby-play">
       <button class="prompt hear-btn" id="hearDoc" type="button">${lines[checkupStep]}</button>
-      <button class="doctor-hero drag-target" id="doctorBtn" type="button">
-        ${drawDoctor()}
-        <span class="lobby-label">${L("គ្រូពេទ្យ", "Doctor")}</span>
-      </button>
-      ${checkupStep === 0 ? `<button class="tool-btn next" id="helloDoc" type="button">${pic("hello")}<span class="tool-name">${L("សួស្តី", "Hello")}</span></button>` : ""}
-      ${checkupStep === 1 ? `<button class="tool-btn next" id="listenBtn" type="button">${drawStethoscope()}<span class="tool-name">${L("ស្តាប់", "Listen")}</span></button>` : ""}
-      ${checkupStep === 2 ? `<button class="sticker-btn" id="docSticker" type="button">${drawStar("#fff")}${L("ស្ទីគ័រ", "Sticker")}</button>` : ""}
+      <div class="drag-board">
+        <button class="hero-stage drag-target doctor-hero" id="doctorBtn" type="button">
+          <span class="hero-art">${drawDoctor()}</span>
+        </button>
+        ${checkupStep === 0 ? `<button class="tool-btn next" id="helloDoc" type="button">${pic("hello")}<span class="tool-name">${L("សួស្តី", "Hello")}</span></button>` : ""}
+        ${checkupStep === 1 ? `<button class="tool-btn next" id="listenBtn" type="button">${drawStethoscope()}<span class="tool-name">${L("ស្តាប់", "Listen")}</span></button>` : ""}
+        ${checkupStep === 2 ? `<button class="tool-btn next" id="docSticker" type="button">${drawStar("#fff")}<span class="tool-name">${L("ស្ទីគ័រ", "Sticker")}</span></button>` : ""}
+      </div>
     </div>
   `;
   onTap(document.getElementById("hearDoc"), () => speakTap(lineClips[checkupStep]));

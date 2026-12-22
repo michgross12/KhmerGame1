@@ -185,6 +185,7 @@ function renderHello() {
         </div>
         <button class="egg-btn next" id="helloBtn" type="button">
           ${pic("hello")}
+          <span class="tool-name">${L("សួស្តី", "Hello")}</span>
         </button>
       </div>
     </div>
@@ -203,7 +204,7 @@ function renderPack() {
   if (!next) return;
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("កាបូប", "Bag")}</div>
+      <div class="prompt">${L(ToddlerVocab.word(next.word).km, ToddlerVocab.word(next.word).en)}</div>
       <div class="drag-board">
         <div class="hero-stage drag-target" id="packTarget">
           <span class="hero-art">${pic("teacher")}</span>
@@ -212,6 +213,7 @@ function renderPack() {
           ${PACK.map((item) => `
             <button class="egg-btn${item.id === next.id ? " next" : ""}${packed.includes(item.id) ? " hatched" : ""}" data-id="${item.id}" type="button">
               ${pic(item.art)}
+              <span class="tool-name">${L(ToddlerVocab.word(item.word).km, ToddlerVocab.word(item.word).en)}</span>
             </button>
           `).join("")}
         </div>
@@ -249,6 +251,7 @@ function renderGo() {
         </div>
         <button class="egg-btn next" id="bagBtn" type="button">
           ${pic("pack")}
+          <span class="tool-name">${L("កាបូប", "Bag")}</span>
         </button>
       </div>
     </div>
@@ -272,6 +275,7 @@ function renderCoat() {
         </div>
         <button class="egg-btn next" id="coatBtn" type="button">
           ${pic("coat")}
+          <span class="tool-name">${L("អាវ", "Coat")}</span>
         </button>
       </div>
     </div>
@@ -290,15 +294,16 @@ function renderPlay() {
   if (!next) return;
   stage.innerHTML = `
     <div class="play-scene">
-      <div class="prompt">${L("លេង", "Play")}</div>
+      <div class="prompt">${L(ToddlerVocab.word(next.word).km, ToddlerVocab.word(next.word).en)}</div>
       <div class="drag-board">
         <div class="hero-stage drag-target" id="playTarget">
-          <span class="hero-art">${pic("teacher")}</span>
+          <span class="hero-art">${pic("nursery-room")}</span>
         </div>
         <div class="egg-row">
           ${PLAY.map((item) => `
             <button class="egg-btn${item.id === next.id ? " next" : ""}${played.includes(item.id) ? " hatched" : ""}" data-id="${item.id}" type="button">
               ${pic(item.art)}
+              <span class="tool-name">${L(ToddlerVocab.word(item.word).km, ToddlerVocab.word(item.word).en)}</span>
             </button>
           `).join("")}
         </div>
@@ -332,10 +337,11 @@ function renderSnack() {
       <div class="prompt">${L("ផ្លែប៉ោម", "Apple")}</div>
       <div class="drag-board">
         <div class="hero-stage drag-target" id="snackTarget">
-          <span class="hero-art">${pic("teacher")}</span>
+          <span class="hero-art">${pic("nursery-room")}</span>
         </div>
         <button class="egg-btn next" id="snackBtn" type="button">
           ${pic("apple")}
+          <span class="tool-name">${L("ផ្លែប៉ោម", "Apple")}</span>
         </button>
       </div>
     </div>
@@ -359,6 +365,7 @@ function renderBye() {
         </div>
         <button class="egg-btn next" id="byeBtn" type="button">
           ${pic("bye")}
+          <span class="tool-name">${L("លាហើយ", "Bye")}</span>
         </button>
       </div>
     </div>

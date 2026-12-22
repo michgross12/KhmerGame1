@@ -297,7 +297,12 @@ function paintHangs() {
   const art = document.querySelector("#treeStage .tree-art");
   if (art) art.innerHTML = drawTree();
   const layer = document.getElementById("hangLayer");
-  if (layer) layer.innerHTML = "";
+  if (!layer) return;
+  layer.innerHTML = hung.map((id) => {
+    const item = ORNAMENT_POOL.find((entry) => entry.id === id);
+    if (!item) return "";
+    return `<span class="hang" style="left:${item.spot.x}%;top:${item.spot.y}%">${item.draw()}</span>`;
+  }).join("");
 }
 
 function paintOrnaments() {
@@ -341,6 +346,7 @@ function useOrnament(item, btn, event) {
       waitThen(() => setScreen("star"), 700);
       return;
     }
+    paintOrnaments();
     waitThen(renderTree, 0);
   });
 }
@@ -583,8 +589,6 @@ function sceneSvg(inner) {
 }
 
 function drawTree() {
-  if (hung.length >= 4) return pic("tree-full");
-  if (hung.length > 0) return pic("tree-few");
   return pic("tree-dark");
 }
 function drawStar() { return pic("star"); }

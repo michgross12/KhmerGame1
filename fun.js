@@ -100,7 +100,6 @@
       void art.offsetWidth;
       art.classList.add("fun-yay");
     }
-    if (count > 0 && count % 3 === 0) peek();
   }
 
   function oops() {
@@ -111,16 +110,6 @@
     void lastTap.offsetWidth;
     lastTap.classList.add("fun-oops");
     setTimeout(() => lastTap && lastTap.classList.remove("fun-oops"), 520);
-  }
-
-  function peek() {
-    if (document.querySelector(".fun-peek")) return;
-    const peekEl = document.createElement("div");
-    peekEl.className = "fun-peek";
-    peekEl.innerHTML = `<img src="art/bunny-plain.jpg" alt="">`;
-    document.body.appendChild(peekEl);
-    giggle();
-    setTimeout(() => peekEl.remove(), 1100);
   }
 
   function star() {

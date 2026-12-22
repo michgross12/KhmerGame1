@@ -34,6 +34,7 @@ img.game-pic {
 .drive-jeep img.game-pic,
 .drive-sky-hospital img.game-pic,
 .drive-hill img.game-pic,
+.drive-house img.game-pic,
 .space-moon img.game-pic,
 .space-rocket img.game-pic,
 .egg-btn img.game-pic,
@@ -115,8 +116,29 @@ img.game-pic {
 }
 
 .tool-btn img.game-pic {
-  width: min(12vw, 78px);
-  height: min(12vw, 78px);
+  width: min(16vw, 120px);
+  height: min(16vw, 120px);
+}
+
+.drive-car img.game-pic,
+.drive-truck img.game-pic,
+.drive-jeep img.game-pic,
+.drive-sky-hospital img.game-pic,
+.drive-hill img.game-pic,
+.drive-house img.game-pic {
+  background: transparent;
+}
+
+.drive-truck img.game-pic,
+.drive-jeep img.game-pic {
+  object-fit: contain;
+  filter: drop-shadow(0 10px 0 rgba(36, 48, 68, 0.18));
+}
+
+.drive-car img.game-pic {
+  background: #fff6ea;
+  border-radius: 28px;
+  box-shadow: 0 10px 0 rgba(36, 48, 68, 0.16);
 }
 
 .hospital .tool-btn img.game-pic,

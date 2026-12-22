@@ -9,7 +9,7 @@ He can tap many times in many places. Only a tap on the right thing continues th
 The Khmer voice is the friendly female voice, spoken a little slower and a little warmer so the words are easier for him to hear.
 Each play shuffles the order, the friends, or the jobs, so a second round is not the same as the first.
 He plays by dragging a choice onto the friend or the place in the scene, such as dragging the hat onto the bear. A tap on the choice alone does not finish it. If he lets go in the wrong place, the piece floats back home. Video pauses, driving, and the opening Hello still use a tap. A mouse is needed only to open Settings, which takes a right-click. The funny moments are in the cartoons themselves.
-Happy taps drop a star into a jar, bounce the picture, and play a giggle. A wrong tap does a silly spin. Every few happy taps a bunny peeks in. Five stars make a short party, then the jar starts again. On the games page, tap the bunny in the corner to make it giggle.
+Happy taps drop a star into a jar, bounce the picture, and play a giggle. A wrong tap does a silly spin. Five stars make a short party, then the jar starts again. On the games page, tap the bunny in the corner to make it giggle.
 
 Stickers
 --------
@@ -48,7 +48,7 @@ A hospital visit. Your child drives there, sees the doctor, then helps as the do
 2. Hello plays. Tap Play again to begin
 3. A short cartoon of the drive plays. Partway through, the cartoon pauses and the car glows. Tap the car and the cartoon continues. A tap on the empty picture just sparkles. A grown-up holds Skip to skip the cartoon
 4. Drive the ambulance: tap Go, or tap the ambulance. At a red light, tap the traffic light, then Go again. Tap Beep to flash the lights. Tap the stars on the road
-5. An arrival cartoon plays, then the hospital lobby. Drag Hello onto Door, then drag Bell onto Desk
+5. An arrival cartoon plays, then the hospital. Drag Hello onto the hospital door, then drag Bell onto the desk
 6. A cartoon of the doctor plays. Drag Hello onto the doctor, then drag Listen onto the doctor, then drag Sticker onto the doctor
 7. A hand-washing cartoon plays. Drag Soap, then Water, then Towel onto the hands
 8. A doctor-coat cartoon plays. Drag Coat, then Listen, onto the doctor
@@ -152,8 +152,8 @@ A nursery day. Your child says hello, packs a bag, goes to nursery, plays, eats 
 4. Pack the bag: drag Bag, then Apple, then Water onto the teacher
 5. An arrive cartoon plays. Drag Bag onto the school door
 6. Drag Coat onto the teacher
-7. A play cartoon plays. Drag Ball, then Book, then Blocks onto the teacher
-8. A snack cartoon plays. Drag Apple onto the teacher
+7. A play cartoon plays. Drag Ball, then Book, then Blocks onto the nursery room
+8. A snack cartoon plays. Drag Apple onto the nursery room
 9. A bye cartoon plays. Drag Bye onto Teacher
 10. A sticker pops up. Tap it to keep it. Then Goodbye, then the games page
 

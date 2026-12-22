@@ -1,4 +1,5 @@
 // Shared picture helper. Every game picture is an AI cartoon image in art/.
 function pic(name) {
-  return `<img class="game-pic" src="art/${name}.jpg" alt="" draggable="false">`;
+  const file = name === "fire-truck" || name === "jeep" ? name + ".png" : name + ".jpg";
+  return `<img class="game-pic" src="art/${file}" alt="" draggable="false">`;
 }

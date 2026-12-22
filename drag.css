@@ -76,15 +76,62 @@ body.hints-on .drag-target {
   min-height: 0;
 }
 
+.drag-board .egg-btn,
+.drag-board .tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 10px 0 rgba(36, 48, 68, 0.14);
+}
+
 .drag-board .egg-btn img.game-pic,
 .drag-board .tool-btn img.game-pic,
 .drag-board .dino-btn img.game-pic {
-  width: min(22vw, 160px);
-  height: min(18vw, 140px);
+  width: min(28vw, 220px);
+  height: min(24vw, 190px);
   object-fit: contain;
+}
+
+.drag-board .egg-row .egg-btn img.game-pic {
+  width: min(16vw, 120px);
+  height: min(14vw, 100px);
+}
+
+.drag-board .hero-art {
+  inset: 0;
+}
+
+.drag-board .hero-stage img.game-pic,
+.drag-board .hero-art img.game-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  background: transparent;
+  border-radius: 32px;
+}
+
+.hero-art img.game-pic {
+  object-fit: contain;
+  background: transparent;
 }
 
 #stage {
   min-height: 0;
   overflow: hidden;
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .drag-board {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1.15fr 0.85fr;
+  }
+
+  .drag-board .egg-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

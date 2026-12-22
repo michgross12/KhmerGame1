@@ -178,7 +178,7 @@ function renderGear() {
   if (!next) return;
   stage.innerHTML = `
     <div class="gear-scene">
-      <div class="prompt">${L("អាវគ្រប", "Cape")}</div>
+      <div class="prompt">${L(ToddlerVocab.word(next.word).km, ToddlerVocab.word(next.word).en)}</div>
       <div class="gear-main">
         <div class="hero-stage drag-target" id="heroBody">
           <div class="hero-art">${pic(heroArt())}</div>
