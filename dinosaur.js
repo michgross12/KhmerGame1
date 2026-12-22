@@ -94,12 +94,16 @@ function playHappy() {
   beep(523, 0.12, "sine", 0.1);
   setTimeout(() => beep(659, 0.12, "sine", 0.1), 90);
   setTimeout(() => beep(784, 0.18, "sine", 0.1), 180);
-  if (window.ToddlerFun) ToddlerFun.star();
+  if (window.ToddlerFun) {
+    ToddlerFun.star();
+    ToddlerFun.yay();
+  }
 }
 
 function playBoing() {
   beep(220, 0.16, "square", 0.05);
   setTimeout(() => beep(330, 0.16, "square", 0.04), 70);
+  if (window.ToddlerFun) ToddlerFun.oops();
 }
 
 function playRoar() {

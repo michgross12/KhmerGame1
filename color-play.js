@@ -49,6 +49,7 @@
             btn.classList.remove("wiggle");
             void btn.offsetWidth;
             btn.classList.add("wiggle");
+            if (window.ToddlerFun) ToddlerFun.oops();
             return;
           }
           wins += 1;

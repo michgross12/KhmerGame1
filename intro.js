@@ -27,6 +27,11 @@
     layer.querySelector("#introPic").addEventListener("pointerdown", (event) => {
       event.preventDefault();
       if (started) return;
+      const pic = layer.querySelector("#introPic");
+      pic.classList.remove("fun-yay");
+      void pic.offsetWidth;
+      pic.classList.add("fun-yay");
+      if (window.ToddlerFun) ToddlerFun.giggle();
       if (window.ToddlerSay && ToddlerSay.speakTap) ToddlerSay.speakTap("intro-hello");
       else opts.play("intro-hello");
     });
