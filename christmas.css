@@ -229,7 +229,7 @@ h1 {
 
 .tool-btn .tool-name { font-size: clamp(18px, 2.2vw, 26px); }
 
-.tool-btn.next {
+body.hints-on .tool-btn.next {
   outline: 8px solid #ffd54a;
   animation: pulse 0.9s ease infinite;
 }
@@ -296,7 +296,7 @@ h1 {
 }
 .sleigh-craft.fly { filter: drop-shadow(0 8px 0 rgba(255,255,255,0.4)); }
 .gift-stage.bounce { animation: bounce 0.45s ease; }
-.house-card.next { outline: 8px solid #ffd54a; animation: pulse 0.9s ease infinite; }
+body.hints-on .house-card.next { outline: 8px solid #ffd54a; animation: pulse 0.9s ease infinite; }
 
 .sleigh-craft {
   position: absolute;

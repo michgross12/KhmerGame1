@@ -64,6 +64,7 @@
 .settings-pad button,
 .settings-lang,
 .settings-sound,
+.settings-hints,
 .settings-refresh,
 .settings-keep,
 .settings-close {
@@ -77,13 +78,18 @@
 }
 
 .settings-lang,
-.settings-sound {
+.settings-sound,
+.settings-hints {
   width: 100%;
   background: #fff4d6;
 }
 
 .settings-sound {
   background: #e7f8ee;
+}
+
+.settings-hints {
+  background: #efe7ff;
 }
 
 .settings-refresh,

@@ -184,7 +184,7 @@ h1 { margin: 0; font-size: clamp(22px, 3.2vw, 36px); }
 
 .tool-btn svg { width: min(12vw, 78px); height: min(12vw, 78px); }
 .tool-btn .tool-name { font-size: clamp(18px, 2.2vw, 26px); }
-.tool-btn.next { outline: 8px solid #ffd54a; animation: pulse 0.9s ease infinite; }
+body.hints-on .tool-btn.next { outline: 8px solid #ffd54a; animation: pulse 0.9s ease infinite; }
 
 .fly-piece {
   position: fixed;
@@ -358,7 +358,7 @@ h1 { margin: 0; font-size: clamp(22px, 3.2vw, 36px); }
   background: transparent;
   animation: flicker 0.5s ease infinite;
 }
-.flame-btn.next { filter: drop-shadow(0 0 12px #ffd54a); }
+body.hints-on .flame-btn.next { filter: drop-shadow(0 0 12px #ffd54a); }
 
 .window-btn {
   position: absolute;
@@ -369,7 +369,7 @@ h1 { margin: 0; font-size: clamp(22px, 3.2vw, 36px); }
   transform: translate(-50%, -50%);
   background: transparent;
 }
-.window-btn.next { outline: 8px solid #ffd54a; border-radius: 24px; animation: pulse 0.9s ease infinite; }
+body.hints-on .window-btn.next { outline: 8px solid #ffd54a; border-radius: 24px; animation: pulse 0.9s ease infinite; }
 
 .party {
   display: flex;

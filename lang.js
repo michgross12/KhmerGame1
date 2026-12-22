@@ -3,6 +3,7 @@
 (function () {
   const OLD_KEY = "toddlerLang";
   const SESSION_KEY = "toddlerLangSession";
+  const HINTS_KEY = "toddlerHints";
   const PIN = "2182";
 
   try { localStorage.removeItem(OLD_KEY); } catch (err) { /* private mode */ }
@@ -66,6 +67,31 @@
     return `<button class="settings-sound" type="button">${soundControl.isOn() ? "Sound on" : "Sound off"}</button>`;
   }
 
+  function hintsOn() {
+    try {
+      return localStorage.getItem(HINTS_KEY) === "on";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function applyHints() {
+    if (!document.body) return;
+    document.body.classList.toggle("hints-on", hintsOn());
+  }
+
+  function setHints(on) {
+    try {
+      if (on) localStorage.setItem(HINTS_KEY, "on");
+      else localStorage.removeItem(HINTS_KEY);
+    } catch (err) { /* keep the current page */ }
+    applyHints();
+  }
+
+  function hintsMarkup() {
+    return `<button class="settings-hints" type="button">${hintsOn() ? "Hints on" : "Hints off"}</button>`;
+  }
+
   function openSettings() {
     closeSettings();
     const layer = document.createElement("div");
@@ -99,6 +125,7 @@
           <div class="settings-card">
             <div class="settings-title">Parent settings</div>
             ${soundMarkup()}
+            ${hintsMarkup()}
             <div class="settings-hint">Enter the PIN to change language or clear stickers</div>
             <div class="settings-dots">${[0, 1, 2, 3].map((i) => `<span class="${i < entered.length ? "on" : ""}"></span>`).join("")}</div>
             <div class="settings-pad">
@@ -121,6 +148,7 @@
           <div class="settings-card">
             <div class="settings-title">Language</div>
             ${soundMarkup()}
+            ${hintsMarkup()}
             <div class="settings-hint">Khmer is the language each time the games open.</div>
             <button class="settings-lang" type="button" data-lang="km">Khmer</button>
             <button class="settings-lang" type="button" data-lang="en">English</button>
@@ -160,6 +188,14 @@
         sound.addEventListener("pointerdown", (event) => {
           event.preventDefault();
           soundControl.toggle();
+          paint();
+        });
+      }
+      const hints = layer.querySelector(".settings-hints");
+      if (hints) {
+        hints.addEventListener("pointerdown", (event) => {
+          event.preventDefault();
+          setHints(!hintsOn());
           paint();
         });
       }
@@ -204,12 +240,14 @@
     setLang,
     settingsLabel,
     isSoundOn,
+    hintsOn,
     openSettings,
     setSoundControl,
     applyDocumentLang,
   };
 
   applyDocumentLang();
+  applyHints();
 
   // Settings answers a right click only, so a tap from the child does nothing.
   const settingsBtn = document.getElementById("settingsBtn");

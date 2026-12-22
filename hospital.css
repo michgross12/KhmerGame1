@@ -412,7 +412,7 @@ h1 {
 
 .tool-btn .tool-name { font-size: clamp(18px, 2.2vw, 26px); }
 
-.tool-btn.next {
+body.hints-on .tool-btn.next {
   outline: 8px solid #ffd54a;
   animation: pulse 0.9s ease infinite;
 }
@@ -531,7 +531,7 @@ h1 {
   background: #fff;
 }
 
-.tool-tray.sticker-pick .sticker-btn.next {
+body.hints-on .tool-tray.sticker-pick .sticker-btn.next {
   outline: 8px solid #ffd54a;
 }
 

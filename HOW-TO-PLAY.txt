@@ -23,7 +23,7 @@ Tap the sticker book to see every sticker.
 To start the sticker book again, right-click Settings, enter PIN 2182, and tap Clear stickers.
 
 Khmer is the language every time the games open. The old English button is gone, so he cannot switch language by tapping it.
-Settings stays in English. Right-click Settings to open it. A normal tap does nothing. Inside Settings, tap Sound on or Sound off. Games and the restart button use a normal tap. To change language, right-click Settings and enter PIN 2182. Then choose Khmer or English. English lasts only until the games are closed. The next time they open, the language is Khmer again.
+Settings stays in English. Right-click Settings to open it. A normal tap does nothing. Inside Settings, tap Sound on or Sound off. Hints start off, so the right choice is not highlighted and he has to work out what to press. Tap Hints on to highlight the next choice and make it easier. Tap Hints off again for the harder game. Games and the restart button use a normal tap. To change language, right-click Settings and enter PIN 2182. Then choose Khmer or English. English lasts only until the games are closed. The next time they open, the language is Khmer again.
 After the same PIN, Clear stickers empties the sticker book and the saved collections. It asks once more before it clears them.
 A wrong PIN does not change the language or clear the stickers.
 
