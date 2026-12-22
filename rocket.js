@@ -45,6 +45,7 @@ let rocks = 0;
 let rockSpots = [];
 let rockColors = [];
 let moonRocks = 0;
+let flyToken = 0;
 
 try {
   moonRocks = Number(localStorage.getItem("rocketMoonRocks") || "0") || 0;
@@ -211,6 +212,7 @@ function playSceneVideo(src, caption, clip, next) {
 
 function setScreen(next) {
   if (window.ToddlerFlow) ToddlerFlow.cancel();
+  flyToken += 1;
   homeBtn.classList.toggle("hidden", next === "video");
   stopSceneVideo();
   busy = false;
@@ -629,6 +631,8 @@ function renderParty() {
 }
 
 function flyTo(fromEl, toEl, spot, art, done) {
+  if (!fromEl || !toEl) return;
+  const mine = flyToken;
   const from = fromEl.getBoundingClientRect();
   const to = toEl.getBoundingClientRect();
   const startX = from.left + from.width / 2;
@@ -653,6 +657,7 @@ function flyTo(fromEl, toEl, spot, art, done) {
       return;
     }
     flyer.remove();
+    if (mine !== flyToken) return;
     done();
   };
   requestAnimationFrame(tick);

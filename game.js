@@ -256,8 +256,11 @@ function cheer(text) {
   setTimeout(() => el.remove(), 900);
 }
 
+let flyToken = 0;
+
 function setScreen(next) {
   if (window.ToddlerFlow) ToddlerFlow.cancel();
+  flyToken += 1;
   screen = next;
   homeBtn.classList.toggle("hidden", next === "home");
   if (countTimer) {
@@ -493,6 +496,7 @@ function addIngredient(item, btn, event) {
   btn.classList.add("used");
   flyBit(btn, document.getElementById("bowl"), item.draw(), () => {
     const contents = document.getElementById("bowlContents");
+    if (!contents) return;
     const bit = document.createElement("div");
     bit.className = "bowl-bit";
     bit.innerHTML = item.draw();
@@ -758,10 +762,12 @@ function addAppleToBasket(btn, event) {
   playClip(NUMBERS[basketCount - 1].id);
   sparkle(event.clientX, event.clientY, "#ff5a5a");
   flyBit(btn, document.getElementById("basket"), countFruit.draw(), () => {
+    const basketContents = document.getElementById("basketContents");
+    if (!basketContents) return;
     const bit = document.createElement("div");
     bit.className = "basket-bit";
     bit.innerHTML = countFruit.draw();
-    document.getElementById("basketContents").appendChild(bit);
+    basketContents.appendChild(bit);
   });
   if (basketCount === countTarget) {
     playHappy();
@@ -864,6 +870,8 @@ function steamBowl() {
 }
 
 function flyBit(fromEl, toEl, art, done) {
+  if (!fromEl || !toEl) return;
+  const mine = flyToken;
   const from = fromEl.getBoundingClientRect();
   const to = toEl.getBoundingClientRect();
   const flyer = document.createElement("div");
@@ -885,6 +893,7 @@ function flyBit(fromEl, toEl, art, done) {
       return;
     }
     flyer.remove();
+    if (mine !== flyToken) return;
     done();
   };
   requestAnimationFrame(tick);

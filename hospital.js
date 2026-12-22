@@ -94,6 +94,7 @@ let washStep = 0;
 let coatStep = 0;
 let bandageVideoShown = false;
 let musicTimer = 0;
+let flyToken = 0;
 let driveGoal = 8;
 let redStops = [3, 6];
 let lastWaiting = [];
@@ -285,6 +286,7 @@ function playSceneVideo(src, caption, clip, next) {
 
 function setScreen(next) {
   if (window.ToddlerFlow) ToddlerFlow.cancel();
+  flyToken += 1;
   screen = next;
   homeBtn.classList.toggle("hidden", next === "drive" || next === "video");
   stopSceneVideo();
@@ -888,6 +890,7 @@ function useTool(tool, btn, event) {
   bounce(btn);
   btn.classList.add("used");
   flyToolToPatient(tool, btn, () => {
+    if (screen !== "exam" || !current) return;
     current.care.push(tool.id);
     redrawPatient();
     paintCare();
@@ -965,6 +968,8 @@ function landBurst(toolId) {
 }
 
 function flyStarToBag(fromEl, toEl, done) {
+  if (!fromEl || !toEl) return;
+  const mine = flyToken;
   const from = fromEl.getBoundingClientRect();
   const to = toEl.getBoundingClientRect();
   const flyer = document.createElement("div");
@@ -986,12 +991,15 @@ function flyStarToBag(fromEl, toEl, done) {
       return;
     }
     flyer.remove();
+    if (mine !== flyToken) return;
     done();
   };
   requestAnimationFrame(tick);
 }
 
 function flyCoatPiece(fromEl, toEl, art, done) {
+  if (!fromEl || !toEl) return;
+  const mine = flyToken;
   const from = fromEl.getBoundingClientRect();
   const to = toEl.getBoundingClientRect();
   const flyer = document.createElement("div");
@@ -1014,6 +1022,7 @@ function flyCoatPiece(fromEl, toEl, art, done) {
       return;
     }
     flyer.remove();
+    if (mine !== flyToken) return;
     done();
   };
   requestAnimationFrame(tick);
@@ -1021,6 +1030,8 @@ function flyCoatPiece(fromEl, toEl, art, done) {
 
 function flyToolToPatient(tool, btn, done) {
   const art = document.querySelector("#patientArt .patient-art") || document.getElementById("patientWrap");
+  if (!btn || !art) return;
+  const mine = flyToken;
   const from = btn.getBoundingClientRect();
   const to = art.getBoundingClientRect();
   const spot = careSpot(tool.id);
@@ -1049,6 +1060,7 @@ function flyToolToPatient(tool, btn, done) {
       return;
     }
     flyer.remove();
+    if (mine !== flyToken) return;
     done();
   };
   requestAnimationFrame(tick);

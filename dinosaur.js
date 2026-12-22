@@ -48,6 +48,7 @@ let jeepColor = "#ffd54a";
 let brushCount = 0;
 let nest = [];
 let feedOrder = [];
+let flyToken = 0;
 let hatched = [];
 let feedIndex = 0;
 let fed = [];
@@ -221,6 +222,7 @@ function playSceneVideo(src, caption, clip, next) {
 
 function setScreen(next) {
   if (window.ToddlerFlow) ToddlerFlow.cancel();
+  flyToken += 1;
   homeBtn.classList.toggle("hidden", next === "video");
   stopSceneVideo();
   busy = false;
@@ -640,6 +642,8 @@ function renderParty() {
 }
 
 function flyTo(fromEl, toEl, spot, art, done) {
+  if (!fromEl || !toEl) return;
+  const mine = flyToken;
   const from = fromEl.getBoundingClientRect();
   const to = toEl.getBoundingClientRect();
   const startX = from.left + from.width / 2;
@@ -664,6 +668,7 @@ function flyTo(fromEl, toEl, spot, art, done) {
       return;
     }
     flyer.remove();
+    if (mine !== flyToken) return;
     done();
   };
   requestAnimationFrame(tick);

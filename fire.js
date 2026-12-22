@@ -48,6 +48,7 @@ let ladderUp = false;
 let gearOrder = [];
 let flames = [];
 let rescueFriend = RESCUE_FRIENDS[0];
+let flyToken = 0;
 let lastRescue = "";
 let redStops = [2, 4];
 let rescuedBook = [];
@@ -218,6 +219,7 @@ function playSceneVideo(src, caption, clip, next) {
 
 function setScreen(next) {
   if (window.ToddlerFlow) ToddlerFlow.cancel();
+  flyToken += 1;
   homeBtn.classList.toggle("hidden", next === "video");
   stopSceneVideo();
   busy = false;
@@ -672,6 +674,8 @@ function sprayStream(spot) {
 }
 
 function flyTo(fromEl, toEl, spot, art, done) {
+  if (!fromEl || !toEl) return;
+  const mine = flyToken;
   const from = fromEl.getBoundingClientRect();
   const to = toEl.getBoundingClientRect();
   const startX = from.left + from.width / 2;
@@ -696,6 +700,7 @@ function flyTo(fromEl, toEl, spot, art, done) {
       return;
     }
     flyer.remove();
+    if (mine !== flyToken) return;
     done();
   };
   requestAnimationFrame(tick);
