@@ -174,6 +174,17 @@ function onTap(el, handler) {
   });
 }
 
+function onDrag(btn, target, handler) {
+  ToddlerDrag.bind(btn, {
+    target,
+    drop: handler,
+    miss: () => {
+      playBoing();
+      wiggle(btn);
+    },
+  });
+}
+
 function sparkle(x, y, color) {
   for (let i = 0; i < 10; i += 1) {
     const spark = document.createElement("div");
@@ -270,7 +281,7 @@ function renderGear() {
     <div class="gear-scene">
       <button class="prompt hear-btn" id="hearGear" type="button">${L(item.nameKm, item.nameEn)}</button>
       <div class="gear-main">
-        <div class="hero-stage" id="heroStage">
+        <div class="hero-stage drag-target" id="heroStage">
           <div class="hero-art">${drawBunnyWorn()}</div>
           <div class="wear-layer" id="wearLayer"></div>
         </div>
@@ -286,7 +297,7 @@ function renderGear() {
     btn.className = "tool-btn" + (gear.id === item.id ? " next" : "") + (worn.includes(gear.id) ? " used" : "");
     btn.type = "button";
     btn.innerHTML = `${gear.draw()}<span class="tool-name">${L(gear.nameKm, gear.nameEn)}</span>`;
-    onTap(btn, (event) => useGear(gear, btn, event));
+    onDrag(btn, "#heroStage", (event) => useGear(gear, btn, event));
     tray.appendChild(btn);
   });
   speak(item.clip);
@@ -410,7 +421,7 @@ function renderDig() {
     <div class="dig-scene">
       <button class="prompt hear-btn" id="hearDig" type="button">${L("ច្រាស", "Brush")}</button>
       <div class="dig-main">
-        <div class="hero-stage" id="heroStage">
+        <div class="hero-stage drag-target" id="heroStage">
           <div class="hero-art">${drawNest(brushCount)}</div>
         </div>
         <div class="tool-tray">
@@ -421,10 +432,10 @@ function renderDig() {
     </div>
   `;
   onTap(document.getElementById("hearDig"), () => speakTap("dino-brush"));
-  onTap(document.getElementById("brushBtn"), (event) => tapBrush(event));
-  onTap(document.getElementById("leafBtn"), (event) => {
+  onDrag(document.getElementById("brushBtn"), "#heroStage", (event) => tapBrush(event));
+  onDrag(document.getElementById("leafBtn"), "#heroStage", () => {
     playBoing();
-    wiggle(event.currentTarget);
+    wiggle(document.getElementById("leafBtn"));
     speak("dino-brush");
   });
   speak("dino-brush");
@@ -456,6 +467,7 @@ function renderHatch() {
   stage.innerHTML = `
     <div class="hatch-scene">
       <div class="prompt">${L("ពង", "Egg")}</div>
+      <div class="hero-stage drag-target" id="nestTarget">${drawNest(3)}</div>
       <div class="egg-row" id="eggRow"></div>
     </div>
   `;
@@ -465,7 +477,7 @@ function renderHatch() {
     btn.className = "egg-btn" + (hatched.includes(dino.id) ? " hatched" : " next");
     btn.type = "button";
     btn.innerHTML = hatched.includes(dino.id) ? drawBaby(dino) : drawEgg(dino.color);
-    onTap(btn, (event) => tapEgg(dino, btn, event));
+    onDrag(btn, "#nestTarget", (event) => tapEgg(dino, btn, event));
     row.appendChild(btn);
   });
   speak("dino-egg");
@@ -507,7 +519,7 @@ function renderFeed() {
     <div class="feed-scene">
       <button class="prompt hear-btn" id="hearFeed" type="button">${L("អាហារ", "Food")}</button>
       <div class="feed-main">
-        <div class="hero-stage" id="heroStage">
+        <div class="hero-stage drag-target" id="heroStage">
           <div class="hero-art">${drawBaby(dino)}</div>
         </div>
         <div class="tool-tray" id="toolTray"></div>
@@ -522,7 +534,7 @@ function renderFeed() {
     btn.className = "tool-btn" + (item.id === food.id ? " next" : "");
     btn.type = "button";
     btn.innerHTML = `${item.draw()}<span class="tool-name">${L(item.nameKm, item.nameEn)}</span>`;
-    onTap(btn, (event) => tapFood(item, btn, event));
+    onDrag(btn, "#heroStage", (event) => tapFood(item, btn, event));
     tray.appendChild(btn);
   });
   speak(dino.clip);
@@ -562,17 +574,32 @@ function renderPlay() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("ដាយណូស័រ", "Dinosaur")}</div>
-      <div class="dino-row" id="dinoRow"></div>
+      <div class="drag-board">
+        <div class="dino-row" id="dinoRow"></div>
+        <button class="tool-btn next" id="stompBtn" type="button">${pic("footprint")}<span class="tool-name">${L("ដាយណូស័រ", "Dinosaur")}</span></button>
+      </div>
     </div>
   `;
   const row = document.getElementById("dinoRow");
   nest.forEach((dino) => {
     const btn = document.createElement("button");
-    btn.className = "dino-btn" + (stomped.includes(dino.id) ? " stomped" : " next");
+    btn.className = "dino-btn drag-target" + (stomped.includes(dino.id) ? " stomped" : " next");
     btn.type = "button";
+    btn.dataset.id = dino.id;
     btn.innerHTML = drawBaby(dino);
-    onTap(btn, (event) => tapDino(dino, btn, event));
     row.appendChild(btn);
+  });
+  onDrag(document.getElementById("stompBtn"), ".dino-btn", (event) => {
+    const btn = [...document.querySelectorAll(".dino-btn")].find((card) => {
+      const box = card.getBoundingClientRect();
+      return event.clientX >= box.left - 20 && event.clientX <= box.right + 20 && event.clientY >= box.top - 20 && event.clientY <= box.bottom + 20;
+    });
+    const dino = nest.find((item) => btn && item.id === btn.dataset.id);
+    if (!dino || !btn) {
+      playBoing();
+      return;
+    }
+    tapDino(dino, btn, event);
   });
   speak("dino-play");
 }
@@ -599,17 +626,32 @@ function renderHug() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("ឱប", "Hug")}</div>
-      <div class="dino-row" id="dinoRow"></div>
+      <div class="drag-board">
+        <div class="dino-row" id="dinoRow"></div>
+        <button class="tool-btn next" id="hugBtn" type="button">${pic("heart")}<span class="tool-name">${L("ឱប", "Hug")}</span></button>
+      </div>
     </div>
   `;
   const row = document.getElementById("dinoRow");
   nest.forEach((dino) => {
     const btn = document.createElement("button");
-    btn.className = "dino-btn" + (hugged.includes(dino.id) ? " stomped" : " next");
+    btn.className = "dino-btn drag-target" + (hugged.includes(dino.id) ? " stomped" : " next");
     btn.type = "button";
+    btn.dataset.id = dino.id;
     btn.innerHTML = drawBaby(dino);
-    onTap(btn, (event) => tapHug(dino, btn, event));
     row.appendChild(btn);
+  });
+  onDrag(document.getElementById("hugBtn"), ".dino-btn", (event) => {
+    const btn = [...document.querySelectorAll(".dino-btn")].find((card) => {
+      const box = card.getBoundingClientRect();
+      return event.clientX >= box.left - 20 && event.clientX <= box.right + 20 && event.clientY >= box.top - 20 && event.clientY <= box.bottom + 20;
+    });
+    const dino = nest.find((item) => btn && item.id === btn.dataset.id);
+    if (!dino || !btn) {
+      playBoing();
+      return;
+    }
+    tapHug(dino, btn, event);
   });
   speak("dino-hug");
 }

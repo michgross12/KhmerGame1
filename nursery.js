@@ -104,6 +104,21 @@ function onTap(el, handler) {
   });
 }
 
+function onDrag(btn, target, handler) {
+  const zone = typeof target === "string" ? document.querySelector(target) : target;
+  if (zone) zone.classList.add("drag-target");
+  ToddlerDrag.bind(btn, {
+    target: zone,
+    drop: handler,
+    miss: () => {
+      playBoing();
+      btn.classList.remove("wiggle");
+      void btn.offsetWidth;
+      btn.classList.add("wiggle");
+    },
+  });
+}
+
 function sparkle(x, y) {
   for (let i = 0; i < 8; i += 1) {
     const spark = document.createElement("div");
@@ -164,13 +179,18 @@ function renderHello() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("គ្រូ", "Teacher")}</div>
-      <button class="hero-stage" id="teacherBtn" type="button">
-        <span class="hero-art">${pic("teacher")}</span>
-      </button>
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="teacherTarget">
+          <span class="hero-art">${pic("teacher")}</span>
+        </div>
+        <button class="egg-btn next" id="helloBtn" type="button">
+          ${pic("hello")}
+        </button>
+      </div>
     </div>
   `;
   speak("nursery-hello");
-  onTap(document.getElementById("teacherBtn"), (event) => {
+  onDrag(document.getElementById("helloBtn"), "#teacherTarget", (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("teacher", "word-teacher");
@@ -184,18 +204,23 @@ function renderPack() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("កាបូប", "Bag")}</div>
-      <div class="egg-row">
-        ${PACK.map((item) => `
-          <button class="egg-btn${item.id === next.id ? " next" : ""}${packed.includes(item.id) ? " hatched" : ""}" data-id="${item.id}" type="button">
-            ${pic(item.art)}
-          </button>
-        `).join("")}
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="packTarget">
+          <span class="hero-art">${pic("teacher")}</span>
+        </div>
+        <div class="egg-row">
+          ${PACK.map((item) => `
+            <button class="egg-btn${item.id === next.id ? " next" : ""}${packed.includes(item.id) ? " hatched" : ""}" data-id="${item.id}" type="button">
+              ${pic(item.art)}
+            </button>
+          `).join("")}
+        </div>
       </div>
     </div>
   `;
   speak(next.clip);
   stage.querySelectorAll("[data-id]").forEach((btn) => {
-    onTap(btn, (event) => {
+    onDrag(btn, "#packTarget", (event) => {
       const item = PACK.find((entry) => entry.id === btn.dataset.id);
       sparkle(event.clientX, event.clientY);
       if (item.id !== next.id) {
@@ -218,13 +243,18 @@ function renderGo() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("ទ្វារ", "Door")}</div>
-      <button class="hero-stage" id="doorBtn" type="button">
-        <span class="hero-art">${pic("pick-nursery")}</span>
-      </button>
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="doorTarget">
+          <span class="hero-art">${pic("pick-nursery")}</span>
+        </div>
+        <button class="egg-btn next" id="bagBtn" type="button">
+          ${pic("pack")}
+        </button>
+      </div>
     </div>
   `;
   speak("nursery-go");
-  onTap(document.getElementById("doorBtn"), (event) => {
+  onDrag(document.getElementById("bagBtn"), "#doorTarget", (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("school", "word-school");
@@ -236,13 +266,18 @@ function renderCoat() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("អាវ", "Coat")}</div>
-      <button class="hero-stage" id="coatBtn" type="button">
-        <span class="hero-art">${pic("coat")}</span>
-      </button>
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="coatTarget">
+          <span class="hero-art">${pic("teacher")}</span>
+        </div>
+        <button class="egg-btn next" id="coatBtn" type="button">
+          ${pic("coat")}
+        </button>
+      </div>
     </div>
   `;
   speak("nursery-coat");
-  onTap(document.getElementById("coatBtn"), (event) => {
+  onDrag(document.getElementById("coatBtn"), "#coatTarget", (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("coat", "word-coat");
@@ -256,18 +291,23 @@ function renderPlay() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("លេង", "Play")}</div>
-      <div class="egg-row">
-        ${PLAY.map((item) => `
-          <button class="egg-btn${item.id === next.id ? " next" : ""}${played.includes(item.id) ? " hatched" : ""}" data-id="${item.id}" type="button">
-            ${pic(item.art)}
-          </button>
-        `).join("")}
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="playTarget">
+          <span class="hero-art">${pic("teacher")}</span>
+        </div>
+        <div class="egg-row">
+          ${PLAY.map((item) => `
+            <button class="egg-btn${item.id === next.id ? " next" : ""}${played.includes(item.id) ? " hatched" : ""}" data-id="${item.id}" type="button">
+              ${pic(item.art)}
+            </button>
+          `).join("")}
+        </div>
       </div>
     </div>
   `;
   speak(next.clip);
   stage.querySelectorAll("[data-id]").forEach((btn) => {
-    onTap(btn, (event) => {
+    onDrag(btn, "#playTarget", (event) => {
       const item = PLAY.find((entry) => entry.id === btn.dataset.id);
       sparkle(event.clientX, event.clientY);
       if (item.id !== next.id) {
@@ -290,13 +330,18 @@ function renderSnack() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("ផ្លែប៉ោម", "Apple")}</div>
-      <button class="hero-stage" id="snackBtn" type="button">
-        <span class="hero-art">${pic("apple")}</span>
-      </button>
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="snackTarget">
+          <span class="hero-art">${pic("teacher")}</span>
+        </div>
+        <button class="egg-btn next" id="snackBtn" type="button">
+          ${pic("apple")}
+        </button>
+      </div>
     </div>
   `;
   speak("nursery-snack");
-  onTap(document.getElementById("snackBtn"), (event) => {
+  onDrag(document.getElementById("snackBtn"), "#snackTarget", (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("eat", "word-eat");
@@ -308,13 +353,18 @@ function renderBye() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("លាហើយ", "Bye")}</div>
-      <button class="hero-stage" id="byeBtn" type="button">
-        <span class="hero-art">${pic("teacher")}</span>
-      </button>
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="byeTarget">
+          <span class="hero-art">${pic("teacher")}</span>
+        </div>
+        <button class="egg-btn next" id="byeBtn" type="button">
+          ${pic("bye")}
+        </button>
+      </div>
     </div>
   `;
   speak("nursery-bye");
-  onTap(document.getElementById("byeBtn"), (event) => {
+  onDrag(document.getElementById("byeBtn"), "#byeTarget", (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("bye", "intro-bye");

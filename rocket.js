@@ -164,6 +164,17 @@ function onTap(el, handler) {
   });
 }
 
+function onDrag(btn, target, handler) {
+  ToddlerDrag.bind(btn, {
+    target,
+    drop: handler,
+    miss: () => {
+      playBoing();
+      wiggle(btn);
+    },
+  });
+}
+
 function sparkle(x, y, color) {
   for (let i = 0; i < 10; i += 1) {
     const spark = document.createElement("div");
@@ -262,7 +273,7 @@ function renderGear() {
     <div class="gear-scene">
       <button class="prompt hear-btn" id="hearGear" type="button">${L(item.nameKm, item.nameEn)}</button>
       <div class="gear-main">
-        <div class="hero-stage" id="heroStage">
+        <div class="hero-stage drag-target" id="heroStage">
           <div class="hero-art">${drawBunnyWorn()}</div>
           <div class="wear-layer" id="wearLayer"></div>
         </div>
@@ -278,7 +289,7 @@ function renderGear() {
     btn.className = "tool-btn" + (gear.id === item.id ? " next" : "");
     btn.type = "button";
     btn.innerHTML = `${gear.draw()}<span class="tool-name">${L(gear.nameKm, gear.nameEn)}</span>`;
-    onTap(btn, (event) => useGear(gear, btn, event));
+    onDrag(btn, "#heroStage", (event) => useGear(gear, btn, event));
     tray.appendChild(btn);
   });
   speak(item.clip);
@@ -323,7 +334,7 @@ function renderFuel() {
     <div class="fuel-scene">
       <button class="prompt hear-btn" id="hearFuel" type="button">${L("ប្រេង", "Fuel")}</button>
       <div class="fuel-main">
-        <div class="hero-stage" id="heroStage">
+        <div class="hero-stage drag-target" id="heroStage">
           <div class="hero-art">${drawRocket(fuel)}</div>
           <div class="fuel-gauge"><span style="width:${fuel * 33}%"></span></div>
         </div>
@@ -335,10 +346,10 @@ function renderFuel() {
     </div>
   `;
   onTap(document.getElementById("hearFuel"), () => speakTap("rocket-fuel"));
-  onTap(document.getElementById("fuelBtn"), (event) => addFuel(event));
-  onTap(document.getElementById("snackBtn"), (event) => {
+  onDrag(document.getElementById("fuelBtn"), "#heroStage", (event) => addFuel(event));
+  onDrag(document.getElementById("snackBtn"), "#heroStage", () => {
     playBoing();
-    wiggle(event.currentTarget);
+    wiggle(document.getElementById("snackBtn"));
     speak("rocket-fuel");
   });
   speak("rocket-fuel");
@@ -418,7 +429,7 @@ function renderSpace() {
     <div class="space-scene" id="spaceScene">
       <div class="prompt space-prompt">${L("ផ្កាយ", "Star")}</div>
       <div class="space-moon" id="spaceMoon" style="transform:scale(${0.4 + starIndex * 0.18})">${drawMoon(false)}</div>
-      <div class="space-rocket" id="spaceRocket" style="left:${8 + starIndex * 16}%">${drawRocket(3)}</div>
+      <div class="space-rocket drag-target" id="spaceRocket" style="left:${8 + starIndex * 16}%">${drawRocket(3)}</div>
     </div>
   `;
   const scene = document.getElementById("spaceScene");
@@ -430,7 +441,7 @@ function renderSpace() {
     btn.style.left = item.spot.x + "%";
     btn.style.top = item.spot.y + "%";
     btn.innerHTML = drawStar();
-    onTap(btn, (event) => tapStar(item, index, btn, event));
+    onDrag(btn, "#spaceRocket", (event) => tapStar(item, index, btn, event));
     scene.appendChild(btn);
   });
   speak("rocket-star");
@@ -480,10 +491,10 @@ function renderMoon() {
     <div class="moon-scene">
       <button class="prompt hear-btn" id="hearMoon" type="button">${prompt}</button>
       <div class="moon-main">
-        <div class="hero-stage" id="heroStage">
+        <div class="hero-stage drag-target" id="heroStage">
           <div class="hero-art">${drawMoon(flagPlanted)}</div>
           <div class="footprints" id="footprints">${"<span></span>".repeat(hops)}</div>
-          <button class="window-btn${flagPlanted && rocks >= 3 ? " next" : ""}" id="moonBunny" type="button">${drawBunny(true)}</button>
+          <button class="window-btn${flagPlanted && rocks >= 3 ? " next" : ""} drag-target" id="moonBunny" type="button">${drawBunny(true)}</button>
           <div id="rockLayer"></div>
         </div>
         <div class="tool-tray">
@@ -494,9 +505,8 @@ function renderMoon() {
     </div>
   `;
   onTap(document.getElementById("hearMoon"), () => speakTap(!flagPlanted ? "rocket-flag" : rocks < 3 ? "rocket-rock" : "rocket-hop"));
-  onTap(document.getElementById("flagBtn"), (event) => plantFlag(event));
-  onTap(document.getElementById("hopBtn"), (event) => hopBunny(event));
-  onTap(document.getElementById("moonBunny"), (event) => hopBunny(event));
+  onDrag(document.getElementById("flagBtn"), "#heroStage", (event) => plantFlag(event));
+  onDrag(document.getElementById("hopBtn"), "#moonBunny", (event) => hopBunny(event));
   if (flagPlanted && rocks < 3) paintRocks();
   speak(!flagPlanted ? "rocket-flag" : rocks < 3 ? "rocket-rock" : "rocket-hop");
 }
@@ -512,7 +522,7 @@ function paintRocks() {
     btn.style.left = spot.x + "%";
     btn.style.top = spot.y + "%";
     btn.innerHTML = drawRock(rockColors[index]);
-    onTap(btn, (event) => tapRock(index, btn, event));
+    onDrag(btn, "#moonBunny", (event) => tapRock(index, btn, event));
     layer.appendChild(btn);
   });
 }
@@ -595,10 +605,10 @@ function renderWave() {
       <div class="moon-main">
         <div class="hero-stage" id="heroStage">
           <div class="hero-art">${drawMoon(true)}</div>
-          <button class="window-btn next" id="waveBunny" type="button">${drawBunny(true)}</button>
+          <button class="window-btn next drag-target" id="waveBunny" type="button">${drawBunny(true)}</button>
         </div>
         <div class="tool-tray">
-          <button class="tool-btn next" id="waveBtn" type="button">${drawBunny(true)}<span class="tool-name">${L("គ្រវីដៃ", "Wave")}</span></button>
+          <button class="tool-btn next" id="waveBtn" type="button">${pic("hello")}<span class="tool-name">${L("គ្រវីដៃ", "Wave")}</span></button>
         </div>
       </div>
     </div>
@@ -617,8 +627,7 @@ function renderWave() {
       playSceneVideo("video/rocket-home.mp4", L("ផ្ទះ", "Home"), "rocket-home", () => setScreen("party"));
     }, 700);
   };
-  onTap(document.getElementById("waveBtn"), wave);
-  onTap(document.getElementById("waveBunny"), wave);
+  onDrag(document.getElementById("waveBtn"), "#waveBunny", wave);
   speak("rocket-wave");
 }
 

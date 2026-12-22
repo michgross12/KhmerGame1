@@ -225,6 +225,19 @@ function onTap(el, handler) {
   });
 }
 
+function onDrag(btn, target, handler) {
+  const zone = typeof target === "string" ? document.querySelector(target) : target;
+  if (zone) zone.classList.add("drag-target");
+  ToddlerDrag.bind(btn, {
+    target: typeof target === "string" ? target : zone,
+    drop: handler,
+    miss: () => {
+      playBoing();
+      wiggle(btn);
+    },
+  });
+}
+
 function sparkle(x, y, color) {
   for (let i = 0; i < 12; i += 1) {
     const spark = document.createElement("div");
@@ -486,14 +499,20 @@ function renderLobby() {
         ${drawBell()}
         <span class="lobby-label">${L("កណ្ដឹង", "Bell")}</span>
       </button>
-      <button class="lobby-btn lobby-desk" id="deskBtn" type="button">
+      <button class="lobby-btn lobby-desk drag-target" id="deskBtn" type="button">
         ${drawDesk()}
         <span class="lobby-label">${L("តុ", "Desk")}</span>
       </button>
+      ${lobbyStep === 0 ? `<button class="lobby-piece next" id="lobbyPiece" type="button">${pic("hello")}<span class="lobby-label">${L("សួស្តី", "Hello")}</span></button>` : ""}
     </div>
   `;
-  onTap(document.getElementById("doorsBtn"), (event) => tapDoors(event));
-  onTap(document.getElementById("bellBtn"), (event) => tapBell(event));
+  document.getElementById("doorsBtn").classList.add("drag-target");
+  if (lobbyStep === 0) {
+    onDrag(document.getElementById("lobbyPiece"), "#doorsBtn", (event) => tapDoors(event));
+  }
+  if (lobbyStep === 1) {
+    onDrag(document.getElementById("bellBtn"), "#deskBtn", (event) => tapBell(event));
+  }
   onTap(document.getElementById("deskBtn"), (event) => {
     sparkle(event.clientX, event.clientY, "#fff");
     playBoing();
@@ -555,18 +574,23 @@ function renderCheckup() {
   stage.innerHTML = `
     <div class="checkup">
       <button class="prompt hear-btn" id="hearDoc" type="button">${lines[checkupStep]}</button>
-      <button class="doctor-hero" id="doctorBtn" type="button">
+      <button class="doctor-hero drag-target" id="doctorBtn" type="button">
         ${drawDoctor()}
         <span class="lobby-label">${L("គ្រូពេទ្យ", "Doctor")}</span>
       </button>
+      ${checkupStep === 0 ? `<button class="tool-btn next" id="helloDoc" type="button">${pic("hello")}<span class="tool-name">${L("សួស្តី", "Hello")}</span></button>` : ""}
       ${checkupStep === 1 ? `<button class="tool-btn next" id="listenBtn" type="button">${drawStethoscope()}<span class="tool-name">${L("ស្តាប់", "Listen")}</span></button>` : ""}
       ${checkupStep === 2 ? `<button class="sticker-btn" id="docSticker" type="button">${drawStar("#fff")}${L("ស្ទីគ័រ", "Sticker")}</button>` : ""}
     </div>
   `;
   onTap(document.getElementById("hearDoc"), () => speakTap(lineClips[checkupStep]));
-  onTap(document.getElementById("doctorBtn"), (event) => tapDoctor(event));
+  if (checkupStep === 0) {
+    onDrag(document.getElementById("helloDoc"), "#doctorBtn", (event) => tapDoctor(event));
+  } else {
+    onTap(document.getElementById("doctorBtn"), (event) => tapDoctor(event));
+  }
   if (checkupStep === 1) {
-    onTap(document.getElementById("listenBtn"), (event) => {
+    onDrag(document.getElementById("listenBtn"), "#doctorBtn", (event) => {
       sparkle(event.clientX, event.clientY, "#ff8ab5");
       playHeartbeat();
       speak("heart-strong");
@@ -577,7 +601,7 @@ function renderCheckup() {
     });
   }
   if (checkupStep === 2) {
-    onTap(document.getElementById("docSticker"), () => {
+    onDrag(document.getElementById("docSticker"), "#doctorBtn", () => {
       speak("help-friends");
       waitThen(() => {
         setScreen("video");
@@ -631,7 +655,7 @@ function renderWash() {
   stage.innerHTML = `
     <div class="wash">
       <button class="prompt hear-btn" id="hearWash" type="button">${prompts[washStep]}</button>
-      <div class="wash-sink" id="washSink">${drawSink(washStep)}</div>
+      <div class="wash-sink drag-target" id="washSink">${drawSink(washStep)}</div>
       <div class="wash-tools">
         <button class="tool-btn${washStep === 0 ? " next" : ""}" id="soapHands" type="button">${drawSoap()}<span class="tool-name">${L("សាប៊ូ", "Soap")}</span></button>
         <button class="tool-btn${washStep === 1 ? " next" : ""}" id="waterHands" type="button">${drawDrops()}<span class="tool-name">${L("ទឹក", "Water")}</span></button>
@@ -640,9 +664,9 @@ function renderWash() {
     </div>
   `;
   onTap(document.getElementById("hearWash"), () => speakTap(clips[washStep]));
-  onTap(document.getElementById("soapHands"), (event) => tapWash(0, event));
-  onTap(document.getElementById("waterHands"), (event) => tapWash(1, event));
-  onTap(document.getElementById("towelHands"), (event) => tapWash(2, event));
+  onDrag(document.getElementById("soapHands"), "#washSink", (event) => tapWash(0, event));
+  onDrag(document.getElementById("waterHands"), "#washSink", (event) => tapWash(1, event));
+  onDrag(document.getElementById("towelHands"), "#washSink", (event) => tapWash(2, event));
   speak(clips[washStep]);
 }
 
@@ -680,7 +704,7 @@ function renderCoat() {
   stage.innerHTML = `
     <div class="coat">
       <button class="prompt hear-btn" id="hearCoat" type="button">${prompt}</button>
-      <button class="doctor-hero" id="coatDoctor" type="button">
+      <button class="doctor-hero drag-target" id="coatDoctor" type="button">
         ${drawDoctor()}
         <span class="lobby-label">${L("គ្រូពេទ្យ", "Doctor")}</span>
       </button>
@@ -691,8 +715,8 @@ function renderCoat() {
     </div>
   `;
   onTap(document.getElementById("hearCoat"), () => speakTap(clip));
-  onTap(document.getElementById("coatBtn"), (event) => tapCoat(0, event));
-  onTap(document.getElementById("scopeBtn"), (event) => tapCoat(1, event));
+  onDrag(document.getElementById("coatBtn"), "#coatDoctor", (event) => tapCoat(0, event));
+  onDrag(document.getElementById("scopeBtn"), "#coatDoctor", (event) => tapCoat(1, event));
   onTap(document.getElementById("coatDoctor"), () => speak(clip));
   speak(clip);
 }
@@ -756,6 +780,7 @@ function renderWaiting() {
         ${left === 3 ? L("មិត្ត", "Friends") : L("មិត្ត", "Friends")}
       </button>
       <div class="patient-row" id="patientRow"></div>
+      <div class="bed drag-target" id="waitBed">${L("គ្រែ", "Bed")}</div>
       <div class="chart">
         <div class="chart-label">${L("ស្ទីគ័រ", "Stickers")} ${stickers.length}</div>
         <div class="chart-stickers" id="chartStickers"></div>
@@ -779,7 +804,8 @@ function renderWaiting() {
       badge.innerHTML = drawStar(STICKER_COLORS[index % STICKER_COLORS.length]);
       btn.appendChild(badge);
     }
-    onTap(btn, (event) => choosePatient(patient, btn, event));
+    if (patient.helped) onTap(btn, (event) => choosePatient(patient, btn, event));
+    else onDrag(btn, "#waitBed", (event) => choosePatient(patient, btn, event));
     row.appendChild(btn);
   });
   paintChart();
@@ -827,7 +853,7 @@ function renderExam() {
         ${nm(tool)}
       </button>
       <div class="exam-main">
-        <button class="bed" id="bed" type="button">
+        <button class="bed drag-target" id="bed" type="button">
           <span class="bed-window"></span>
           <span class="bed-pillow"></span>
           <span class="patient-wrap" id="patientWrap">
@@ -872,7 +898,7 @@ function paintTools() {
     btn.className = "tool-btn" + (tool.id === needed.id ? " next" : "");
     btn.type = "button";
     btn.innerHTML = `${tool.draw()}<span class="tool-name">${nm(tool)}</span>`;
-    onTap(btn, (event) => useTool(tool, btn, event));
+    onDrag(btn, "#bed", (event) => useTool(tool, btn, event));
     tray.appendChild(btn);
   });
 }
@@ -1089,7 +1115,7 @@ function finishPatient() {
     btn.className = "sticker-btn next";
     btn.type = "button";
     btn.innerHTML = drawStar(color);
-    onTap(btn, () => chooseSticker(color));
+    onDrag(btn, "#bed", () => chooseSticker(color));
     tray.appendChild(btn);
   });
   playHappy();

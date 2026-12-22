@@ -145,8 +145,18 @@ h1 {
 
 .waiting {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
   gap: 12px;
+}
+
+#waitBed {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(22px, 3vw, 32px);
+  background: #fff;
+  border-radius: 24px;
 }
 
 .prompt {
@@ -777,6 +787,32 @@ body.hints-on .tool-tray.sticker-pick .sticker-btn.next {
   left: 50%;
   top: 12px;
   transform: translateX(-50%);
+}
+
+.lobby-piece {
+  position: absolute;
+  left: 34%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: min(18vw, 130px);
+  height: min(18vw, 130px);
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font: inherit;
+  touch-action: none;
+}
+
+.lobby-piece img.game-pic {
+  width: min(14vw, 92px);
+  height: min(14vw, 92px);
+  object-fit: contain;
 }
 
 .checkup .doctor-hero {

@@ -96,6 +96,21 @@ function onTap(el, handler) {
   });
 }
 
+function onDrag(btn, target, handler) {
+  const zone = typeof target === "string" ? document.querySelector(target) : target;
+  if (zone) zone.classList.add("drag-target");
+  ToddlerDrag.bind(btn, {
+    target: zone,
+    drop: handler,
+    miss: () => {
+      playBoing();
+      btn.classList.remove("wiggle");
+      void btn.offsetWidth;
+      btn.classList.add("wiggle");
+    },
+  });
+}
+
 function sparkle(x, y) {
   for (let i = 0; i < 8; i += 1) {
     const spark = document.createElement("div");
@@ -165,7 +180,7 @@ function renderGear() {
     <div class="gear-scene">
       <div class="prompt">${L("អាវគ្រប", "Cape")}</div>
       <div class="gear-main">
-        <div class="hero-stage" id="heroBody">
+        <div class="hero-stage drag-target" id="heroBody">
           <div class="hero-art">${pic(heroArt())}</div>
         </div>
         <div class="tool-tray">
@@ -181,7 +196,7 @@ function renderGear() {
   `;
   speak(next.clip);
   stage.querySelectorAll("[data-id]").forEach((btn) => {
-    onTap(btn, (event) => {
+    onDrag(btn, "#heroBody", (event) => {
       const item = GEAR.find((entry) => entry.id === btn.dataset.id);
       sparkle(event.clientX, event.clientY);
       if (item.id !== next.id) {
@@ -204,13 +219,19 @@ function renderFly() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("ហោះ", "Fly")}</div>
-      <button class="hero-stage" id="flyBtn" type="button">
-        <span class="hero-art">${pic("pick-hero")}</span>
-      </button>
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="skyTarget">
+          <span class="hero-art">${pic("pick-hero")}</span>
+        </div>
+        <button class="tool-btn next" id="flyBtn" type="button">
+          ${pic("hero-bunny")}
+          <span class="tool-name">${L("ហោះ", "Fly")}</span>
+        </button>
+      </div>
     </div>
   `;
   speak("hero-fly");
-  onTap(document.getElementById("flyBtn"), (event) => {
+  onDrag(document.getElementById("flyBtn"), "#skyTarget", (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("fly", "word-fly");
@@ -222,13 +243,19 @@ function renderPuppy() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("ឆ្កែ", "Dog")}</div>
-      <button class="hero-stage" id="puppyBtn" type="button">
-        <span class="hero-art">${pic("puppy")}</span>
-      </button>
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="puppyTarget">
+          <span class="hero-art">${pic("puppy")}</span>
+        </div>
+        <button class="tool-btn next" id="puppyCape" type="button">
+          ${pic("hero-cape")}
+          <span class="tool-name">${L("អាវគ្រប", "Cape")}</span>
+        </button>
+      </div>
     </div>
   `;
   speak("hero-puppy");
-  onTap(document.getElementById("puppyBtn"), (event) => {
+  onDrag(document.getElementById("puppyCape"), "#puppyTarget", (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
     ToddlerVocab.show("dog");
@@ -241,13 +268,19 @@ function renderKitten() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("ឆ្មា", "Cat")}</div>
-      <button class="hero-stage" id="kittenBtn" type="button">
-        <span class="hero-art">${pic("kitten")}</span>
-      </button>
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="kittenTarget">
+          <span class="hero-art">${pic("kitten")}</span>
+        </div>
+        <button class="tool-btn next" id="kittenCape" type="button">
+          ${pic("hero-cape")}
+          <span class="tool-name">${L("អាវគ្រប", "Cape")}</span>
+        </button>
+      </div>
     </div>
   `;
   speak("hero-kitten");
-  onTap(document.getElementById("kittenBtn"), (event) => {
+  onDrag(document.getElementById("kittenCape"), "#kittenTarget", (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
     ToddlerVocab.show("cat");
@@ -260,13 +293,19 @@ function renderWave() {
   stage.innerHTML = `
     <div class="play-scene">
       <div class="prompt">${L("គ្រវីដៃ", "Wave")}</div>
-      <button class="hero-stage" id="waveBtn" type="button">
-        <span class="hero-art">${pic("hero-bunny")}</span>
-      </button>
+      <div class="drag-board">
+        <div class="hero-stage drag-target" id="waveTarget">
+          <span class="hero-art">${pic("hero-bunny")}</span>
+        </div>
+        <button class="tool-btn next" id="waveBtn" type="button">
+          ${pic("hello")}
+          <span class="tool-name">${L("គ្រវីដៃ", "Wave")}</span>
+        </button>
+      </div>
     </div>
   `;
   speak("hero-wave");
-  onTap(document.getElementById("waveBtn"), (event) => {
+  onDrag(document.getElementById("waveBtn"), "#waveTarget", (event) => {
     sparkle(event.clientX, event.clientY);
     playHappy();
     teach("happy", "word-happy");

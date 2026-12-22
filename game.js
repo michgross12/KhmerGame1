@@ -238,6 +238,17 @@ function onTap(el, handler) {
   });
 }
 
+function onDrag(btn, target, handler) {
+  ToddlerDrag.bind(btn, {
+    target,
+    drop: handler,
+    miss: () => {
+      playBoing();
+      wiggle(btn);
+    },
+  });
+}
+
 function sparkle(x, y, color) {
   for (let i = 0; i < 10; i += 1) {
     const spark = document.createElement("div");
@@ -461,7 +472,7 @@ function renderKitchen() {
         <span class="roman">${subOf(recipe)}</span>
       </div>
       <div class="ingredient-row" id="ingredientRow"></div>
-      <button class="bowl" id="bowl" type="button">
+      <button class="bowl drag-target" id="bowl" type="button">
         <div class="bowl-dish">
           <div class="bowl-contents" id="bowlContents"></div>
         </div>
@@ -477,7 +488,7 @@ function renderKitchen() {
     btn.type = "button";
     btn.dataset.id = item.id;
     btn.innerHTML = `${item.draw()}<span class="khmer">${wordOf(item)}</span><span class="roman">${subOf(item)}</span>`;
-    onTap(btn, (event) => addIngredient(item, btn, event));
+    onDrag(btn, "#bowl", (event) => addIngredient(item, btn, event));
     row.appendChild(btn);
   });
   onTap(document.getElementById("bowl"), (event) => tapBowl(event));
@@ -560,7 +571,7 @@ function renderWordsGame() {
   }
   stage.innerHTML = `
     <div class="match-game">
-      <button class="prompt hear-btn" id="hearWord" type="button">
+      <button class="prompt hear-btn drag-target" id="hearWord" type="button">
         <span class="khmer">${wordOf(wordTarget)}</span>
         <span class="roman">${subOf(wordTarget)}</span>
       </button>
@@ -574,7 +585,7 @@ function renderWordsGame() {
     btn.className = "animal-card";
     btn.type = "button";
     btn.innerHTML = `${item.draw()}<span class="khmer">${wordOf(item)}</span>`;
-    onTap(btn, (event) => {
+    onDrag(btn, "#hearWord", (event) => {
       unlockAudio();
       sparkle(event.clientX, event.clientY, "#ffe27a");
       if (item.id === wordTarget.id) {
@@ -608,7 +619,7 @@ function renderFarm() {
         <span class="khmer">${L("កសិដ្ឋាន", "Farm")}</span>
         <span class="roman">${L("Animals", "សត្វ")}</span>
       </div>
-      <button class="barn" id="barn" type="button">
+      <button class="barn drag-target" id="barn" type="button">
         ${drawBarn()}
         <span class="khmer">${L("ផ្ទះ", "Home")}</span>
       </button>
@@ -622,7 +633,7 @@ function renderFarm() {
     btn.innerHTML = friend.draw();
     btn.style.left = 3 + (index % 4) * 15 + Math.random() * 3 + "%";
     btn.style.top = 26 + Math.floor(index / 4) * 24 + Math.random() * 3 + "%";
-    onTap(btn, (event) => moveAnimalHome(friend, btn, event));
+    onDrag(btn, "#barn", (event) => moveAnimalHome(friend, btn, event));
     farm.appendChild(btn);
   });
   playClip("farm");
@@ -730,7 +741,7 @@ function renderCountGame() {
         <span class="roman">${L(String(countTarget), number.khmer)}</span>
       </button>
       <div class="count-row" id="countRow"></div>
-      <button class="basket" id="basket" type="button">
+      <button class="basket drag-target" id="basket" type="button">
         <div class="basket-contents" id="basketContents"></div>
         <span class="khmer">${L("រាប់", "Count")}</span>
       </button>
@@ -743,7 +754,7 @@ function renderCountGame() {
     btn.className = "apple-btn";
     btn.type = "button";
     btn.innerHTML = countFruit.draw();
-    onTap(btn, (event) => addAppleToBasket(btn, event));
+    onDrag(btn, "#basket", (event) => addAppleToBasket(btn, event));
     row.appendChild(btn);
   }
   playClip(number.id);
@@ -802,7 +813,7 @@ function renderColors() {
   stage.innerHTML = `
     <div class="match-game">
       <div class="prompt" id="prompt"></div>
-      <div class="target" id="target"></div>
+      <div class="target drag-target" id="target"></div>
       <div class="choice-row" id="choiceRow"></div>
     </div>
   `;
@@ -814,7 +825,7 @@ function renderColors() {
     btn.type = "button";
     btn.style.background = color.hex;
     btn.setAttribute("aria-label", color.english);
-    onTap(btn, (event) => {
+    onDrag(btn, "#target", (event) => {
       unlockAudio();
       sparkle(event.clientX, event.clientY, color.hex);
       if (color.id === targetColor.id) {

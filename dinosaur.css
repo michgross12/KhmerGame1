@@ -173,7 +173,8 @@ h1 { margin: 0; font-size: clamp(22px, 3.2vw, 36px); }
   min-height: 110px;
 }
 
-.tool-btn svg { width: min(12vw, 78px); height: min(12vw, 78px); }
+.tool-btn svg,
+.tool-btn img.game-pic { width: min(12vw, 78px); height: min(12vw, 78px); object-fit: contain; }
 .tool-btn .tool-name { font-size: clamp(18px, 2.2vw, 26px); }
 body.hints-on .tool-btn.next { outline: 8px solid #ffd54a; animation: pulse 0.9s ease infinite; }
 .tool-btn.used { opacity: 0.45; }
@@ -274,8 +275,13 @@ body.hints-on .tool-btn.next { outline: 8px solid #ffd54a; animation: pulse 0.9s
 
 .hatch-scene {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   gap: 12px;
+}
+
+.hatch-scene .hero-stage {
+  min-height: 120px;
+  max-height: 180px;
 }
 
 .egg-row, .dino-row {
@@ -291,6 +297,15 @@ body.hints-on .tool-btn.next { outline: 8px solid #ffd54a; animation: pulse 0.9s
   min-height: 220px;
   box-shadow: var(--shadow);
 }
+.egg-btn img.game-pic,
+.dino-btn img.game-pic {
+  width: min(22vw, 180px);
+  height: min(20vw, 160px);
+  object-fit: contain;
+}
+.play-scene .drag-board { min-height: 0; height: 100%; }
+.play-scene .drag-board .dino-row { min-height: 0; }
+.play-scene .drag-board .tool-btn { min-height: 140px; }
 body.hints-on .egg-btn.next, body.hints-on .dino-btn.next { outline: 8px solid #ffd54a; animation: pulse 0.9s ease infinite; }
 .egg-btn.hatched, .dino-btn.fed, .dino-btn.stomped { outline: 8px solid #5ad36a; }
 

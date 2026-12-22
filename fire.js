@@ -171,6 +171,17 @@ function onTap(el, handler) {
   });
 }
 
+function onDrag(btn, target, handler) {
+  ToddlerDrag.bind(btn, {
+    target,
+    drop: handler,
+    miss: () => {
+      playBoing();
+      wiggle(btn);
+    },
+  });
+}
+
 function sparkle(x, y, color) {
   for (let i = 0; i < 10; i += 1) {
     const spark = document.createElement("div");
@@ -265,7 +276,7 @@ function renderGear() {
     <div class="gear-scene">
       <button class="prompt hear-btn" id="hearGear" type="button">${L(item.nameKm, item.nameEn)}</button>
       <div class="gear-main">
-        <div class="hero-stage" id="heroStage">
+        <div class="hero-stage drag-target" id="heroStage">
           <div class="hero-art">${drawBearWorn()}</div>
           <div class="wear-layer" id="wearLayer"></div>
         </div>
@@ -281,7 +292,7 @@ function renderGear() {
     btn.className = "tool-btn" + (gear.id === item.id ? " next" : "") + (worn.includes(gear.id) ? " used" : "");
     btn.type = "button";
     btn.innerHTML = `${gear.draw()}<span class="tool-name">${L(gear.nameKm, gear.nameEn)}</span>`;
-    onTap(btn, (event) => useGear(gear, btn, event));
+    onDrag(btn, "#heroStage", (event) => useGear(gear, btn, event));
     tray.appendChild(btn);
   });
   speak(item.clip);
@@ -455,7 +466,7 @@ function renderHose() {
     <div class="hose-scene">
       <button class="prompt hear-btn" id="hearHose" type="button">${L("ភ្លើង", "Fire")}</button>
       <div class="hose-main">
-        <div class="house-stage" id="houseStage">
+        <div class="house-stage drag-target" id="houseStage">
           <div class="house-art">${drawHouse(true)}</div>
         </div>
         <div class="tool-tray">
@@ -474,19 +485,18 @@ function renderHose() {
     btn.style.left = item.spot.x - 8 + "%";
     btn.style.top = item.spot.y - 12 + "%";
     btn.innerHTML = drawFlame();
-    onTap(btn, (event) => tapFlame(item, index, btn, event));
     house.appendChild(btn);
   });
   onTap(document.getElementById("hearHose"), () => speakTap("fire-tap-flame"));
-  onTap(document.getElementById("hoseBtn"), (event) => {
+  onDrag(document.getElementById("hoseBtn"), "#houseStage", (event) => {
     const flameBtn = document.querySelector(".flame-btn.next");
     const flame = flames[flameIndex];
     if (flameBtn && flame) tapFlame(flame, flameIndex, flameBtn, event);
     else speak("fire-hose-tool");
   });
-  onTap(document.getElementById("waterBtn"), (event) => {
+  onDrag(document.getElementById("waterBtn"), "#houseStage", () => {
     playBoing();
-    wiggle(event.currentTarget);
+    wiggle(document.getElementById("waterBtn"));
     speak("fire-tap-flame");
   });
   speak("fire-tap-flame");
@@ -534,10 +544,11 @@ function renderRescue() {
     <div class="rescue-scene">
       <button class="prompt hear-btn" id="hearRescue" type="button">${prompt}</button>
       <div class="rescue-main">
-        <div class="house-stage" id="houseStage">
+        <div class="house-stage drag-target" id="houseStage">
           <div class="house-art">${drawHouse(false)}</div>
           ${ladderUp ? `<div class="ladder-up">${drawLadder()}</div>` : ""}
           <button class="window-btn${ladderUp ? " next" : ""}" id="bunnyBtn" type="button">${rescueFriend.draw()}</button>
+          ${ladderUp ? `<div class="safe-spot drag-target" id="safeSpot"></div>` : ""}
         </div>
         <div class="tool-tray">
           <button class="tool-btn${ladderUp ? " used" : " next"}" id="ladderBtn" type="button">${drawLadder()}<span class="tool-name">${L("ជណ្ដើរ", "Ladder")}</span></button>
@@ -546,8 +557,9 @@ function renderRescue() {
     </div>
   `;
   onTap(document.getElementById("hearRescue"), () => speakTap(ladderUp ? rescueFriend.clip : "fire-ladder"));
-  onTap(document.getElementById("bunnyBtn"), (event) => saveBunny(event));
-  onTap(document.getElementById("ladderBtn"), (event) => raiseLadder(event));
+  if (ladderUp) onDrag(document.getElementById("bunnyBtn"), "#safeSpot", (event) => saveBunny(event));
+  else onTap(document.getElementById("bunnyBtn"), (event) => saveBunny(event));
+  onDrag(document.getElementById("ladderBtn"), "#houseStage", (event) => raiseLadder(event));
   speak(ladderUp ? rescueFriend.clip : "fire-ladder");
 }
 
@@ -599,7 +611,7 @@ function renderBlanket() {
     <div class="rescue-scene">
       <button class="prompt hear-btn" id="hearBlanket" type="button">${L("ភួយ", "Blanket")}</button>
       <div class="rescue-main">
-        <div class="house-stage" id="houseStage">
+        <div class="house-stage drag-target" id="houseStage">
           <div class="house-art">${drawHouse(false)}</div>
           <button class="window-btn" id="friendSafe" type="button">${rescueFriend.draw()}</button>
         </div>
@@ -610,7 +622,7 @@ function renderBlanket() {
     </div>
   `;
   onTap(document.getElementById("hearBlanket"), () => speakTap("fire-blanket"));
-  onTap(document.getElementById("blanketBtn"), (event) => {
+  onDrag(document.getElementById("blanketBtn"), "#houseStage", (event) => {
     if (busy) return;
     busy = true;
     sparkle(event.clientX, event.clientY, "#7ad0ff");

@@ -298,6 +298,14 @@ body.hints-on .tool-btn.next {
 .gift-stage.bounce { animation: bounce 0.45s ease; }
 body.hints-on .house-card.next { outline: 8px solid #ffd54a; animation: pulse 0.9s ease infinite; }
 
+#giftDrag {
+  position: absolute;
+  right: 16px;
+  top: 16%;
+  width: min(22vw, 140px);
+  z-index: 3;
+}
+
 .sleigh-craft {
   position: absolute;
   left: 8%;

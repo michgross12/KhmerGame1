@@ -171,6 +171,19 @@ function onTap(el, handler) {
   });
 }
 
+function onDrag(btn, target, handler) {
+  const zone = typeof target === "string" ? document.querySelector(target) : target;
+  if (zone) zone.classList.add("drag-target");
+  ToddlerDrag.bind(btn, {
+    target: zone,
+    drop: handler,
+    miss: () => {
+      playBoing();
+      wiggle(btn);
+    },
+  });
+}
+
 function sparkle(x, y, color) {
   for (let i = 0; i < 8; i += 1) {
     const spark = document.createElement("div");
@@ -266,7 +279,7 @@ function renderTree() {
     <div class="tree-scene">
       <button class="prompt hear-btn" id="hearTree" type="button">${L(ornament.name, ornament.nameEn)}</button>
       <div class="tree-main">
-        <div class="tree-stage glow-${hung.length}" id="treeStage">
+        <div class="tree-stage drag-target glow-${hung.length}" id="treeStage">
           <div class="tree-art">${drawTree()}</div>
           <div class="hang-layer" id="hangLayer"></div>
         </div>
@@ -297,7 +310,7 @@ function paintOrnaments() {
     btn.className = "tool-btn" + (item.id === needed.id ? " next" : "");
     btn.type = "button";
     btn.innerHTML = `${item.draw()}<span class="tool-name">${L(item.name, item.nameEn)}</span>`;
-    onTap(btn, (event) => useOrnament(item, btn, event));
+    onDrag(btn, "#treeStage", (event) => useOrnament(item, btn, event));
     tray.appendChild(btn);
   });
 }
@@ -338,7 +351,7 @@ function renderStarTop() {
     <div class="tree-scene">
       <button class="prompt hear-btn" id="hearStar" type="button">${L("ផ្កាយ", "Star")}</button>
       <div class="tree-main">
-        <div class="tree-stage glow-5" id="treeStage">
+        <div class="tree-stage drag-target glow-5" id="treeStage">
           <div class="tree-art">${drawTree()}</div>
           <div class="hang-layer" id="hangLayer"></div>
         </div>
@@ -350,7 +363,7 @@ function renderStarTop() {
   `;
   paintHangs();
   onTap(document.getElementById("hearStar"), () => speakTap("xmas-star-top"));
-  onTap(document.getElementById("starBtn"), (event) => {
+  onDrag(document.getElementById("starBtn"), "#treeStage", (event) => {
     if (busy) return;
     busy = true;
     sparkle(event.clientX, event.clientY, "#ffe27a");
@@ -375,7 +388,7 @@ function renderWrap() {
     <div class="wrap-scene">
       <button class="prompt hear-btn" id="hearWrap" type="button">${L(step.name, step.nameEn)}</button>
       <div class="wrap-main">
-        <div class="gift-stage" id="giftStage">
+        <div class="gift-stage drag-target" id="giftStage">
           <div class="gift-art">${drawGift()}</div>
         </div>
         <div class="tool-tray" id="toolTray"></div>
@@ -389,7 +402,7 @@ function renderWrap() {
     btn.className = "tool-btn" + (item.id === step.id ? " next" : "");
     btn.type = "button";
     btn.innerHTML = `${item.draw()}<span class="tool-name">${L(item.name, item.nameEn)}</span>`;
-    onTap(btn, (event) => useWrap(item, btn, event));
+    onDrag(btn, "#giftStage", (event) => useWrap(item, btn, event));
     tray.appendChild(btn);
   });
   const giftColor = ToddlerColor.idForHex(giftColors[wrapIndex]);
@@ -446,6 +459,7 @@ function renderSleigh() {
     <div class="sleigh-scene">
       <div class="prompt sleigh-prompt">${house ? L(house.name, house.nameEn) : L("អំណោយ", "Present")}</div>
       <div class="sleigh-craft" id="sleighCraft" style="left:${8 + houseIndex * 22}%">${drawSleigh()}</div>
+      <button class="tool-btn next" id="giftDrag" type="button">${drawGift()}<span class="tool-name">${L("អំណោយ", "Present")}</span></button>
       <div class="house-row" id="houseRow"></div>
       <button class="go-btn" id="goBtn" type="button">${L("ទៅ", "Go")}</button>
     </div>
@@ -456,8 +470,19 @@ function renderSleigh() {
     btn.className = "house-card" + (delivered.includes(item.id) ? " done" : "") + (index === houseIndex ? " next" : "");
     btn.type = "button";
     btn.innerHTML = `${drawHouse(item.id, delivered.includes(item.id))}<span>${L(item.name, item.nameEn)}</span>`;
-    onTap(btn, (event) => tapHouse(item, index, btn, event));
     row.appendChild(btn);
+  });
+  onDrag(document.getElementById("giftDrag"), ".house-card", (event) => {
+    const btn = [...document.querySelectorAll(".house-card")].find((card) => {
+      const box = card.getBoundingClientRect();
+      return event.clientX >= box.left - 20 && event.clientX <= box.right + 20 && event.clientY >= box.top - 20 && event.clientY <= box.bottom + 20;
+    });
+    if (!btn) {
+      playBoing();
+      return;
+    }
+    const index = [...document.querySelectorAll(".house-card")].indexOf(btn);
+    tapHouse(houses[index], index, btn, event);
   });
   onTap(document.getElementById("goBtn"), () => {
     playHappy();

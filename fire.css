@@ -369,6 +369,15 @@ body.hints-on .flame-btn.next { filter: drop-shadow(0 0 12px #ffd54a); }
   transform: translate(-50%, -50%);
   background: transparent;
 }
+.safe-spot {
+  position: absolute;
+  left: 28%;
+  right: 28%;
+  bottom: 6%;
+  height: 22%;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.28);
+}
 body.hints-on .window-btn.next { outline: 8px solid #ffd54a; border-radius: 24px; animation: pulse 0.9s ease infinite; }
 
 .party {

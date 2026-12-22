@@ -1,56 +1,77 @@
 // Story videos pause partway. A tap on the glowing thing lets the rest of the video play.
 (function () {
   const BEATS = {
-    "drive-to-hospital.mp4": { at: 0.8, x: 42, y: 58, clip: "video-tap-car", km: "ឡាន", en: "Car" },
-    "arrive-hospital.mp4": { at: 0.8, x: 28, y: 58, clip: "video-tap-car", km: "ឡាន", en: "Car" },
-    "meet-doctor.mp4": { at: 0.8, x: 32, y: 40, clip: "video-tap-doctor", km: "គ្រូពេទ្យ", en: "Doctor" },
-    "wash-hands.mp4": { at: 0.8, x: 50, y: 68, clip: "video-tap-hands", km: "ដៃ", en: "Hands" },
-    "doctor-coat.mp4": { at: 0.8, x: 50, y: 58, clip: "video-tap-doctor", km: "គ្រូពេទ្យ", en: "Doctor" },
-    "exam-room.mp4": { at: 0.8, x: 78, y: 58, clip: "video-tap-doctor", km: "គ្រូពេទ្យ", en: "Doctor" },
-    "bandage-arm.mp4": { at: 0.8, x: 42, y: 62, clip: "video-tap-bandage", km: "បង់រុំ", en: "Bandage" },
-    "patient-better.mp4": { at: 0.8, x: 64, y: 58, clip: "video-tap-bear", km: "ខ្លាឃ្មុំ", en: "Bear" },
-    "all-better.mp4": { at: 0.8, x: 40, y: 62, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
-    "goodbye-wave.mp4": { at: 0.8, x: 28, y: 58, clip: "video-tap-bear", km: "ខ្លាឃ្មុំ", en: "Bear" },
-    "christmas-morning.mp4": { at: 0.8, x: 28, y: 48, clip: "video-tap-window", km: "បង្អួច", en: "Window" },
-    "tree-lights.mp4": { at: 0.8, x: 62, y: 42, clip: "video-tap-tree", km: "ដើមឈើ", en: "Tree" },
-    "wrap-presents.mp4": { at: 0.8, x: 48, y: 68, clip: "video-tap-present", km: "អំណោយ", en: "Present" },
-    "santa-sleigh.mp4": { at: 0.8, x: 62, y: 28, clip: "video-tap-sleigh", km: "រទេះ", en: "Sleigh" },
-    "deliver-gifts.mp4": { at: 0.8, x: 32, y: 46, clip: "video-tap-present", km: "អំណោយ", en: "Present" },
-    "christmas-party.mp4": { at: 0.8, x: 42, y: 58, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
-    "fire-station.mp4": { at: 0.8, x: 52, y: 46, clip: "video-tap-fire-engine", km: "ឡានទឹក", en: "Fire" },
-    "fire-drive.mp4": { at: 0.75, x: 58, y: 50, clip: "video-tap-fire-engine", km: "ឡានទឹក", en: "Fire" },
-    "fire-hose.mp4": { at: 0.7, x: 28, y: 52, clip: "video-tap-hose", km: "ទុយោ", en: "Hose" },
-    "fire-rescue.mp4": { at: 0.8, x: 36, y: 46, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
-    "fire-safe.mp4": { at: 0.8, x: 48, y: 56, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
-    "fire-party.mp4": { at: 0.8, x: 40, y: 56, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
-    "rocket-ready.mp4": { at: 0.8, x: 72, y: 46, clip: "video-tap-rocket", km: "រ៉ុក្កែត", en: "Rocket" },
-    "rocket-launch.mp4": { at: 0.7, x: 50, y: 40, clip: "video-tap-rocket", km: "រ៉ុក្កែត", en: "Rocket" },
-    "rocket-space.mp4": { at: 0.8, x: 40, y: 52, clip: "video-tap-rocket", km: "រ៉ុក្កែត", en: "Rocket" },
-    "rocket-moon.mp4": { at: 0.8, x: 38, y: 50, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
-    "rocket-home.mp4": { at: 0.8, x: 36, y: 40, clip: "video-tap-rocket", km: "រ៉ុក្កែត", en: "Rocket" },
-    "farm-home.mp4": { at: 0.8, x: 48, y: 52, clip: "video-tap-cow", km: "គោ", en: "Cow" },
-    "dino-valley.mp4": { at: 0.8, x: 58, y: 46, clip: "video-tap-dinosaur", km: "ដាយណូស័រ", en: "Dinosaur" },
-    "dino-drive.mp4": { at: 0.8, x: 56, y: 54, clip: "video-tap-car", km: "ឡាន", en: "Car" },
-    "dino-dig.mp4": { at: 0.8, x: 58, y: 64, clip: "video-tap-egg", km: "ពង", en: "Egg" },
+    "drive-to-hospital.mp4": { at: 0.8, x: 32, y: 50, clip: "video-tap-car", km: "ឡាន", en: "Car" },
+    "arrive-hospital.mp4": { at: 0.8, x: 32, y: 52, clip: "video-tap-car", km: "ឡាន", en: "Car" },
+    "meet-doctor.mp4": { at: 0.8, x: 50, y: 42, clip: "video-tap-doctor", km: "គ្រូពេទ្យ", en: "Doctor" },
+    "wash-hands.mp4": { at: 0.8, x: 48, y: 62, clip: "video-tap-hands", km: "ដៃ", en: "Hands" },
+    "doctor-coat.mp4": { at: 0.8, x: 50, y: 46, clip: "video-tap-doctor", km: "គ្រូពេទ្យ", en: "Doctor" },
+    "exam-room.mp4": { at: 0.8, x: 74, y: 46, clip: "video-tap-doctor", km: "គ្រូពេទ្យ", en: "Doctor" },
+    "bandage-arm.mp4": { at: 0.8, x: 48, y: 50, clip: "video-tap-bandage", km: "បង់រុំ", en: "Bandage" },
+    "patient-better.mp4": { at: 0.8, x: 28, y: 52, clip: "video-tap-bear", km: "ខ្លាឃ្មុំ", en: "Bear" },
+    "all-better.mp4": { at: 0.8, x: 22, y: 52, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
+    "goodbye-wave.mp4": { at: 0.8, x: 22, y: 55, clip: "video-tap-bear", km: "ខ្លាឃ្មុំ", en: "Bear" },
+    "christmas-morning.mp4": { at: 0.8, x: 42, y: 42, clip: "video-tap-window", km: "បង្អួច", en: "Window" },
+    "tree-lights.mp4": { at: 0.8, x: 46, y: 48, clip: "video-tap-tree", km: "ដើមឈើ", en: "Tree" },
+    "wrap-presents.mp4": { at: 0.8, x: 58, y: 62, clip: "video-tap-present", km: "អំណោយ", en: "Present" },
+    "santa-sleigh.mp4": { at: 0.8, x: 50, y: 48, clip: "video-tap-sleigh", km: "រទេះ", en: "Sleigh" },
+    "deliver-gifts.mp4": { at: 0.8, x: 58, y: 56, clip: "video-tap-present", km: "អំណោយ", en: "Present" },
+    "christmas-party.mp4": { at: 0.8, x: 22, y: 50, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
+    "fire-station.mp4": { at: 0.8, x: 80, y: 54, clip: "video-tap-fire-engine", km: "ឡានទឹក", en: "Fire" },
+    "fire-drive.mp4": { at: 0.75, x: 42, y: 50, clip: "video-tap-fire-engine", km: "ឡានទឹក", en: "Fire" },
+    "fire-hose.mp4": { at: 0.7, x: 34, y: 52, clip: "video-tap-hose", km: "ទុយោ", en: "Hose" },
+    "fire-rescue.mp4": { at: 0.8, x: 30, y: 36, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
+    "fire-safe.mp4": { at: 0.8, x: 42, y: 52, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
+    "fire-party.mp4": { at: 0.8, x: 50, y: 46, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
+    "rocket-ready.mp4": { at: 0.8, x: 42, y: 48, clip: "video-tap-rocket", km: "រ៉ុក្កែត", en: "Rocket" },
+    "rocket-launch.mp4": { at: 0.7, x: 50, y: 46, clip: "video-tap-rocket", km: "រ៉ុក្កែត", en: "Rocket" },
+    "rocket-space.mp4": { at: 0.8, x: 62, y: 48, clip: "video-tap-rocket", km: "រ៉ុក្កែត", en: "Rocket" },
+    "rocket-moon.mp4": { at: 0.8, x: 50, y: 48, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
+    "rocket-home.mp4": { at: 0.8, x: 78, y: 36, clip: "video-tap-rocket", km: "រ៉ុក្កែត", en: "Rocket" },
+    "farm-home.mp4": { at: 0.8, x: 22, y: 48, clip: "video-tap-cow", km: "គោ", en: "Cow" },
+    "dino-valley.mp4": { at: 0.8, x: 32, y: 46, clip: "video-tap-dinosaur", km: "ដាយណូស័រ", en: "Dinosaur" },
+    "dino-drive.mp4": { at: 0.8, x: 28, y: 52, clip: "video-tap-car", km: "ឡាន", en: "Car" },
+    "dino-dig.mp4": { at: 0.8, x: 32, y: 55, clip: "video-tap-egg", km: "ពង", en: "Egg" },
     "dino-hatch.mp4": { at: 0.7, x: 50, y: 52, clip: "video-tap-egg", km: "ពង", en: "Egg" },
-    "dino-feed.mp4": { at: 0.8, x: 40, y: 46, clip: "video-tap-dinosaur", km: "ដាយណូស័រ", en: "Dinosaur" },
-    "dino-party.mp4": { at: 0.8, x: 48, y: 50, clip: "video-tap-dinosaur", km: "ដាយណូស័រ", en: "Dinosaur" },
-    "nursery-hello.mp4": { at: 0.8, x: 50, y: 32, clip: "video-tap-teacher", km: "គ្រូ", en: "Teacher" },
-    "nursery-arrive.mp4": { at: 0.8, x: 50, y: 32, clip: "video-tap-school", km: "សាលា", en: "School" },
-    "nursery-play.mp4": { at: 0.8, x: 42, y: 68, clip: "video-tap-ball", km: "បាល់", en: "Ball" },
-    "nursery-snack.mp4": { at: 0.8, x: 52, y: 58, clip: "video-tap-apple", km: "ផ្លែប៉ោម", en: "Apple" },
-    "nursery-bye.mp4": { at: 0.8, x: 32, y: 40, clip: "video-tap-teacher", km: "គ្រូ", en: "Teacher" },
-    "hero-ready.mp4": { at: 0.8, x: 78, y: 62, clip: "video-tap-cape", km: "អាវគ្រប", en: "Cape" },
-    "hero-fly.mp4": { at: 0.8, x: 50, y: 38, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
-    "hero-puppy.mp4": { at: 0.8, x: 62, y: 52, clip: "video-tap-dog", km: "ឆ្កែ", en: "Dog" },
-    "hero-kitten.mp4": { at: 0.8, x: 62, y: 58, clip: "video-tap-cat", km: "ឆ្មា", en: "Cat" },
-    "hero-wave.mp4": { at: 0.8, x: 50, y: 42, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
+    "dino-feed.mp4": { at: 0.8, x: 50, y: 48, clip: "video-tap-dinosaur", km: "ដាយណូស័រ", en: "Dinosaur" },
+    "dino-party.mp4": { at: 0.8, x: 50, y: 52, clip: "video-tap-dinosaur", km: "ដាយណូស័រ", en: "Dinosaur" },
+    "nursery-hello.mp4": { at: 0.8, x: 50, y: 42, clip: "video-tap-teacher", km: "គ្រូ", en: "Teacher" },
+    "nursery-arrive.mp4": { at: 0.8, x: 34, y: 48, clip: "video-tap-school", km: "សាលា", en: "School" },
+    "nursery-play.mp4": { at: 0.8, x: 48, y: 62, clip: "video-tap-ball", km: "បាល់", en: "Ball" },
+    "nursery-snack.mp4": { at: 0.8, x: 42, y: 58, clip: "video-tap-apple", km: "ផ្លែប៉ោម", en: "Apple" },
+    "nursery-bye.mp4": { at: 0.8, x: 38, y: 46, clip: "video-tap-teacher", km: "គ្រូ", en: "Teacher" },
+    "hero-ready.mp4": { at: 0.8, x: 28, y: 50, clip: "video-tap-cape", km: "អាវគ្រប", en: "Cape" },
+    "hero-fly.mp4": { at: 0.8, x: 52, y: 40, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
+    "hero-puppy.mp4": { at: 0.8, x: 68, y: 55, clip: "video-tap-dog", km: "ឆ្កែ", en: "Dog" },
+    "hero-kitten.mp4": { at: 0.8, x: 32, y: 52, clip: "video-tap-cat", km: "ឆ្មា", en: "Cat" },
+    "hero-wave.mp4": { at: 0.8, x: 42, y: 46, clip: "video-tap-bunny", km: "ទន្សាយ", en: "Bunny" },
   };
 
   let active = null;
 
   function fileName(src) {
     return String(src).split("/").pop();
+  }
+
+  function contentBox(video) {
+    const box = video.getBoundingClientRect();
+    const vw = video.videoWidth || 16;
+    const vh = video.videoHeight || 9;
+    const videoRatio = vw / vh;
+    const boxRatio = box.width / Math.max(1, box.height);
+    if (boxRatio > videoRatio) {
+      const height = box.width / videoRatio;
+      return { left: box.left, top: box.top + (box.height - height) / 2, width: box.width, height };
+    }
+    const width = box.height * videoRatio;
+    return { left: box.left + (box.width - width) / 2, top: box.top, width, height: box.height };
+  }
+
+  function placeHotspot(btn, wrap, video, beat) {
+    const content = contentBox(video);
+    const wrapBox = wrap.getBoundingClientRect();
+    btn.style.left = content.left - wrapBox.left + content.width * beat.x / 100 + "px";
+    btn.style.top = content.top - wrapBox.top + content.height * beat.y / 100 + "px";
   }
 
   function burst(host, clientX, clientY, color) {
@@ -73,6 +94,10 @@
   function stop(wrap) {
     if (!wrap) return;
     wrap.stopped = true;
+    if (wrap.placeWaitingHotspot) {
+      window.removeEventListener("resize", wrap.placeWaitingHotspot);
+      wrap.placeWaitingHotspot = null;
+    }
     const video = wrap.querySelector("video");
     if (video) {
       video.pause();
@@ -104,10 +129,17 @@
     let waiting = false;
     let resumed = false;
     let tapped = false;
+    const placeWaitingHotspot = () => {
+      const hot = wrap.querySelector(".video-hotspot");
+      if (hot) placeHotspot(hot, wrap, video, beat);
+    };
+    wrap.placeWaitingHotspot = placeWaitingHotspot;
+    window.addEventListener("resize", placeWaitingHotspot);
 
     const finish = () => {
       if (finished || wrap.stopped) return;
       finished = true;
+      window.removeEventListener("resize", placeWaitingHotspot);
       stop(wrap);
       opts.next();
     };
@@ -139,8 +171,7 @@
       const btn = document.createElement("button");
       btn.className = "video-hotspot";
       btn.type = "button";
-      btn.style.left = beat.x + "%";
-      btn.style.top = beat.y + "%";
+      placeHotspot(btn, wrap, video, beat);
       btn.setAttribute("aria-label", tapText);
       btn.addEventListener("pointerdown", (event) => {
         if (event.pointerType === "mouse" && event.button !== 0) return;
