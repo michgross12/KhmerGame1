@@ -228,6 +228,8 @@ Keep these together:
 - intro.js
 - fun.js
 - fun.css
+- drag.js
+- drag.css
 - count-play.js
 - count-play.css
 - color-play.js
