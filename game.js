@@ -189,14 +189,10 @@ function playClip(id) {
 function playSeq(ids) {
   if (!soundOn) return;
   hush();
-  const clips = (window.ToddlerSay ? ToddlerSay.lead(ids) : ids).filter(Boolean);
-  const playNext = (index) => {
-    if (!soundOn || index >= clips.length) return;
-    currentAudio = new Audio(ToddlerLang.audioUrl(clips[index]));
-    currentAudio.onended = () => playNext(index + 1);
-    currentAudio.play().catch(() => playNext(index + 1));
-  };
-  playNext(0);
+  const clip = window.ToddlerSay ? ToddlerSay.oneClip(ids) : (ids || []).filter(Boolean)[0];
+  if (!clip) return;
+  currentAudio = new Audio(ToddlerLang.audioUrl(clip));
+  currentAudio.play().catch(() => {});
 }
 
 const FOOD_COLORS = {

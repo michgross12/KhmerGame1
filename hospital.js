@@ -172,15 +172,10 @@ function speak(clip) {
 function speakSeq(clips) {
   if (!soundOn) return;
   hush();
-  clips = window.ToddlerSay ? ToddlerSay.lead(clips) : clips;
-  const token = speakToken;
-  const playNext = (index) => {
-    if (!soundOn || token !== speakToken || index >= clips.length) return;
-    currentAudio = new Audio(ToddlerLang.voiceUrl(clips[index]));
-    currentAudio.onended = () => playNext(index + 1);
-    currentAudio.play().catch(() => playNext(index + 1));
-  };
-  playNext(0);
+  const clip = window.ToddlerSay ? ToddlerSay.oneClip(clips) : (clips || []).filter(Boolean)[0];
+  if (!clip) return;
+  currentAudio = new Audio(ToddlerLang.voiceUrl(clip));
+  currentAudio.play().catch(() => {});
 }
 
 function saysClip(friend, ailment) {
@@ -822,10 +817,7 @@ function renderExam() {
   `;
   document.getElementById("patientArt").firstElementChild.classList.add("patient-art");
   onTap(document.getElementById("hearExam"), () => {
-    speakSeq([
-      saysClip(current.friend, current.ailment),
-      neededTool().tapClip,
-    ]);
+    speak(neededTool().tapClip);
   });
   onTap(document.getElementById("bed"), () => {
     speak(saysClip(current.friend, current.ailment));

@@ -1,4 +1,4 @@
-// Every child-facing word on screen is spoken, and a tap on the word says it again.
+// Each game moment plays one clip. A tap on a word says that word again.
 (function () {
   const WORDS = [
     ["say-zero", "សូន្យ", "zero", "0", "០"],
@@ -267,34 +267,23 @@
     return speakSeq(clips);
   }
 
+  function oneClip(clips) {
+    const clean = (clips || []).filter(Boolean);
+    if (clean.length <= 1) return clean[0] || "";
+    return "join-" + clean.join("--");
+  }
+
   function speakSeq(clips) {
-    if (!clips.length || !soundOn()) return Promise.resolve();
+    const clip = oneClip(clips);
+    if (!clip || !soundOn()) return Promise.resolve();
     stop();
     lastStart = Date.now();
-    return new Promise((resolve) => {
-      const playNext = (index) => {
-        if (index >= clips.length) {
-          resolve();
-          return;
-        }
-        current = new Audio(url(clips[index]));
-        current.onended = () => playNext(index + 1);
-        current.play().catch(() => playNext(index + 1));
-      };
-      playNext(0);
-    });
+    current = new Audio(url(clip));
+    return current.play().catch(() => {});
   }
 
   function lead(clips) {
-    const extra = [];
-    document.querySelectorAll(".prompt, .hear-btn, .video-caption, .video-tap:not(.hidden), .drive-prompt").forEach((el) => {
-      const text = visibleText(el);
-      el.dataset.said = text;
-      clipsFor(text, el).forEach((clip) => {
-        if (!clips.includes(clip) && !extra.includes(clip)) extra.push(clip);
-      });
-    });
-    return extra.concat(clips || []);
+    return (clips || []).filter(Boolean);
   }
 
   function visibleText(el) {
@@ -315,6 +304,7 @@
       if (el.classList.contains("hidden") || el.closest(".start-gate.gone")) return;
       if (el.matches("h1") && document.getElementById("startGate") && !document.getElementById("startGate").classList.contains("gone")) return;
       if (el.classList.contains("video-tap") && el.classList.contains("hidden")) return;
+      if (el.matches(".prompt, .hear-btn, .video-caption, .video-tap, .drive-prompt, .intro-km, .intro-next, .cheer")) return;
       const text = visibleText(el);
       if (!text || el.dataset.said === text) return;
       el.dataset.said = text;
@@ -324,8 +314,10 @@
     setTimeout(() => {
       const pending = queue.filter((item) => item.el.isConnected && item.el.dataset.said === item.text);
       if (!pending.length) return;
-      if (Date.now() - lastStart < 300) return;
-      speakSeq(pending.flatMap((item) => clipsFor(item.text, item.el)));
+      if (Date.now() - lastStart < 400) return;
+      if (current && !current.paused && !current.ended) return;
+      const item = pending[pending.length - 1];
+      speakSeq(clipsFor(item.text, item.el));
     }, 180);
   }
 
@@ -341,9 +333,9 @@
       setTimeout(() => { location.href = href; }, 800);
       return;
     }
-    const host = event.target.closest("button, a, .prompt, .video-caption, .video-tap, .khmer, .card-label, .lobby-label, .tool-name, .need, .chart-label, .cheer, .sticker-award-text, .vocab-chip, h1, .start-title, .start-label, .start-khmer, .intro-km, .pick-title, .drive-meter, .star-bag");
+    const host = event.target.closest(".prompt, .video-caption, .khmer, .card-label, .lobby-label, .tool-name, .need, .chart-label, .cheer, .sticker-award-text, .vocab-chip, h1, .start-title, .start-label, .start-khmer, .intro-km, .intro-next, .pick-title, .drive-meter, .star-bag, #startBtn");
     if (!host) return;
-    const text = visibleText(host);
+    const text = host.id === "startBtn" ? visibleText(host.querySelector(".start-label") || host) : visibleText(host);
     if (clipsFor(text, host).length) speakText(text, host);
   }, true);
 
@@ -364,5 +356,5 @@
   if (document.body) startWatch();
   else document.addEventListener("DOMContentLoaded", startWatch);
 
-  window.ToddlerSay = { clipsFor, speakText, speakClip, speakSeq, lead, stop };
+  window.ToddlerSay = { clipsFor, speakText, speakClip, speakSeq, oneClip, lead, stop };
 })();
